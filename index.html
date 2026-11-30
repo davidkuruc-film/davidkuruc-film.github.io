@@ -90,7 +90,7 @@ h1.intro span { display: inline; color: var(--muted); margin-left: .35em; }
 .card { background: var(--bg); border: 0; color: inherit; text-align: left; cursor: pointer; display: block; position: relative; break-inside: avoid; margin-bottom: 10px; }
 .card { cursor: pointer; }
 .card .hov { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; gap: 4px; padding: 16px; color: #fff; background: linear-gradient(transparent 40%, rgba(0,0,0,.78)); opacity: 0; transition: opacity .25s; pointer-events: none; }
-.card .hov .k { font-size: 10px; letter-spacing: .16em; text-transform: uppercase; opacity: .8; }
+.card .hov .k { font-size: 12px; letter-spacing: .16em; text-transform: uppercase; opacity: .8; }
 .card .hov .t { font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; line-height: 1.3; }
 .card:hover .hov, .card:focus-within .hov { opacity: 1; }
 .card:hover .still canvas { filter: none; transform: none; }
@@ -101,13 +101,13 @@ h1.intro span { display: inline; color: var(--muted); margin-left: .35em; }
 .still .cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 36px 12px 12px; text-align: center; color: #fff; text-transform: uppercase; background: linear-gradient(transparent, var(--shade)); font-size: 11px; letter-spacing: .12em; }
 .card .txt { padding: 18px 18px 20px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
 .card .kind em { font-style: normal; font-weight: 600; }
-.card .kind { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); line-height: 1.4; }
+.card .kind { font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); line-height: 1.4; }
 .card h3 { font-weight: 600; font-size: 15px; text-transform: uppercase; letter-spacing: .06em; line-height: 1.3; min-height: 2.6em; }
 .card .st { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .1em; }
 .card .ep { font-size: 12px; text-transform: uppercase; letter-spacing: .1em; text-decoration: underline; text-underline-offset: 3px; }
 .card .prod { margin-top: auto; padding-top: 10px; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; }
 .tags { display: flex; gap: 6px; flex-wrap: wrap; padding-top: 8px; }
-.tags span { font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); border: 1px solid #cfcfcf; padding: 1px 8px; }
+.tags span { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); border: 1px solid #cfcfcf; padding: 1px 8px; }
 .empty { grid-column: 1 / -1; background: var(--bg); text-align: center; padding: 64px 16px; color: var(--muted); }
 
 /* Portfolio table */
@@ -122,13 +122,13 @@ h1.intro span { display: inline; color: var(--muted); margin-left: .35em; }
 #portfolio .pcollapse { text-align: left; }
 #portfolio .pcollapse.open { margin-top: 28px; }
 table { width: 100%; border-collapse: collapse; min-width: 720px; }
-th { text-align: left; font-weight: 500; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); padding: 14px 16px 14px 0; border-bottom: 1px solid var(--line); }
+th { text-align: left; font-weight: 500; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); padding: 14px 16px 14px 0; border-bottom: 1px solid var(--line); }
 td { padding: 14px 16px 14px 0; border-bottom: 1px solid var(--line); vertical-align: top; font-size: 14px; }
 td.title .note.aw { margin-top: 4px; }
 td { text-wrap: pretty; }
 td.title { width: 33%; min-width: 250px; }
 td.title .note.aw::before { content: "\2605\00a0"; color: var(--fg, currentColor); }
-td.title .note.info { display: block; width: fit-content; margin: 4px 0 0; padding: 1px 7px; border: 1px solid var(--muted); border-radius: 2px; font-size: 10px; text-transform: uppercase; letter-spacing: .08em; }
+td.title .note.info { display: block; width: fit-content; margin: 4px 0 0; padding: 1px 7px; border: 1px solid var(--muted); border-radius: 2px; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; }
 td.title .note.role { margin-top: 3px; font-style: italic; color: var(--fg, currentColor); opacity: .75; font-size: 12px; text-transform: none; letter-spacing: 0; }
 td.title .note.role::before { content: "+\00a0"; font-style: normal; }
 td.title .note.role + .note.aw, td.title .note.info + .note.aw { margin-top: 6px; }
@@ -173,7 +173,7 @@ tbody tr:hover td { background: #fafafa; }
 .icons svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .icons a:hover { opacity: .5; }
 footer { margin-top: 120px; border-top: 1px solid var(--line); padding: 22px 0 36px; }
-footer .wrap { display: flex; justify-content: space-between; gap: 16px 28px; flex-wrap: wrap; font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .12em; }
+footer .wrap { display: flex; justify-content: space-between; gap: 16px 28px; flex-wrap: wrap; font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .12em; }
 footer nav { display: flex; gap: 24px; }
 footer a { text-decoration: none; }
 footer a:hover { color: var(--text); }
@@ -193,7 +193,7 @@ dialog::backdrop { background: rgba(255,255,255,.88); }
 dialog .body { padding: 18px; display: grid; gap: 16px; }
 dialog .bar { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
 dialog h3 { font-size: 15px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; }
-dialog .close { background: none; color: var(--text); border: 1px solid var(--text); padding: 6px 14px; cursor: pointer; text-transform: uppercase; font-size: 11px; }
+dialog .close { background: none; color: var(--text); border: 1px solid var(--text); padding: 6px 14px; cursor: pointer; text-transform: uppercase; font-size: 12px; }
 dialog .close:hover { background: var(--text); color: var(--bg); }
 dialog .vid { position: relative; aspect-ratio: 16 / 9; background: #000; color: #ddd; display: grid; place-items: center; text-align: center; padding: 24px; overflow: hidden; }
 dialog .vid canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
@@ -202,7 +202,7 @@ dialog .vid .gate { position: relative; z-index: 1; display: flex; flex-directio
 dialog .vid .gate .pl { width: 76px; height: 76px; border-radius: 50%; border: 1.5px solid #fff; display: grid; place-items: center; background: rgba(0,0,0,.25); backdrop-filter: blur(4px); transition: background .2s, transform .2s; }
 dialog .vid .gate .pl::before { content: ""; margin-left: 5px; border-style: solid; border-width: 12px 0 12px 20px; border-color: transparent transparent transparent #fff; }
 dialog .vid .gate:hover .pl { background: rgba(255,255,255,.18); transform: scale(1.05); }
-dialog .vid .gate small { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: rgba(255,255,255,.8); text-shadow: 0 1px 6px rgba(0,0,0,.6); }
+dialog .vid .gate small { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: rgba(255,255,255,.8); text-shadow: 0 1px 6px rgba(0,0,0,.6); }
 dialog .vid iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #000; z-index: 2; }
 dialog .vid .bigplay { display: inline-block; color: #fff; border: 1px solid #fff; padding: 14px 24px; text-decoration: none; text-transform: uppercase; letter-spacing: .12em; font-size: 13px; }
 dialog .vid .bigplay:hover { background: #fff; color: #000; }
@@ -211,7 +211,7 @@ dialog .info { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; 
 dialog .aw { font-size: 12px; color: var(--muted); letter-spacing: .03em; }
 dialog .aw[hidden] { display: none; }
 dialog .aw b { font-weight: 500; color: var(--text); }
-dialog .info span { display: block; color: var(--muted); text-transform: uppercase; font-size: 11px; }
+dialog .info span { display: block; color: var(--muted); text-transform: uppercase; font-size: 12px; }
 
 
 
@@ -282,6 +282,17 @@ td.awm { display: none; }
 /* About: Einladung immer in eigener Zeile, keine einzelnen Woerter am Zeilenende */
 .about p { text-wrap: pretty; }
 .gol { display: block; margin-top: .4em; white-space: normal; }
+
+/* Handy/Touch: Titel unter Standbildern (nicht auf dem Bild), Plakate tragen ihren Titel selbst */
+.tcap { display: none; }
+@media (hover: none) and (pointer: coarse) {
+  .tcap { display: block; margin-top: 6px; font-family: "Gabarito", system-ui, sans-serif; font-size: 13px; font-weight: 500; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); line-height: 1.3; }
+  .card .hov { display: none; }
+}
+/* Groessere Tippflaechen (mind. 44px), Optik bleibt gleich */
+header.top nav a, footer a, .clinks a, .contact .mail, #ftoggle, #ptoggle { position: relative; }
+header.top nav a::after, footer a::after, .clinks a::after, .contact .mail::after, #ftoggle::after, #ptoggle::after { content: ""; position: absolute; inset: -12px -4px; }
+#ptoggle::after { inset: -4px 0; }
 </style>
 </head>
 <body>
@@ -641,6 +652,7 @@ function render(key) {
     b.className = "card";
     b.innerHTML =
       '<button type="button" class="still" aria-label="Open ' + p.title + '" style="aspect-ratio:' + (RATIO[p.still] || 16 / 9) + '"><canvas width="' + Math.round((RATIO[p.still] || 16 / 9) >= 1 ? 960 : 800) + '" height="' + Math.round(((RATIO[p.still] || 16 / 9) >= 1 ? 960 : 800) / (RATIO[p.still] || 16 / 9)) + '"></canvas></button>' +
+      ((RATIO[p.still] || 16 / 9) > 1.05 ? '<div class="tcap">' + p.title + '</div>' : '') +
       '<div class="hov"><span class="k">' + p.type + (p.role === 'Additional Editor' ? ' · Additional Editor' : '') + (p.hovNote ? ' · ' + p.hovNote : '') + '</span><span class="t">' + p.title + '</span></div>';
     drawStill(b.querySelector("canvas"), p.hues, i, p.still);
     b.addEventListener("click", e => { if (e.target.closest("a")) return; openDialog(p, i); });
