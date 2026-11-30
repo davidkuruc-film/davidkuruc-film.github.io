@@ -10,8 +10,12 @@
 <meta property="og:title" content="David Kuruc – Film Editor">
 <meta property="og:description" content="Film editor based in Berlin. Series, features, commercials and music videos.">
 <meta property="og:url" content="https://davidkuruc.com/">
-<meta property="og:image" content="https://davidkuruc.com/images/doppel-wide.jpg">
+<meta property="og:image" content="https://davidkuruc.com/images/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="David Kuruc, film editor in Berlin, next to posters of his projects">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://davidkuruc.com/images/og.jpg">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"David Kuruc","url":"https://davidkuruc.com/","jobTitle":"Film Editor","email":"info@davidkuruc.com","image":"https://davidkuruc.com/images/portrait.jpg","homeLocation":{"@type":"Place","address":{"@type":"PostalAddress","addressLocality":"Berlin","addressCountry":"DE"}},"sameAs":["https://www.instagram.com/dawiedort"]}
 </script>
@@ -238,6 +242,14 @@ tbody tr:hover td { background: #101010; }
 .about p, dialog.doc p { color: #c8c8c8; }
 dialog::backdrop { background: rgba(0,0,0,.88); }
 dialog { background: #0b0b0b; color: var(--text); }
+
+/* Fonts: Gabarito for headings, DM Sans for text (self-hosted) */
+@font-face{font-family:"Gabarito";src:url(fonts/gabarito-latin-wght-normal.woff2) format("woff2");font-weight:400 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Gabarito";src:url(fonts/gabarito-latin-ext-wght-normal.woff2) format("woff2");font-weight:400 900;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"DM Sans";src:url(fonts/dm-sans-latin-wght-normal.woff2) format("woff2");font-weight:100 1000;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"DM Sans";src:url(fonts/dm-sans-latin-ext-wght-normal.woff2) format("woff2");font-weight:100 1000;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+:root{--font:"DM Sans",system-ui,sans-serif}body{letter-spacing:0}
+h1,h2,h3,header.top .brand,.card .hov .t,dialog h2,dialog h3{font-family:"Gabarito",system-ui,sans-serif}
 </style>
 </head>
 <body>
@@ -388,6 +400,7 @@ dialog { background: #0b0b0b; color: var(--text); }
 <script>
 /* Preview images (your own files, cropped to 16:9). Projects without a "still" key show a generated placeholder. */
 const IMAGES = {
+  herzilein: "images/herzilein.jpg",
   homemade: "images/homemade.jpg",
   auto: "images/auto.jpg",
   subway: "images/subway.jpg",
@@ -419,7 +432,7 @@ const IMAGES = {
   seeed: "images/seeed.jpg",
   solomun: "images/solomun.jpg"
 };
-const RATIO = {"homemade": 1.0, "auto": 1.7778, "subway": 1.7778, "fisher": 1.7112, "deezer": 2.3819, "clueso": 1.0, "mayday": 2.349, "viva": 0.7026, "schuss": 2.3245, "cuatro": 0.6669, "lehman": 0.6669, "poisel": 1.4986, "merton": 1.7778, "freibad": 0.7036, "mv_romano": 1.7778, "mv_marilyn": 1.7778, "mv_niemand": 1.7778, "mv5d": 1.7778, "vsk2": 1.5, "vsk": 1.5, "doppel": 0.7078, "cassandra": 0.6939, "friends": 0.6766, "wirecard": 0.8908, "peter": 2.0, "allmen": 0.7502, "highstakes": 0.7071, "nohit": 0.7063, "seeed": 1.7778, "solomun": 1.9958};
+const RATIO = {"herzilein": 0.8101, "homemade": 1.0, "auto": 1.7778, "subway": 1.7778, "fisher": 1.7112, "deezer": 2.3819, "clueso": 1.0, "mayday": 2.349, "viva": 0.6877, "schuss": 2.3245, "cuatro": 0.6669, "lehman": 0.6669, "poisel": 1.4986, "merton": 1.7778, "freibad": 0.6959, "mv_romano": 1.7778, "mv_marilyn": 1.7778, "mv_niemand": 1.7778, "mv5d": 1.7778, "vsk2": 1.5, "vsk": 1.5, "doppel": 0.7078, "cassandra": 0.6939, "friends": 0.6766, "wirecard": 0.8908, "peter": 2.0, "allmen": 0.7502, "highstakes": 0.7071, "nohit": 0.7063, "seeed": 1.7778, "solomun": 1.9958};
 /* ===== EDIT HERE: your projects =====
    One list feeds the work cards and the portfolio table.
    group: "film", "short-form" or "music-video".
@@ -468,7 +481,7 @@ const projects = [
   { title: "Porsche – Weniger Dreh, mehr Drehmoment", sub: "", ep: "", type: "Commercial", group: "commercial", year: 2019, role: "Editor", director: "Nils Münter", production: "Florida TV", dist: "", tags: [], hues: [200, 20], featured: false },
   { title: "Mercedes Benz – S.O.S", sub: "", ep: "", note: "", type: "Commercial (Spec)", group: "commercial", year: 2019, role: "Editor", director: "Raphael Ghobadloo", production: "", dist: "", tags: [], hues: [200, 20], featured: false },
   { title: "Aldi Nord – Gab's schon", sub: "", ep: "", type: "Commercial", group: "commercial", year: 2018, role: "Editor", director: "Nils Münter", production: "It's Us", dist: "", tags: [], hues: [200, 20], featured: false },
-  { title: "Herzilein", awards: ["Max Ophüls Preis 2018", "Exground Filmfest 2018 – Nominee"], sub: "", ep: "", type: "Short Film", group: "film", year: 2017, role: "Editor", director: "Sinje Köhler", production: "Filmakademie Baden-Württemberg", dist: "", tags: [], hues: [200, 20], featured: false },
+  { title: "Herzilein", still: "herzilein", awards: ["Max Ophüls Preis 2018", "Exground Filmfest 2018 – Nominee"], sub: "", ep: "", type: "Short Film", group: "film", year: 2017, role: "Editor", director: "Sinje Köhler", production: "Filmakademie Baden-Württemberg", dist: "", tags: [], hues: [200, 20], featured: true },
   { title: "On Your Way", sub: "", ep: "", type: "Short Film", group: "film", year: 2016, role: "Editor", director: "Thomas Sali", production: "Filmakademie Baden-Württemberg", dist: "", tags: [], hues: [200, 20], featured: false },
   { title: "Milliardenmarsch", sub: "", ep: "", type: "Short Film", group: "film", year: 2016, role: "Editor", director: "Adrian Goiginger", production: "Filmakademie Baden-Württemberg", dist: "", tags: [], hues: [200, 20], featured: false },
   { title: "Social Spot – Fukushima Water", awards: ["ADC Awards 2016 – Gold", "Deutscher Wirtschaftsfilmpreis 2016 – Nachwuchsfilme, Nominee"], sub: "", ep: "", type: "Short Film", group: "film", year: 2015, role: "Editor", director: "Florian Tscharf", production: "Filmakademie Baden-Württemberg", dist: "", tags: [], hues: [200, 20], featured: false },
@@ -492,11 +505,16 @@ const WIDE = {
   freibad: "images/freibad-wide.jpg"
 };
 function drawStill(canvas, hues, seed, key, wide) {
-  const ctx = canvas.getContext("2d"), w = canvas.width, h = canvas.height;
+  const ctx = canvas.getContext("2d");
+  let w = canvas.width, h = canvas.height;
   const src = key && ((wide && WIDE[key]) || IMAGES[key]);
   if (src) {
     const im = new Image();
     im.onload = () => {
+      /* render at the real on-screen size (sharp on retina, no double scaling) */
+      const d = Math.min(window.devicePixelRatio || 1, 3), cw0 = canvas.clientWidth, ch0 = canvas.clientHeight;
+      if (cw0 && ch0) { canvas.width = w = Math.round(cw0 * d); canvas.height = h = Math.round(ch0 * d); }
+      ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = "high";
       const sc = Math.min(w / im.naturalWidth, h / im.naturalHeight), dw = im.naturalWidth * sc, dh = im.naturalHeight * sc;
       ctx.fillStyle = "#111"; ctx.fillRect(0, 0, w, h);
       if (Math.abs(dw - w) > 4 || Math.abs(dh - h) > 4) {
