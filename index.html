@@ -19,12 +19,8 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"David Kuruc","url":"https://davidkuruc.com/","jobTitle":"Film Editor","email":"info@davidkuruc.com","image":"https://davidkuruc.com/images/portrait.jpg","homeLocation":{"@type":"Place","address":{"@type":"PostalAddress","addressLocality":"Berlin","addressCountry":"DE"}},"sameAs":["https://www.instagram.com/dawiedort"]}
 </script>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23111'/%3E%3Ctext x='32' y='42' font-family='monospace' font-size='28' font-weight='700' fill='%23fff' text-anchor='middle'%3EDK%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230f0d0c'/%3E%3Ctext x='32' y='43' font-family='Helvetica,Arial,sans-serif' font-size='30' font-weight='700' letter-spacing='-1' fill='%23f1e9de' text-anchor='middle'%3EDK%3C/text%3E%3Crect x='14' y='50' width='36' height='3' fill='%23d23a2c'/%3E%3C/svg%3E">
 <style>
-@font-face { font-family: "JetBrains Mono"; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/jetbrains-mono-latin-400-normal.woff2) format("woff2"); }
-@font-face { font-family: "JetBrains Mono"; font-style: normal; font-weight: 500; font-display: swap; src: url(fonts/jetbrains-mono-latin-500-normal.woff2) format("woff2"); }
-@font-face { font-family: "JetBrains Mono"; font-style: normal; font-weight: 600; font-display: swap; src: url(fonts/jetbrains-mono-latin-600-normal.woff2) format("woff2"); }
-@font-face { font-family: "JetBrains Mono"; font-style: normal; font-weight: 700; font-display: swap; src: url(fonts/jetbrains-mono-latin-700-normal.woff2) format("woff2"); }
 
 :root {
   /* Layout: one page. Sticky top bar, big two-tone name, filterable work cards, portfolio table, about, contact. White page, mono type. */
@@ -33,7 +29,7 @@
   --muted: #8c8c8c;
   --line: #e4e4e4;
   --shade: rgba(0, 0, 0, .78);
-  --font: "JetBrains Mono", ui-monospace, "Courier New", monospace;
+  --font: "DM Sans", system-ui, sans-serif;
   color-scheme: light;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -250,6 +246,38 @@ dialog { background: #0b0b0b; color: var(--text); }
 @font-face{font-family:"DM Sans";src:url(fonts/dm-sans-latin-ext-wght-normal.woff2) format("woff2");font-weight:100 1000;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 :root{--font:"DM Sans",system-ui,sans-serif}body{letter-spacing:0}
 h1,h2,h3,header.top .brand,.card .hov .t,dialog h2,dialog h3{font-family:"Gabarito",system-ui,sans-serif}
+
+/* Farbschema "Kinosaal": warmes Schwarz, Akzent Rot */
+:root { --bg:#0f0d0c; --text:#f1e9de; --muted:#9b8f83; --line:#2a2420; --accent:#d23a2c; }
+html,body{background:#0f0d0c} header.top{background:rgba(15,13,12,.9)}
+.portrait,.about .pt{background:#1a1614} tbody tr:hover td{background:#1a1614}
+.about p,dialog.doc p{color:#d9cfc3} dialog{background:#1a1614;color:var(--text)} dialog::backdrop{background:rgba(15,13,12,.9)}
+header.top .brand .role{color:var(--accent)} header.top nav a:hover{color:var(--accent)}
+.dash{color:#9b8f83} h1.intro span{color:var(--accent)}
+
+
+/* Handy: Full List als gestapelte Eintraege statt Tabelle */
+@media (max-width: 680px) {
+  table { min-width: 0; }
+  thead { display: none; }
+  .table-wrap { overflow: visible; }
+  tbody tr { display: flex; flex-wrap: wrap; padding: 16px 0; border-bottom: 1px solid var(--line); }
+  tbody tr:hover td { background: none; }
+  td { border: 0; padding: 0; font-size: 13px; color: var(--muted); line-height: 1.6; }
+  td.title { order: -1; width: 100%; min-width: 0; color: var(--text); font-size: 14px; margin-bottom: 6px; }
+  td:not(.title):not(:first-child)::before { content: "\00a0\00b7\00a0"; }
+  td:has(> .dash:only-child) { display: none; }
+}
+
+
+/* Handy: Festivals unter Jahr, Format, Produktion, Regie */
+td.awm { display: none; }
+@media (max-width: 680px) {
+  td.title .note.aw { display: none; }
+  td.awm { display: block; width: 100%; margin-top: 8px; font-size: 12px; letter-spacing: .03em; }
+  td.awm::before { content: none !important; }
+  td.awm .note.aw::before { content: "\2605\00a0"; }
+}
 </style>
 </head>
 <body>
@@ -445,11 +473,11 @@ const RATIO = {"doppel2": 0.7012, "doppel3": 0.75, "doppel4": 0.7012, "doppel5":
    Source: editor credits on Crew United (20 most recent).
    The hues generate a placeholder still for now. */
 const projects = [
-  { title: "Doppelhaushälfte", awards: ["Deutscher Fernsehpreis – Best Comedy Series, Nominee 2022 &amp; 2023"], still: "doppel", sub: "ZDFneo", ep: "Seasons 2021–2026", type: "TV Series", group: "film", year: 2026, yearLabel: "2021–2026", hovNote: "Seasons 1–5", role: "Editor", director: "Various", production: "Iconoclast Films", dist: "ZDFneo", tags: ["Series"], hues: [95, 180], featured: true, video: "BBK9jy-HQ9I", links: [{ label: "Trailer (YouTube)", url: "https://www.youtube.com/watch?v=BBK9jy-HQ9I" }, { label: "ZDFmediathek", url: "https://www.zdf.de/serien/doppelhaushaelfte-102" }] },
-  { title: "Doppelhaushälfte", gridOnly: true, still: "doppel2", sub: "ZDFneo", ep: "Season 2", type: "TV Series", group: "film", year: 2026, yearLabel: "Season 2", hovNote: "Season 2", role: "Editor", director: "Various", production: "Iconoclast Films", dist: "ZDFneo", tags: ["Series"], hues: [95, 180], featured: true, links: [{ label: "ZDFmediathek", url: "https://www.zdf.de/serien/doppelhaushaelfte-102" }] },
-  { title: "Doppelhaushälfte", gridOnly: true, still: "doppel3", sub: "ZDFneo", ep: "Season 3", type: "TV Series", group: "film", year: 2026, yearLabel: "Season 3", hovNote: "Season 3", role: "Editor", director: "Various", production: "Iconoclast Films", dist: "ZDFneo", tags: ["Series"], hues: [95, 180], featured: true, links: [{ label: "ZDFmediathek", url: "https://www.zdf.de/serien/doppelhaushaelfte-102" }] },
-  { title: "Doppelhaushälfte", gridOnly: true, still: "doppel4", sub: "ZDFneo", ep: "Season 4", type: "TV Series", group: "film", year: 2026, yearLabel: "Season 4", hovNote: "Season 4", role: "Editor", director: "Various", production: "Iconoclast Films", dist: "ZDFneo", tags: ["Series"], hues: [95, 180], featured: true, links: [{ label: "ZDFmediathek", url: "https://www.zdf.de/serien/doppelhaushaelfte-102" }] },
-  { title: "Doppelhaushälfte", gridOnly: true, still: "doppel5", sub: "ZDFneo", ep: "Season 5", type: "TV Series", group: "film", year: 2026, yearLabel: "Season 5", hovNote: "Season 5", role: "Editor", director: "Various", production: "Iconoclast Films", dist: "ZDFneo", tags: ["Series"], hues: [95, 180], featured: true, links: [{ label: "ZDFmediathek", url: "https://www.zdf.de/serien/doppelhaushaelfte-102" }] },
+  { title: "Doppelhaushälfte", awards: ["Deutscher Fernsehpreis – Best Comedy Series, Nominee 2022 &amp; 2023"], still: "doppel", sub: "ZDFneo", ep: "Seasons 2021–2026", type: "TV Series", group: "film", year: 2026, yearLabel: "2021–2026", hovNote: "Seasons 1–5", role: "Editor", director: "Various", production: "Iconoclast Films", dist: "ZDFneo", tags: ["Series"], hues: [95, 180], featured: true, video: "BBK9jy-HQ9I", links: [{ label: "Trailer Season 1 (YouTube)", url: "https://www.youtube.com/watch?v=BBK9jy-HQ9I" }, { label: "ZDFmediathek", url: "https://www.zdf.de/serien/doppelhaushaelfte-102" }] },
+  { title: "Doppelhaushälfte", gridOnly: true, still: "doppel2", sub: "ZDFneo", ep: "Season 2", type: "TV Series", group: "film", year: 2023, yearLabel: "2022–2023", hovNote: "Season 2", role: "Editor", director: "Various", production: "Iconoclast Films", dist: "ZDFneo", tags: ["Series"], hues: [95, 180], featured: true, video: "8uI8C-LR8Z8", links: [{ label: "Trailer Season 2 (YouTube)", url: "https://www.youtube.com/watch?v=8uI8C-LR8Z8" }, { label: "ZDFmediathek", url: "https://www.zdf.de/serien/doppelhaushaelfte-102" }] },
+  { title: "Doppelhaushälfte", gridOnly: true, still: "doppel3", sub: "ZDFneo", ep: "Season 3", type: "TV Series", group: "film", year: 2024, yearLabel: "2023", hovNote: "Season 3", role: "Editor", director: "Various", production: "Iconoclast Films", dist: "ZDFneo", tags: ["Series"], hues: [95, 180], featured: true, video: "9qy0zj78C5s", links: [{ label: "Trailer Season 3 (YouTube)", url: "https://www.youtube.com/watch?v=9qy0zj78C5s" }, { label: "ZDFmediathek", url: "https://www.zdf.de/serien/doppelhaushaelfte-102" }] },
+  { title: "Doppelhaushälfte", gridOnly: true, still: "doppel4", sub: "ZDFneo", ep: "Season 4", type: "TV Series", group: "film", year: 2025, yearLabel: "2024–2025", hovNote: "Season 4", role: "Editor", director: "Various", production: "Iconoclast Films", dist: "ZDFneo", tags: ["Series"], hues: [95, 180], featured: true, video: "fePYYW5LpWU", links: [{ label: "Trailer Season 4 (YouTube)", url: "https://www.youtube.com/watch?v=fePYYW5LpWU" }, { label: "ZDFmediathek", url: "https://www.zdf.de/serien/doppelhaushaelfte-102" }] },
+  { title: "Doppelhaushälfte", gridOnly: true, still: "doppel5", sub: "ZDFneo", ep: "Season 5", type: "TV Series", group: "film", year: 2026, yearLabel: "2025–2026", hovNote: "Season 5", role: "Editor", director: "Various", production: "Iconoclast Films", dist: "ZDFneo", tags: ["Series"], hues: [95, 180], featured: true, video: "xjYLwwnjrj0", links: [{ label: "Trailer Season 5 (YouTube)", url: "https://www.youtube.com/watch?v=xjYLwwnjrj0" }, { label: "ZDFmediathek", url: "https://www.zdf.de/serien/doppelhaushaelfte-102" }] },
   { title: "Cassandra", awards: ["Blauer Panther – TV &amp; Streaming Award 2025 – Best Actress: Lavinia Wilson (Winner)"], still: "cassandra", sub: "Netflix", ep: "", type: "Limited Series", group: "film", year: 2024, role: "Editor", director: "Benjamin Gutsche", production: "Rat Pack Filmproduktion", dist: "Netflix", tags: ["Limited Series", "Thriller"], hues: [265, 190], featured: true, video: "uUx9tr3Cfuk", links: [{ label: "Trailer (YouTube)", url: "https://www.youtube.com/watch?v=uUx9tr3Cfuk" }] },
   { title: "Friends Sex and Games", awards: ["Seriencamp Festival 2026 – Premiere"], still: "friends", sub: "Prime Video", ep: "", type: "TV Series", group: "film", year: 2025, role: "Editor", director: "Sinje Köhler &amp; Barbara Kronenberg", production: "UFA Fiction", dist: "Prime Video", tags: ["Series"], hues: [330, 20], featured: true, video: "wu8fg04W3VA", links: [{ label: "Teaser (YouTube)", url: "https://www.youtube.com/watch?v=wu8fg04W3VA" }] },
   { title: "No Hit Wonder", awards: ["IFFR Rotterdam 2026"], still: "nohit", sub: "Warner Bros.", ep: "", note: "Additional Editor", type: "Feature Film", group: "film", year: 2025, role: "Additional Editor", director: "Florian Dietrich", production: "Pantaleon Films", dist: "Warner Bros.", tags: ["Feature"], hues: [215, 235], featured: true, video: "gKiWM_2IGjM", links: [{ label: "Trailer (YouTube)", url: "https://www.youtube.com/watch?v=gKiWM_2IGjM" }] },
@@ -460,8 +488,8 @@ const projects = [
   { title: "Schuss in der Nacht", still: "schuss", sub: "ARD / hr", ep: "", note: "Additional Editor", type: "TV Movie", group: "film", year: 2020, role: "Additional Editor", director: "Raymond Ley", production: "AVE Publishing", dist: "ARD / hr", tags: ["TV Movie", "Docudrama"], hues: [220, 10], featured: true },
   { title: "Viva Forever", awards: ["Filmfest München 2021 – Neues Deutsches Kino"], still: "viva", sub: "ZDF – Das kleine Fernsehspiel", ep: "", type: "Feature Film", group: "film", year: 2020, role: "Editor", director: "Sinje Köhler", production: "Filmakademie Baden-Württemberg", dist: "ZDF", tags: ["Feature", "Tragicomedy"], hues: [20, 330], featured: true, video: "xLoLWm0TtN4", links: [{ label: "Trailer (YouTube)", url: "https://www.youtube.com/watch?v=xLoLWm0TtN4" }] },
   { title: "Los Cuatro Vientos", awards: ["Young C. Award 2022", "DOK Leipzig 2021"], still: "cuatro", sub: "SWR", ep: "", note: "Additional Editor", type: "Documentary", group: "film", year: 2019, role: "Additional Editor", director: "Anna-Sophia Richard", production: "Giganten Film", dist: "SWR", tags: ["Documentary"], hues: [220, 20], featured: true },
-  { title: "Clueso – Stadtrandlichter Live", still: "clueso", sub: "Concert film", ep: "", type: "Concert Film", group: "film", also: "music-video", year: 2014, role: "Editor", director: "Baris Aladag", production: "Park17 &amp; Zughafen", dist: "", tags: ["Concert Film"], hues: [200, 30], featured: true, video: "yegDrLD8Uwo", links: [{ label: "Video (YouTube)", url: "https://www.youtube.com/watch?v=yegDrLD8Uwo" }, { label: "Video (Vimeo)", url: "https://vimeo.com/145424453" }] },
-  { title: "AUTO", still: "auto", awards: ["Max Ophüls Preis 2021"], sub: "Max Ophüls Preis 2021", ep: "", type: "Short Film", group: "film", year: 2020, role: "Editor", director: "Jakob Grunert", production: "Kanu Film", dist: "", tags: ["Short Film"], hues: [215, 25], featured: true, vimeo: "499125955", links: [{ label: "Video (Vimeo)", url: "https://vimeo.com/499125955" }] },
+  { title: "Clueso – Stadtrandlichter Live", still: "clueso", sub: "Concert film", ep: "", type: "Concert Film", group: "film", also: "music-video", year: 2014, role: "Editor", director: "Baris Aladag", production: "Park17 &amp; Zughafen", dist: "", tags: ["Concert Film"], hues: [200, 30], featured: true, video: "yegDrLD8Uwo", links: [{ label: "Video (YouTube)", url: "https://www.youtube.com/watch?v=yegDrLD8Uwo" }] },
+  { title: "AUTO", still: "auto", awards: ["Max Ophüls Preis 2021 – Competition"], sub: "Max Ophüls Preis 2021", ep: "", type: "Short Film", group: "film", year: 2020, role: "Editor", director: "Jakob Grunert", production: "Kanu Film", dist: "", tags: ["Short Film"], hues: [215, 25], featured: true, vimeo: "499125955", links: [{ label: "Video (Vimeo)", url: "https://vimeo.com/499125955" }] },
   { title: "Homemade – Casino", still: "homemade", sub: "Netflix", ep: "", note: "", hovNote: "Netflix anthology", type: "Short Film", group: "film", year: 2020, role: "Editor", director: "Sebastian Schipper", production: "Fabula / The Apartment Pictures", dist: "Netflix", tags: ["Short Film"], hues: [25, 10], featured: true, video: "9JaGmaiKRLA", links: [{ label: "Trailer (YouTube)", url: "https://www.youtube.com/watch?v=9JaGmaiKRLA" }] },
   { title: "Charlotte Link – Ohne Schuld", sub: "ARD / Degeto", ep: "", note: "Additional Editor", type: "TV Movie", group: "film", year: 2023, role: "Additional Editor", director: "Roland Suso Richter", production: "W&amp;B Television", dist: "ARD / Degeto", tags: ["TV Movie"], hues: [200, 20], featured: false },
   { title: "Freibadsinfonie", awards: ["Filmschool Fest Munich 2017 – Young Talent Award", "Filmschau Baden-Württemberg 2017 – Best Short Film", "German Camera Award 2018 – Short Film", "Student Academy Awards 2017 – Nominee"], still: "freibad", sub: "Short film", ep: "", type: "Short Film", group: "film", year: 2017, role: "Editor", director: "Sinje Köhler", production: "Filmakademie Baden-Württemberg", dist: "", tags: ["Short Film"], hues: [210, 220], featured: true, video: "nLXD07lQAyw", links: [{ label: "Trailer (YouTube)", url: "https://www.youtube.com/watch?v=nLXD07lQAyw" }] },
@@ -472,8 +500,8 @@ const projects = [
   { title: "Etsy – Das perfekte Geschenk", still: "", sub: "Etsy", ep: "", type: "Commercial", group: "commercial", year: 2020, yearLabel: "2020", role: "Editor", director: "Julie", production: "Kanu Film", dist: "Etsy", tags: ["Commercial"], hues: [25, 340], featured: true, vimeo: "528344468", links: [{ label: "Video (Vimeo)", url: "https://vimeo.com/528344468" }] },
   { title: "SUBWAY – Teriyaki Remix “Taste Like Chicken”", still: "subway", sub: "Subway", ep: "", type: "Commercial", group: "commercial", year: 2020, yearLabel: "2020", role: "Editor", director: "Ben &amp; Julia", production: "", dist: "Subway", tags: ["Commercial"], hues: [110, 60], featured: true, video: "A6t-b7l_4iw", links: [{ label: "Video (YouTube)", url: "https://www.youtube.com/watch?v=A6t-b7l_4iw" }] },
   { title: "Hornbach – Buchstaben", inList: true, still: "", sub: "Hornbach", ep: "", type: "Commercial", group: "commercial", year: 2022, yearLabel: "2022", role: "Editor", director: "Tom Dream", production: "Kanu", dist: "Hornbach", tags: ["Commercial"], hues: [20, 350], featured: true, video: "9HS5WBO3h_s", vimeo: "790959309", links: [{ label: "Video (Vimeo)", url: "https://vimeo.com/790959309" }, { label: "Kurzfassung (YouTube)", url: "https://www.youtube.com/watch?v=9HS5WBO3h_s" }] },
-  { title: "Peter Fox – Zukunft Pink", still: "peter", sub: "Music video", ep: "", type: "Music Video", group: "music-video", year: 2022, yearLabel: "2022", month: 10, role: "Editor", director: "Jakob Grunert", production: "6ank", dist: "—", tags: ["Music Video"], hues: [335, 285], featured: true, video: "kNT87WiK1dg", links: [{ label: "Video (YouTube)", url: "https://www.youtube.com/watch?v=kNT87WiK1dg" }] },
-  { title: "Solomun feat. Jamie Foxx – Ocean", still: "solomun", sub: "Music video", ep: "", type: "Music Video", group: "music-video", year: 2021, yearLabel: "2021", month: 5, role: "Editor", director: "Jakob Grunert", production: "Kanu Film", dist: "—", tags: ["Music Video"], hues: [205, 255], featured: true, video: "60hm8kADQvU", links: [{ label: "Video (YouTube)", url: "https://www.youtube.com/watch?v=60hm8kADQvU" }] },
+  { title: "Peter Fox – Zukunft Pink", still: "peter", sub: "Music video", ep: "", type: "Music Video", group: "music-video", year: 2022, yearLabel: "2022", month: 10, role: "Editor", director: "Jakob Grunert", production: "6ank", dist: "–", tags: ["Music Video"], hues: [335, 285], featured: true, video: "kNT87WiK1dg", links: [{ label: "Video (YouTube)", url: "https://www.youtube.com/watch?v=kNT87WiK1dg" }] },
+  { title: "Solomun feat. Jamie Foxx – Ocean", still: "solomun", sub: "Music video", ep: "", type: "Music Video", group: "music-video", year: 2021, yearLabel: "2021", month: 5, role: "Editor", director: "Jakob Grunert", production: "Kanu Film", dist: "–", tags: ["Music Video"], hues: [205, 255], featured: true, video: "60hm8kADQvU", links: [{ label: "Video (YouTube)", url: "https://www.youtube.com/watch?v=60hm8kADQvU" }] },
   { title: "SEEED – G€LD", still: "seeed", sub: "Music video", ep: "", type: "Music Video", group: "music-video", year: 2019, role: "Editor", director: "Jakob Grunert", production: "Kanu Film", dist: "Warner Music", tags: ["Music Video"], hues: [30, 200], featured: true, video: "OxAP6ieuDgI", links: [{ label: "Video (YouTube)", url: "https://www.youtube.com/watch?v=OxAP6ieuDgI" }] },
   { title: "Marteria – Niemand bringt Marten um", still: "mv_niemand", sub: "Music video", ep: "", type: "Music Video", group: "music-video", year: 2021, yearLabel: "2021", month: 3, role: "Editor", director: "Jakob Grunert", production: "Kanu Film", dist: "", tags: ["Music Video"], hues: [200, 20], featured: true, video: "5mDOuEIbWUE", links: [{ label: "Video (YouTube)", url: "https://www.youtube.com/watch?v=5mDOuEIbWUE" }] },
   { title: "Marteria – Marilyn", still: "mv_marilyn", sub: "Music video", ep: "", type: "Music Video", group: "music-video", year: 2021, role: "Editor", director: "", production: "", dist: "", tags: ["Music Video"], hues: [200, 20], featured: true, video: "jVsIYQicQRY", links: [{ label: "Video (YouTube)", url: "https://www.youtube.com/watch?v=jVsIYQicQRY" }] },
@@ -524,7 +552,7 @@ function drawStill(canvas, hues, seed, key, wide) {
       const d = Math.min(window.devicePixelRatio || 1, 3), cw0 = canvas.clientWidth, ch0 = canvas.clientHeight;
       if (cw0 && ch0) { canvas.width = w = Math.round(cw0 * d); canvas.height = h = Math.round(ch0 * d); }
       ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = "high";
-      const sc = Math.min(w / im.naturalWidth, h / im.naturalHeight), dw = im.naturalWidth * sc, dh = im.naturalHeight * sc;
+      const sc = (canvas.dataset.cover ? Math.max : Math.min)(w / im.naturalWidth, h / im.naturalHeight), dw = im.naturalWidth * sc, dh = im.naturalHeight * sc;
       ctx.fillStyle = "#111"; ctx.fillRect(0, 0, w, h);
       if (Math.abs(dw - w) > 4 || Math.abs(dh - h) > 4) {
         const cs = Math.max(w / im.naturalWidth, h / im.naturalHeight), cw = im.naturalWidth * cs, ch = im.naturalHeight * cs;
@@ -574,16 +602,16 @@ const SELECTED = ["doppel", "cassandra", "peter", "friends", "solomun", "highsta
 const SELECTED_MOBILE = ["doppel", "peter", "cassandra", "solomun", "friends", "highstakes", "nohit", "allmen", "clueso", "viva", "wirecard", "mayday", "freibad", "seeed", "mv_niemand", "mv_romano", "vsk2", "mv5d"]; /* phone: single column, this is the reading order */
 /* Desktop (4 columns): fixed layout, top to bottom per column. Tablet and phone use the order in SELECTED. */
 const LAYOUT4 = [
-  ["doppel", "seeed", "viva", "mv5d", "mv_romano"],
-  ["cassandra", "mayday", "nohit", "allmen"],
+  ["doppel", "mayday", "viva", "mv5d", "mv_romano"],
+  ["cassandra", "seeed", "nohit", "wirecard"],
   ["peter", "solomun", "highstakes", "mv_niemand", "freibad"],
-  ["friends", "clueso", "vsk2", "wirecard"]
+  ["friends", "clueso", "vsk2", "allmen"]
 ];
 const FILM4 = [ /* Film page, desktop (4 columns) */
-  ["doppel", "highstakes", "cuatro", "doppel4", "herzilein"],
-  ["cassandra", "wirecard", "doppel3", "freibad", "schuss", "auto"],
-  ["friends", "viva", "clueso", "homemade", "doppel5", "mayday"],
-  ["nohit", "doppel2", "allmen", "lehman", "milliardenmarsch"]
+  ["doppel", "highstakes", "cuatro", "doppel5", "herzilein"],
+  ["cassandra", "milliardenmarsch", "doppel3", "freibad", "schuss", "auto"],
+  ["friends", "viva", "clueso", "homemade", "doppel4", "mayday"],
+  ["nohit", "doppel2", "allmen", "lehman", "wirecard"]
 ];
 const SEASON_AT = window.innerWidth <= 560 ? [3, 8, 13, 18] : [5, 11, 16, 21]; /* tablet/phone: where seasons 2–5 go in the film list */
 const STACK = { allmen: "nohit" }; /* Allmen always directly below No Hit Wonder (tablet) */
@@ -615,7 +643,21 @@ function render(key) {
     let m = 0; for (let c = 1; c < n; c++) if (hs[c] < hs[m] - 0.001) m = c;
     if (fixed) { const c = LAY.findIndex(col => col.includes(p.still)); if (c > -1) m = c; } else if (key === "selected" && n > 1 && STACK[p.still] && placed[STACK[p.still]] !== undefined) m = placed[STACK[p.still]]; /* sits directly under its partner */
     placed[p.still] = m;
+    b.dataset.r = RATIO[p.still] || 16 / 9; b._draw = () => drawStill(b.querySelector("canvas"), p.hues, i, p.still);
     cols[m].appendChild(b); hs[m] += 1 / (RATIO[p.still] || 16 / 9);
+  });
+  if (n > 1) requestAnimationFrame(() => evenCols(cols));
+}
+/* Even column bottoms: the last landscape still of each shorter column grows (cropped to fill) until all columns end at the same height. */
+function evenCols(cols) {
+  const H = cols.map(c => c.getBoundingClientRect().height), max = Math.max(...H);
+  cols.forEach((c, k) => {
+    const diff = max - H[k]; if (diff < 2) return;
+    const cards = [...c.querySelectorAll(".card")];
+    const pick = cards.slice().reverse().find(x => +x.dataset.r > 1) || cards[cards.length - 1]; if (!pick) return;
+    const st = pick.querySelector(".still"), w = st.getBoundingClientRect().width, h = st.getBoundingClientRect().height;
+    st.style.aspectRatio = w / (h + diff);
+    const cv = pick.querySelector("canvas"); cv.dataset.cover = "1"; pick._draw();
   });
 }
 buttons.forEach(btn => btn.addEventListener("click", () => choose(btn.dataset.key)));
@@ -623,7 +665,7 @@ let curKey = "selected", lastN = 0;
 const colsNow = () => window.innerWidth <= 560 ? 1 : window.innerWidth <= 900 ? 2 : 4;
 lastN = colsNow();
 render("selected"); /* Selected is the start view */
-window.addEventListener("resize", () => { if (colsNow() !== lastN) { lastN = colsNow(); render(curKey); } });
+let rsT, lastW = window.innerWidth; window.addEventListener("resize", () => { if (window.innerWidth === lastW) return; clearTimeout(rsT); rsT = setTimeout(() => { lastW = window.innerWidth; lastN = colsNow(); render(curKey); }, 150); });
 
 const cell = v => (v && v !== "–") ? v : '<span class="dash">–</span>';
 /* Interim version: commercials that are not on the main page are hidden (data kept). Set SHOW_ALL_COMMERCIAL = true to bring the Commercial filter and the full commercial list back. */
@@ -631,7 +673,7 @@ const SHOW_ALL_COMMERCIAL = false;
 if (SHOW_ALL_COMMERCIAL) { const cb = document.querySelector('[data-key="commercial"]'); if (cb) cb.hidden = false; }
 const listed = p => !p.hidden && !p.gridOnly && (SHOW_ALL_COMMERCIAL || p.group !== "commercial" || p.inList || SELECTED.includes(p.still));
 document.getElementById("rows").innerHTML = projects.filter(listed).sort((a, b) => (b.year - a.year) || ((b.month || 0) - (a.month || 0))).map(p =>
-  "<tr><td>" + (p.yearLabel || p.year) + '</td><td class="title">' + p.title + (p.note ? '<span class="note ' + (p.note === "Additional Editor" ? "role" : "info") + '">' + p.note + "</span>" : "") + (p.awards ? '<span class="note aw">' + [].concat(p.awards).join(" \u00b7 ") + "</span>" : "") + "</td><td>" + cell(p.type) + "</td><td>" + cell(p.production) + "</td><td>" + cell(p.director) + "</td><td>" + cell(p.dist) + "</td></tr>"
+  "<tr><td>" + (p.yearLabel || p.year) + '</td><td class="title">' + p.title + (p.note ? '<span class="note ' + (p.note === "Additional Editor" ? "role" : "info") + '">' + p.note + "</span>" : "") + (p.awards ? '<span class="note aw">' + [].concat(p.awards).join(" \u00b7 ") + "</span>" : "") + "</td><td>" + cell(p.type) + "</td><td>" + cell(p.production) + "</td><td>" + cell(p.director) + "</td><td>" + cell(p.dist) + "</td>" + (p.awards ? '<td class="awm"><span class="note aw">' + [].concat(p.awards).join(" \u00b7 ") + "</span></td>" : "") + "</tr>"
 ).join("");
 
 function linkHtml(p, cardOnly) {
@@ -642,7 +684,7 @@ function linkHtml(p, cardOnly) {
 
 const dlg = document.getElementById("dlg");
 function openDialog(p, i) {
-  document.getElementById("dlg-title").textContent = p.title;
+  document.getElementById("dlg-title").textContent = p.title + (p.gridOnly && p.ep ? " – " + p.ep : "");
   document.getElementById("dlg-type").textContent = p.type;
   document.getElementById("dlg-role").textContent = p.role;
   document.getElementById("dlg-year").textContent = p.yearLabel || p.year;
