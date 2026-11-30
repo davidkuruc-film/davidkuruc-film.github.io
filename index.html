@@ -474,7 +474,7 @@ const projects = [
   { title: "VSK – An alle MCees da draußen", still: "vsk", sub: "Music video", ep: "", type: "Music Video", group: "music-video", year: 2018, yearLabel: "2018", month: 8, role: "Editor", director: "Boris Saposchnikow", production: "ifeelfine Film &amp; Design", dist: "", tags: ["Music Video"], hues: [200, 20], featured: true, video: "DXepFXg1Iww", links: [{ label: "Video (YouTube)", url: "https://www.youtube.com/watch?v=DXepFXg1Iww" }] },
   { title: "Romano – Ein Mann für gewisse Stunden", still: "mv_romano", sub: "Music video", ep: "", type: "Music Video", group: "music-video", year: 2021, yearLabel: "2021", month: 12, role: "Editor", director: "Moritz Friedrich", production: "", dist: "", tags: ["Music Video"], hues: [200, 20], featured: true, video: "fSTzwURHb8c", links: [{ label: "Video (YouTube)", url: "https://www.youtube.com/watch?v=fSTzwURHb8c" }] },
   { title: "Philipp Poisel – 10m²", still: "poisel", sub: "Music video", ep: "", type: "Music Video", group: "music-video", year: 2026, yearLabel: "2026", month: 9, role: "Editor", director: "", production: "", dist: "", tags: ["Music Video"], hues: [200, 20], featured: true, video: "N9_p9CZz13I", links: [{ label: "Video (YouTube)", url: "https://www.youtube.com/watch?v=N9_p9CZz13I" }] },
-  { title: "Alice Merton – Hero", still: "merton", sub: "Music video", ep: "", type: "Music Video", group: "music-video", year: 2021, yearLabel: "2021", month: 9, role: "Editor", director: "Anuk Rohde", production: "Studio 11:40", dist: "", tags: ["Music Video"], hues: [200, 20], featured: true, video: "4rHFchfrA4s", links: [{ label: "Video (YouTube)", url: "https://www.youtube.com/watch?v=4rHFchfrA4s" }] },
+  { title: "Alice Merton – Hero", hidden: true, still: "merton", sub: "Music video", ep: "", type: "Music Video", group: "music-video", year: 2021, yearLabel: "2021", month: 9, role: "Editor", director: "Anuk Rohde", production: "Studio 11:40", dist: "", tags: ["Music Video"], hues: [200, 20], featured: true, video: "4rHFchfrA4s", links: [{ label: "Video (YouTube)", url: "https://www.youtube.com/watch?v=4rHFchfrA4s" }] },
   { title: "Sparkasse – Kredit auf Nummer Sparkasse. Der Autokredit.", sub: "", ep: "", type: "Commercial", group: "commercial", year: 2021, role: "Editor", director: "Eoin Glaister", production: "Stink", dist: "", tags: [], hues: [200, 20], featured: false },
   { title: "Hornbach – Große Fahrt", sub: "", ep: "", type: "Commercial", group: "commercial", year: 2020, role: "Editor", director: "", production: "Kanu Film", dist: "", tags: [], hues: [200, 20], featured: false },
   { title: "Rampensau", sub: "", ep: "", note: "Additional Editor", type: "TV Series", group: "film", year: 2019, role: "Additional Editor", director: "", production: "UFA Serial Drama", dist: "VOX", tags: [], hues: [200, 20], featured: false },
@@ -581,7 +581,7 @@ const STACK = { allmen: "nohit" }; /* Allmen always directly below No Hit Wonder
 function render(key) {
   let list = key === "selected"
     ? (window.innerWidth <= 560 ? SELECTED_MOBILE : SELECTED).map(k => projects.find(p => p.still === k)).filter(Boolean)
-    : projects.filter(p => p.featured && (p.group === key || p.also === key));
+    : projects.filter(p => p.featured && !p.hidden && (p.group === key || p.also === key));
   if (key === "music-video") { const a = list.findIndex(p => p.still === "clueso"), c = list.findIndex(p => p.still === "solomun"); if (a > -1 && c > -1) [list[a], list[c]] = [list[c], list[a]]; } /* Jamie Foxx / Solomun first, Clueso takes its old slot */
   if (key === "film") { const a = list.findIndex(p => p.still === "lehman"), c = list.findIndex(p => p.still === "viva"); if (a > -1 && c > -1) [list[a], list[c]] = [list[c], list[a]]; } /* Viva Forever takes Lehman's slot and vice versa */
   grid.innerHTML = "";
@@ -619,7 +619,7 @@ const cell = v => (v && v !== "–") ? v : '<span class="dash">–</span>';
 /* Interim version: commercials that are not on the main page are hidden (data kept). Set SHOW_ALL_COMMERCIAL = true to bring the Commercial filter and the full commercial list back. */
 const SHOW_ALL_COMMERCIAL = false;
 if (SHOW_ALL_COMMERCIAL) { const cb = document.querySelector('[data-key="commercial"]'); if (cb) cb.hidden = false; }
-const listed = p => SHOW_ALL_COMMERCIAL || p.group !== "commercial" || p.inList || SELECTED.includes(p.still);
+const listed = p => !p.hidden && (SHOW_ALL_COMMERCIAL || p.group !== "commercial" || p.inList || SELECTED.includes(p.still));
 document.getElementById("rows").innerHTML = projects.filter(listed).sort((a, b) => (b.year - a.year) || ((b.month || 0) - (a.month || 0))).map(p =>
   "<tr><td>" + (p.yearLabel || p.year) + '</td><td class="title">' + p.title + (p.note ? '<span class="note ' + (p.note === "Additional Editor" ? "role" : "info") + '">' + p.note + "</span>" : "") + (p.awards ? '<span class="note aw">' + [].concat(p.awards).join(" \u00b7 ") + "</span>" : "") + "</td><td>" + cell(p.type) + "</td><td>" + cell(p.production) + "</td><td>" + cell(p.director) + "</td><td>" + cell(p.dist) + "</td></tr>"
 ).join("");
