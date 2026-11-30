@@ -338,6 +338,9 @@ header.top.calm .brand { opacity: 0; pointer-events: none; }
   .card .hov { display: flex; opacity: 0; transition: opacity .45s ease; }
   .card.lt .hov { opacity: 1; }
 }
+/* Portraet etwas kleiner */
+.about { grid-template-columns: 2.4fr 9.6fr; }
+@media (max-width: 900px) { .about { grid-template-columns: 1fr; } .about .pt { max-width: 260px; } }
 </style>
 </head>
 <body>
