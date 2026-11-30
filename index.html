@@ -314,8 +314,6 @@ h1.intro { display: block; font-size: clamp(40px, 5.6vw, 84px); font-weight: 600
 /* Ive: Plakat-Hover einheitlich weich */
 .card .hov { transition: opacity .25s ease; }
 .still canvas { transition: transform .25s ease, filter .25s ease; }
-/* Ingels: Timecode im Footer */
-.tc { margin-left: 14px; font-variant-numeric: tabular-nums; letter-spacing: .08em; opacity: .7; }
 @media (prefers-reduced-motion: reduce) { .card.in { animation: none; } .card:active { transform: none; } .filters .fopts button::after { transition: none; } }
 /* Rams: Name in der Leiste erst, wenn der grosse Name aus dem Bild ist */
 header.top .brand { transition: opacity .3s ease; }
@@ -424,7 +422,7 @@ header.top.calm .brand { opacity: 0; pointer-events: none; }
 
 <footer>
   <div class="wrap">
-    <span>© 2026 David Kuruc <span class="tc" id="tc" title="Time on this page" aria-hidden="true">00:00:00:00</span></span>
+    <span>© 2026 David Kuruc</span>
     <nav aria-label="Legal">
       <a href="#legal" data-doc="doc-legal">Legal Notice</a>
       <a href="#privacy" data-doc="doc-privacy">Privacy Policy</a>
@@ -663,7 +661,7 @@ const LAYOUT4 = [
 ];
 const FILM4 = [
   ["doppel", "highstakes", "cuatro", "doppel5", "herzilein", "auto"],
-  ["cassandra", "freibad", "doppel3", "schuss", "entwurzelt", "milliardenmarsch"],
+  ["cassandra", "freibad", "doppel3", "schuss", "milliardenmarsch", "entwurzelt"],
   ["friends", "allmen", "clueso", "homemade", "doppel4", "wirecard"],
   ["nohit", "doppel2", "viva", "lehman", "mayday"]
 ];
@@ -807,20 +805,6 @@ document.querySelectorAll("dialog.doc").forEach(d => {
 <script>
 /* E-Mail erst im Browser zusammensetzen (weniger Spam durch Adress-Sammler) */
 document.querySelectorAll("a[data-u]").forEach(a => { const e = a.dataset.u + "\u0040" + a.dataset.d; a.href = "mai" + "lto:" + e; a.textContent = e; });
-</script>
-<script>
-/* Timecode: Zeit auf der Seite, 25 Bilder pro Sekunde, laeuft nur wenn der Footer sichtbar ist */
-(function () {
-  var el = document.getElementById("tc"); if (!el) return;
-  var t0 = performance.now(), on = false, slow = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  function p(n) { return (n < 10 ? "0" : "") + n; }
-  function tick() {
-    var f = Math.floor((performance.now() - t0) / 40), fr = f % 25, s = Math.floor(f / 25);
-    el.textContent = p(Math.floor(s / 3600)) + ":" + p(Math.floor(s / 60) % 60) + ":" + p(s % 60) + ":" + p(slow ? 0 : fr);
-    if (on) slow ? setTimeout(tick, 1000) : requestAnimationFrame(tick);
-  }
-  new IntersectionObserver(function (e) { var v = e[0].isIntersecting; if (v && !on) { on = true; tick(); } else on = v; }).observe(el);
-})();
 </script>
 <script>
 (function () {
