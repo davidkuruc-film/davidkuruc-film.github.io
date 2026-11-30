@@ -601,7 +601,7 @@ const projects = [
   { title: "Schuss in der Nacht", still: "schuss", sub: "ARD / hr", ep: "", note: "Additional Editor", type: "TV Movie", group: "film", year: 2020, role: "Additional Editor", director: "Raymond Ley", production: "AVE Publishing", dist: "ARD / hr", tags: ["TV Movie", "Docudrama"], hues: [220, 10], featured: true },
   { title: "Viva Forever", awards: ["Filmfest München 2021 – Neues Deutsches Kino"], still: "viva", sub: "ZDF – Das kleine Fernsehspiel", ep: "", type: "Feature Film", group: "film", year: 2020, role: "Editor", director: "Sinje Köhler", production: "Filmakademie Baden-Württemberg", dist: "ZDF", tags: ["Feature", "Tragicomedy"], hues: [20, 330], featured: true, video: "xLoLWm0TtN4", links: [{ label: "Trailer (YouTube)", url: "https://www.youtube.com/watch?v=xLoLWm0TtN4" }] },
   { title: "Los Cuatro Vientos", awards: ["Young C. Award 2022", "DOK Leipzig 2021"], still: "cuatro", sub: "SWR", ep: "", note: "Additional Editor", type: "Documentary", group: "film", year: 2019, role: "Additional Editor", director: "Anna-Sophia Richard", production: "Giganten Film", dist: "SWR", tags: ["Documentary"], hues: [220, 20], featured: true, vimeo: "675886454", vimeoH: "c8cb7eaed0", links: [{ label: "Trailer (Vimeo)", url: "https://vimeo.com/675886454/c8cb7eaed0" }] },
-  { title: "Clueso – Stadtrandlichter Live", still: "clueso", sub: "Concert film", ep: "", type: "Concert Film", group: "film", also: "music-video", year: 2014, role: "Editor", director: "Baris Aladag", production: "Park17", dist: "Zughafen", tags: ["Concert Film"], hues: [200, 30], featured: true, video: "yegDrLD8Uwo", links: [{ label: "Video (YouTube)", url: "https://www.youtube.com/watch?v=yegDrLD8Uwo" }] },
+  { title: "Clueso – Stadtrandlichter Live", still: "clueso", sub: "Concert film", ep: "", type: "Concert Film", group: "music-video", year: 2014, role: "Editor", director: "Baris Aladag", production: "Park17", dist: "Zughafen", tags: ["Concert Film"], hues: [200, 30], featured: true, video: "yegDrLD8Uwo", links: [{ label: "Video (YouTube)", url: "https://www.youtube.com/watch?v=yegDrLD8Uwo" }] },
   { title: "AUTO", still: "auto", awards: ["Max Ophüls Preis 2021 – Competition"], sub: "Max Ophüls Preis 2021", ep: "", type: "Short Film", group: "film", year: 2020, role: "Editor", director: "Jakob Grunert", production: "Kanu Film", dist: "", tags: ["Short Film"], hues: [215, 25], featured: true, vimeo: "499125955", links: [{ label: "Video (Vimeo)", url: "https://vimeo.com/499125955" }] },
   { title: "Homemade – Casino", still: "homemade", sub: "Netflix", ep: "", note: "", hovNote: "Netflix anthology", type: "Short Film", group: "film", year: 2020, role: "Editor", director: "Sebastian Schipper", production: "Fabula / The Apartment Pictures", dist: "Netflix", tags: ["Short Film"], hues: [25, 10], featured: true, video: "9JaGmaiKRLA", links: [{ label: "Trailer (YouTube)", url: "https://www.youtube.com/watch?v=9JaGmaiKRLA" }] },
   { title: "Charlotte Link – Ohne Schuld", sub: "ARD / Degeto", ep: "", note: "Additional Editor", type: "TV Movie", group: "film", year: 2023, role: "Additional Editor", director: "Roland Suso Richter", production: "W&amp;B Television", dist: "ARD / Degeto", tags: ["TV Movie"], hues: [200, 20], featured: false },
@@ -706,20 +706,20 @@ function choose(key) {
 
 
 /* Selected: hand-picked and mixed across all categories. Order = order of this list (image keys). */
-const SELECTED = ["doppel", "cassandra", "peter", "friends", "highstakes", "seeed", "solomun", "hornbach_buchstaben", "freibad", "nohit", "viva", "allmen", "mayday", "mv5d", "clueso", "mini", "ford_mustang", "wirecard", "mv_romano"]; /* desktop and tablet: order tuned for the column layout */
+const SELECTED = ["doppel", "cassandra", "peter", "friends", "highstakes", "seeed", "solomun", "allmen", "freibad", "nohit", "clueso", "mini", "mayday", "mv5d", "viva", "hornbach_buchstaben", "ford_mustang", "wirecard", "mv_romano"]; /* desktop and tablet: order tuned for the column layout */
 const SELECTED_MOBILE = ["doppel", "peter", "cassandra", "solomun", "friends", "hornbach_buchstaben", "highstakes", "nohit", "mini", "allmen", "clueso", "viva", "mv_romano", "wirecard", "freibad", "ford_mustang", "seeed", "mv5d", "mayday"]; /* phone: single column, this is the reading order */
 /* Desktop (4 columns): fixed layout, top to bottom per column. Tablet and phone use the order in SELECTED. */
 const LAYOUT4 = [
   ["doppel", "highstakes", "freibad", "mayday"],
   ["cassandra", "seeed", "nohit", "mv5d", "ford_mustang"],
-  ["peter", "solomun", "viva", "clueso", "wirecard"],
-  ["friends", "hornbach_buchstaben", "allmen", "mini", "mv_romano"]
+  ["peter", "solomun", "clueso", "viva", "wirecard"],
+  ["friends", "allmen", "mini", "hornbach_buchstaben", "mv_romano"]
 ];
 const FILM4 = [
-  ["doppel", "highstakes", "cuatro", "doppel5", "herzilein", "auto"],
-  ["cassandra", "freibad", "doppel3", "schuss", "milliardenmarsch", "entwurzelt"],
-  ["friends", "allmen", "clueso", "homemade", "doppel4", "wirecard"],
-  ["nohit", "doppel2", "viva", "lehman", "mayday"]
+  ["doppel", "wirecard", "cuatro", "doppel5", "herzilein", "auto"],
+  ["cassandra", "freibad", "homemade", "schuss", "milliardenmarsch", "entwurzelt"],
+  ["friends", "highstakes", "doppel3", "lehman", "doppel4"],
+  ["nohit", "allmen", "viva", "doppel2", "mayday"]
 ];
 const SEASON_AT = window.innerWidth <= 560 ? [3, 8, 13, 18] : [5, 11, 16, 21]; /* tablet/phone: where seasons 2–5 go in the film list */
 const STACK = { allmen: "nohit" }; /* Allmen always directly below No Hit Wonder (tablet) */
@@ -771,7 +771,7 @@ function render(key) {
 }
 let introDone = false;
 /* Even column bottoms: the last landscape still of each shorter column grows (cropped to fill) until all columns end at the same height. */
-const NOSTRETCH = ["sparkasse_auto", "yourself", "poisel", "mv_romano", "fisher"]; /* close-ups that look too big when stretched */
+const NOSTRETCH = ["sparkasse_auto", "yourself", "poisel", "mv_romano", "fisher", "mini"]; /* close-ups that look too big when stretched */
 function evenCols(cols) {
   const H = cols.map(c => c.getBoundingClientRect().height), max = Math.max(...H);
   cols.forEach((c, k) => {
