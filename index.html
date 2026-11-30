@@ -352,6 +352,15 @@ header.top.calm .brand { opacity: 0; pointer-events: none; }
 .filters:not(.open) .fopts { visibility: hidden; pointer-events: none; transition: opacity .35s ease, visibility 0s .4s, max-width .5s ease, padding-top .4s ease; }
 .filters.open .fopts { visibility: visible; }
 @media (max-width: 680px) and (prefers-reduced-motion: reduce) { .work-head .filters, .work-head .filters .fopts { transition: none; } }
+/* Norman: beim ersten Besuch macht das Plus so lange auf sich aufmerksam, bis man Work einmal aufklappt */
+html.fv #ftoggle[aria-expanded="false"] .pm { animation: nudge 2.4s ease-in-out .8s infinite; }
+@media (prefers-reduced-motion: reduce) { html.fv #ftoggle .pm { animation: none !important; } }
+/* Plus reagiert beim Drueberfahren ueber Work oder das Plus */
+@keyframes nudgeHover { 0%, 100% { transform: none; } 45% { transform: rotate(45deg) scale(1.8); } 75% { transform: rotate(0deg) scale(1.25); } }
+@media (hover: hover) {
+  #ftoggle[aria-expanded="false"]:hover .pm, html.fv #ftoggle[aria-expanded="false"]:hover .pm { animation: nudgeHover .7s ease-in-out; }
+}
+@media (prefers-reduced-motion: reduce) { #ftoggle:hover .pm { animation: none !important; } }
 </style>
 </head>
 <body>
@@ -838,6 +847,15 @@ t.addEventListener("click",function(){var o=!f.classList.contains("open");f.clas
   var g = document.getElementById("grid");
   function watch() { io.disconnect(); g.querySelectorAll(".card").forEach(function (c) { if (c.querySelector(".tcap")) io.observe(c); }); }
   new MutationObserver(watch).observe(g, { childList: true }); watch();
+})();
+</script>
+<script>
+(function () {
+  var k = "dk_filters_seen", seen = false;
+  try { seen = localStorage.getItem(k) === "1"; } catch (e) {}
+  if (!seen) document.documentElement.classList.add("fv");
+  var t = document.getElementById("ftoggle"); if (!t) return;
+  t.addEventListener("click", function () { document.documentElement.classList.remove("fv"); try { localStorage.setItem(k, "1"); } catch (e) {} });
 })();
 </script>
 </body>
