@@ -580,11 +580,12 @@ const LAYOUT4 = [
   ["friends", "clueso", "vsk2", "wirecard"]
 ];
 const FILM4 = [ /* Film page, desktop (4 columns) */
-  ["doppel", "highstakes", "doppel4", "cuatro", "herzilein"],
-  ["cassandra", "doppel2", "wirecard", "freibad", "schuss", "auto", "mayday"],
-  ["friends", "doppel3", "viva", "clueso", "homemade"],
-  ["nohit", "allmen", "doppel5", "lehman", "milliardenmarsch"]
+  ["doppel", "highstakes", "cuatro", "doppel4", "herzilein"],
+  ["cassandra", "wirecard", "doppel3", "freibad", "schuss", "auto"],
+  ["friends", "viva", "clueso", "homemade", "doppel5", "mayday"],
+  ["nohit", "doppel2", "allmen", "lehman", "milliardenmarsch"]
 ];
+const SEASON_AT = window.innerWidth <= 560 ? [3, 8, 13, 18] : [5, 11, 16, 21]; /* tablet/phone: where seasons 2–5 go in the film list */
 const STACK = { allmen: "nohit" }; /* Allmen always directly below No Hit Wonder (tablet) */
 function render(key) {
   let list = key === "selected"
@@ -598,7 +599,7 @@ function render(key) {
   const LAY = n === 4 ? ({ selected: LAYOUT4, film: FILM4 })[key] : null;
   const fixed = !!LAY;
   if (fixed) list = LAY.flat().map(k => list.find(p => p.still === k)).filter(Boolean).concat(list.filter(p => !LAY.flat().includes(p.still)));
-  if (key === "film" && !fixed) { const seas = list.filter(p => p.gridOnly); list = list.filter(p => !p.gridOnly); seas.forEach((p, i) => list.splice(Math.min(list.length, 3 + i * 4), 0, p)); } /* spread Doppelhaushälfte seasons through the page on tablet and phone */
+  if (key === "film" && !fixed) { const seas = list.filter(p => p.gridOnly); list = list.filter(p => !p.gridOnly); seas.forEach((p, i) => list.splice(Math.min(list.length, SEASON_AT[i] ?? list.length), 0, p)); } /* spread Doppelhaushälfte seasons through the page on tablet and phone */
   const cols = [], hs = [];
   for (let c = 0; c < n; c++) { const d = document.createElement("div"); d.className = "col"; grid.appendChild(d); cols.push(d); hs.push(0); }
   const placed = {};
