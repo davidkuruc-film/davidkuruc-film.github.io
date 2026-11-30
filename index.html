@@ -729,7 +729,8 @@ if (SHOW_ALL_COMMERCIAL) { const cb = document.querySelector('[data-key="commerc
 const listed = p => !p.hidden && (SHOW_ALL_COMMERCIAL || p.group !== "commercial" || p.inList || SELECTED.includes(p.still));
 const SEASON_ROWS = { doppel: { yearLabel: "2021", year: 2021, ep: "Season 1", awards: ["Deutscher Fernsehpreis – Best Comedy Series, Nominee 2022"] }, doppel2: { year: 2023, month: 1, awards: ["Deutscher Fernsehpreis – Best Comedy Series, Nominee 2023"] }, doppel3: { year: 2023, month: 6 } }; /* Full List: one row per season, years from Crew United */
 const listRows = projects.filter(listed).map(p => /^doppel\d?$/.test(p.still) ? Object.assign({}, p, SEASON_ROWS[p.still] || {}, { title: p.title + " – " + ((SEASON_ROWS[p.still] || {}).ep || p.ep) }) : p);
-document.getElementById("rows").innerHTML = listRows.sort((a, b) => (b.year - a.year) || ((b.month || 0) - (a.month || 0))).map(p =>
+const sortYear = p => { const m = String(p.yearLabel || "").match(/(\d{4})\s*[\u2013-]\s*\d{4}/); return m ? +m[1] + 0.5 : p.year; }; /* ranges like 2022–2023 sit between 2023 and 2022 */
+document.getElementById("rows").innerHTML = listRows.sort((a, b) => (sortYear(b) - sortYear(a)) || ((b.month || 0) - (a.month || 0))).map(p =>
   "<tr><td>" + (p.yearLabel || p.year) + '</td><td class="title">' + p.title + (p.note ? '<span class="note ' + (p.note === "Additional Editor" ? "role" : "info") + '">' + p.note + "</span>" : "") + (p.awards ? '<span class="note aw">' + [].concat(p.awards).join(" \u00b7 ") + "</span>" : "") + "</td><td>" + cell(p.type) + "</td><td>" + cell(p.production) + "</td><td>" + cell(p.director) + "</td><td>" + cell(p.dist) + "</td>" + (p.awards ? '<td class="awm"><span class="note aw">' + [].concat(p.awards).join(" \u00b7 ") + "</span></td>" : "") + "</tr>"
 ).join("");
 
