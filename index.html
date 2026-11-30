@@ -495,6 +495,7 @@ const IMAGES = {
   doppel5: "images/doppel5.jpg",
   milliardenmarsch: "images/milliardenmarsch.jpg",
   herzilein: "images/herzilein.jpg",
+  entwurzelt: "images/entwurzelt.jpg",
   homemade: "images/homemade.jpg",
   auto: "images/auto.jpg",
   subway: "images/subway.jpg",
@@ -502,6 +503,7 @@ const IMAGES = {
   deezer: "images/deezer.jpg",
   clueso: "images/clueso.jpg",
   mayday: "images/mayday.jpg",
+  mayday_poster: "images/mayday-poster.jpg",
   viva: "images/viva.jpg",
   schuss: "images/schuss.jpg",
   cuatro: "images/cuatro.jpg",
@@ -526,7 +528,7 @@ const IMAGES = {
   seeed: "images/seeed.jpg",
   solomun: "images/solomun.jpg"
 };
-const RATIO = {"doppel2": 0.7012, "doppel3": 0.75, "doppel4": 0.7012, "doppel5": 0.7964, "milliardenmarsch": 0.7070, "herzilein": 0.8101, "homemade": 1.0, "auto": 1.7778, "subway": 1.7778, "fisher": 1.7112, "deezer": 2.3819, "clueso": 1.0, "mayday": 2.349, "viva": 0.6877, "schuss": 2.3245, "cuatro": 0.6669, "lehman": 0.6669, "poisel": 1.4986, "merton": 1.7778, "freibad": 0.6959, "mv_romano": 1.7778, "mv_marilyn": 1.7778, "mv_niemand": 1.7778, "mv5d": 1.7778, "vsk2": 1.5, "vsk": 1.5, "doppel": 0.7078, "cassandra": 0.6939, "friends": 0.6766, "wirecard": 0.8908, "peter": 2.0, "allmen": 0.7502, "highstakes": 0.7062, "nohit": 0.7063, "seeed": 1.7778, "solomun": 1.9958};
+const RATIO = {"entwurzelt": 0.7291, "doppel2": 0.7012, "doppel3": 0.75, "doppel4": 0.7012, "doppel5": 0.7964, "milliardenmarsch": 0.7070, "herzilein": 0.8101, "homemade": 1.0, "auto": 1.7778, "subway": 1.7778, "fisher": 1.7112, "deezer": 2.3819, "clueso": 1.0, "mayday": 2.349, "mayday_poster": 0.6669, "viva": 0.6877, "schuss": 2.3245, "cuatro": 0.6669, "lehman": 0.6669, "poisel": 1.4986, "merton": 1.7778, "freibad": 0.6959, "mv_romano": 1.7778, "mv_marilyn": 1.7778, "mv_niemand": 1.7778, "mv5d": 1.7778, "vsk2": 1.5, "vsk": 1.5, "doppel": 0.7078, "cassandra": 0.6939, "friends": 0.6766, "wirecard": 0.8908, "peter": 2.0, "allmen": 0.7502, "highstakes": 0.7062, "nohit": 0.7063, "seeed": 1.7778, "solomun": 1.9958};
 /* ===== EDIT HERE: your projects =====
    One list feeds the work cards and the portfolio table.
    group: "film", "short-form" or "music-video".
@@ -584,7 +586,7 @@ const projects = [
   { title: "Milliardenmarsch", still: "milliardenmarsch", sub: "", ep: "", type: "Short Film", group: "film", year: 2016, role: "Editor", director: "Adrian Goiginger", production: "Filmakademie Baden-Württemberg", dist: "", tags: [], hues: [200, 20], featured: true },
   { title: "Social Spot – Fukushima Water", awards: ["ADC Awards 2016 – Gold", "Deutscher Wirtschaftsfilmpreis 2016 – Nachwuchsfilme, Nominee"], sub: "", ep: "", type: "Short Film", group: "film", year: 2015, role: "Editor", director: "Florian Tscharf", production: "Filmakademie Baden-Württemberg", dist: "", tags: [], hues: [200, 20], featured: false },
   { title: "Wir sind frei", sub: "", ep: "", type: "Short Film", group: "film", year: 2014, role: "Editor", director: "Britta Schöning", production: "Filmakademie Baden-Württemberg", dist: "", tags: [], hues: [200, 20], featured: false },
-  { title: "Entwurzelt", awards: ["Max Ophüls Preis 2014 – Competition"], sub: "", ep: "", type: "Short Film", group: "film", year: 2013, role: "Editor", director: "Duc Ngo Ngoc", production: "Bauhaus-Universität Weimar", dist: "", tags: [], hues: [200, 20], featured: false },
+  { title: "Entwurzelt", still: "entwurzelt", awards: ["Max Ophüls Preis 2014 – Competition"], sub: "", ep: "", type: "Short Film", group: "film", year: 2013, role: "Editor", director: "Duc Ngo Ngoc", production: "Bauhaus-Universität Weimar", dist: "", tags: [], hues: [200, 20], featured: true },
   { title: "toom – Belohnbier", sub: "", ep: "", type: "Commercial", group: "commercial", year: 2021, role: "Editor", director: "Eoin Glaister", production: "Stink", dist: "toom", tags: [], hues: [200, 20], featured: false }
 ];
 
@@ -659,14 +661,15 @@ const LAYOUT4 = [
   ["peter", "solomun", "highstakes", "mv_niemand", "freibad"],
   ["friends", "clueso", "vsk2", "allmen"]
 ];
-const FILM4 = [ /* Film page, desktop (4 columns) */
-  ["doppel", "highstakes", "cuatro", "doppel5", "herzilein"],
-  ["cassandra", "freibad", "doppel3", "schuss", "auto", "milliardenmarsch"],
-  ["friends", "viva", "clueso", "homemade", "doppel4", "mayday"],
-  ["nohit", "doppel2", "allmen", "lehman", "wirecard"]
+const FILM4 = [
+  ["doppel", "highstakes", "cuatro", "doppel5", "herzilein", "auto"],
+  ["cassandra", "freibad", "doppel3", "schuss", "entwurzelt", "milliardenmarsch"],
+  ["friends", "allmen", "clueso", "homemade", "doppel4", "wirecard"],
+  ["nohit", "doppel2", "viva", "lehman", "mayday"]
 ];
 const SEASON_AT = window.innerWidth <= 560 ? [3, 8, 13, 18] : [5, 11, 16, 21]; /* tablet/phone: where seasons 2–5 go in the film list */
 const STACK = { allmen: "nohit" }; /* Allmen always directly below No Hit Wonder (tablet) */
+const FILM_STILL = { mayday: "mayday_poster" };
 function render(key) {
   let list = key === "selected"
     ? (window.innerWidth <= 560 ? SELECTED_MOBILE : SELECTED).map(k => projects.find(p => p.still === k)).filter(Boolean)
@@ -685,19 +688,20 @@ function render(key) {
   const placed = {};
   list.forEach(p => {
     const i = projects.indexOf(p);
+    const sk = (key === "film" && FILM_STILL[p.still]) || p.still; /* film page may show a poster instead */
     const b = document.createElement("div");
     b.className = "card";
     b.innerHTML =
-      '<button type="button" class="still" aria-label="Open ' + p.title + '" style="aspect-ratio:' + (RATIO[p.still] || 16 / 9) + '"><canvas width="' + Math.round((RATIO[p.still] || 16 / 9) >= 1 ? 960 : 800) + '" height="' + Math.round(((RATIO[p.still] || 16 / 9) >= 1 ? 960 : 800) / (RATIO[p.still] || 16 / 9)) + '"></canvas></button>' +
-      ((RATIO[p.still] || 16 / 9) > 1.05 ? '<div class="tcap">' + p.title + '</div>' : '') +
+      '<button type="button" class="still" aria-label="Open ' + p.title + '" style="aspect-ratio:' + (RATIO[sk] || 16 / 9) + '"><canvas width="' + Math.round((RATIO[sk] || 16 / 9) >= 1 ? 960 : 800) + '" height="' + Math.round(((RATIO[sk] || 16 / 9) >= 1 ? 960 : 800) / (RATIO[sk] || 16 / 9)) + '"></canvas></button>' +
+      ((RATIO[sk] || 16 / 9) > 1.05 ? '<div class="tcap">' + p.title + '</div>' : '') +
       '<div class="hov"><span class="k">' + p.type + (p.role === 'Additional Editor' ? ' · Additional Editor' : '') + (p.hovNote ? ' · ' + p.hovNote : '') + '</span><span class="t">' + p.title + '</span></div>';
-    drawStill(b.querySelector("canvas"), p.hues, i, p.still);
+    drawStill(b.querySelector("canvas"), p.hues, i, sk);
     b.addEventListener("click", e => { if (e.target.closest("a")) return; openDialog(p, i); });
     let m = 0; for (let c = 1; c < n; c++) if (hs[c] < hs[m] - 0.001) m = c;
     if (fixed) { const c = LAY.findIndex(col => col.includes(p.still)); if (c > -1) m = c; } else if (key === "selected" && n > 1 && STACK[p.still] && placed[STACK[p.still]] !== undefined) m = placed[STACK[p.still]]; /* sits directly under its partner */
     placed[p.still] = m;
-    b.dataset.r = RATIO[p.still] || 16 / 9; b._draw = () => drawStill(b.querySelector("canvas"), p.hues, i, p.still);
-    cols[m].appendChild(b); hs[m] += 1 / (RATIO[p.still] || 16 / 9);
+    b.dataset.r = RATIO[sk] || 16 / 9; b._draw = () => drawStill(b.querySelector("canvas"), p.hues, i, sk);
+    cols[m].appendChild(b); hs[m] += 1 / (RATIO[sk] || 16 / 9);
   });
   if (n > 1) requestAnimationFrame(() => evenCols(cols));
   if (!introDone) { introDone = true; cols.forEach((c, ci) => [...c.children].forEach((el, ri) => { el.classList.add("in"); el.style.animationDelay = (ri * 4 + ci) * 70 + "ms"; })); }
