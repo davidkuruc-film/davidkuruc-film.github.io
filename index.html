@@ -580,7 +580,7 @@ const projects = [
   { title: "Lehman. Gier frisst Herz", awards: ["New York Festivals TV &amp; Film Awards – Silver World Medal"], still: "lehman", sub: "ARD", ep: "", type: "TV Movie", group: "film", year: 2018, role: "Editor", director: "Raymond Ley", production: "AVE Publishing", dist: "ARD / hr", tags: ["TV Movie", "Docudrama"], hues: [40, 210], featured: true },
   { title: "Schuss in der Nacht", still: "schuss", sub: "ARD / hr", ep: "", note: "Additional Editor", type: "TV Movie", group: "film", year: 2020, role: "Additional Editor", director: "Raymond Ley", production: "AVE Publishing", dist: "ARD / hr", tags: ["TV Movie", "Docudrama"], hues: [220, 10], featured: true },
   { title: "Viva Forever", awards: ["Filmfest München 2021 – Neues Deutsches Kino"], still: "viva", sub: "ZDF – Das kleine Fernsehspiel", ep: "", type: "Feature Film", group: "film", year: 2020, role: "Editor", director: "Sinje Köhler", production: "Filmakademie Baden-Württemberg", dist: "ZDF", tags: ["Feature", "Tragicomedy"], hues: [20, 330], featured: true, video: "xLoLWm0TtN4", links: [{ label: "Trailer (YouTube)", url: "https://www.youtube.com/watch?v=xLoLWm0TtN4" }] },
-  { title: "Los Cuatro Vientos", awards: ["Young C. Award 2022", "DOK Leipzig 2021"], still: "cuatro", sub: "SWR", ep: "", note: "Additional Editor", type: "Documentary", group: "film", year: 2019, role: "Additional Editor", director: "Anna-Sophia Richard", production: "Giganten Film", dist: "SWR", tags: ["Documentary"], hues: [220, 20], featured: true },
+  { title: "Los Cuatro Vientos", awards: ["Young C. Award 2022", "DOK Leipzig 2021"], still: "cuatro", sub: "SWR", ep: "", note: "Additional Editor", type: "Documentary", group: "film", year: 2019, role: "Additional Editor", director: "Anna-Sophia Richard", production: "Giganten Film", dist: "SWR", tags: ["Documentary"], hues: [220, 20], featured: true, vimeo: "675886454", vimeoH: "c8cb7eaed0", links: [{ label: "Trailer (Vimeo)", url: "https://vimeo.com/675886454/c8cb7eaed0" }] },
   { title: "Clueso – Stadtrandlichter Live", still: "clueso", sub: "Concert film", ep: "", type: "Concert Film", group: "film", also: "music-video", year: 2014, role: "Editor", director: "Baris Aladag", production: "Park17", dist: "Zughafen", tags: ["Concert Film"], hues: [200, 30], featured: true, video: "yegDrLD8Uwo", links: [{ label: "Video (YouTube)", url: "https://www.youtube.com/watch?v=yegDrLD8Uwo" }] },
   { title: "AUTO", still: "auto", awards: ["Max Ophüls Preis 2021 – Competition"], sub: "Max Ophüls Preis 2021", ep: "", type: "Short Film", group: "film", year: 2020, role: "Editor", director: "Jakob Grunert", production: "Kanu Film", dist: "", tags: ["Short Film"], hues: [215, 25], featured: true, vimeo: "499125955", links: [{ label: "Video (Vimeo)", url: "https://vimeo.com/499125955" }] },
   { title: "Homemade – Casino", still: "homemade", sub: "Netflix", ep: "", note: "", hovNote: "Netflix anthology", type: "Short Film", group: "film", year: 2020, role: "Editor", director: "Sebastian Schipper", production: "Fabula / The Apartment Pictures", dist: "Netflix", tags: ["Short Film"], hues: [25, 10], featured: true, video: "9JaGmaiKRLA", links: [{ label: "Trailer (YouTube)", url: "https://www.youtube.com/watch?v=9JaGmaiKRLA" }] },
@@ -789,7 +789,7 @@ function openDialog(p, i) {
   /* One click: opening a project with a video loads the player from YouTube / Vimeo right away (see Privacy Policy). In previews it stays a link. */
   const svc = p.vimeo ? "Vimeo" : p.video ? "YouTube" : "";
   if (!svc) return;
-  const url = p.vimeo ? "https://vimeo.com/" + p.vimeo : "https://www.youtube.com/watch?v=" + p.video;
+  const url = p.vimeo ? "https://vimeo.com/" + p.vimeo + (p.vimeoH ? "/" + p.vimeoH : "") : "https://www.youtube.com/watch?v=" + p.video;
   let inFrame = false; try { inFrame = window.self !== window.top; } catch (e) { inFrame = true; }
   const sandboxed = inFrame || location.protocol === "blob:" || /claude|anthropic/i.test(location.hostname);
   if (sandboxed) {
@@ -806,7 +806,7 @@ function openDialog(p, i) {
   f.allow = "autoplay; fullscreen; picture-in-picture; encrypted-media";
   f.allowFullscreen = true;
   f.referrerPolicy = "strict-origin-when-cross-origin";
-  f.src = p.vimeo ? "https://player.vimeo.com/video/" + p.vimeo + "?autoplay=1&dnt=1"
+  f.src = p.vimeo ? "https://player.vimeo.com/video/" + p.vimeo + "?" + (p.vimeoH ? "h=" + p.vimeoH + "&" : "") + "autoplay=1&dnt=1"
                   : "https://www.youtube-nocookie.com/embed/" + p.video + "?autoplay=1&playsinline=1&rel=0";
   box.appendChild(f);
 }
