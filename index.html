@@ -341,6 +341,17 @@ header.top.calm .brand { opacity: 0; pointer-events: none; }
 /* Portraet etwas kleiner */
 .about { grid-template-columns: 2.4fr 9.6fr; }
 @media (max-width: 900px) { .about { grid-template-columns: 1fr; } .about .pt { max-width: 260px; } }
+/* Handy: Filter klappen weich nach unten auf statt seitlich hineinzuspringen */
+@media (max-width: 680px) {
+  .work-head { row-gap: 0; }
+  .work-head .filters { flex-basis: 100%; display: grid; grid-template-rows: 0fr; transition: grid-template-rows .4s ease; }
+  .work-head .filters.open { grid-template-rows: 1fr; }
+  .work-head .filters .fopts, .work-head .filters.open .fopts { min-height: 0; overflow: hidden; max-width: none; flex-wrap: wrap; white-space: normal; padding-top: 0; transition: opacity .35s ease, padding-top .4s ease; }
+  .work-head .filters.open .fopts { padding-top: 6px; }
+}
+.filters:not(.open) .fopts { visibility: hidden; pointer-events: none; transition: opacity .35s ease, visibility 0s .4s, max-width .5s ease, padding-top .4s ease; }
+.filters.open .fopts { visibility: visible; }
+@media (max-width: 680px) and (prefers-reduced-motion: reduce) { .work-head .filters, .work-head .filters .fopts { transition: none; } }
 </style>
 </head>
 <body>
