@@ -400,6 +400,10 @@ h1,h2,h3,header.top .brand,.card .hov .t,dialog h2,dialog h3{font-family:"Gabari
 <script>
 /* Preview images (your own files, cropped to 16:9). Projects without a "still" key show a generated placeholder. */
 const IMAGES = {
+  doppel2: "images/doppel2.jpg",
+  doppel3: "images/doppel3.jpg",
+  doppel4: "images/doppel4.jpg",
+  doppel5: "images/doppel5.jpg",
   milliardenmarsch: "images/milliardenmarsch.jpg",
   herzilein: "images/herzilein.jpg",
   homemade: "images/homemade.jpg",
@@ -433,7 +437,7 @@ const IMAGES = {
   seeed: "images/seeed.jpg",
   solomun: "images/solomun.jpg"
 };
-const RATIO = {"milliardenmarsch": 0.7070, "herzilein": 0.8101, "homemade": 1.0, "auto": 1.7778, "subway": 1.7778, "fisher": 1.7112, "deezer": 2.3819, "clueso": 1.0, "mayday": 2.349, "viva": 0.6877, "schuss": 2.3245, "cuatro": 0.6669, "lehman": 0.6669, "poisel": 1.4986, "merton": 1.7778, "freibad": 0.6959, "mv_romano": 1.7778, "mv_marilyn": 1.7778, "mv_niemand": 1.7778, "mv5d": 1.7778, "vsk2": 1.5, "vsk": 1.5, "doppel": 0.7078, "cassandra": 0.6939, "friends": 0.6766, "wirecard": 0.8908, "peter": 2.0, "allmen": 0.7502, "highstakes": 0.7071, "nohit": 0.7063, "seeed": 1.7778, "solomun": 1.9958};
+const RATIO = {"doppel2": 0.7012, "doppel3": 0.75, "doppel4": 0.7012, "doppel5": 0.7964, "milliardenmarsch": 0.7070, "herzilein": 0.8101, "homemade": 1.0, "auto": 1.7778, "subway": 1.7778, "fisher": 1.7112, "deezer": 2.3819, "clueso": 1.0, "mayday": 2.349, "viva": 0.6877, "schuss": 2.3245, "cuatro": 0.6669, "lehman": 0.6669, "poisel": 1.4986, "merton": 1.7778, "freibad": 0.6959, "mv_romano": 1.7778, "mv_marilyn": 1.7778, "mv_niemand": 1.7778, "mv5d": 1.7778, "vsk2": 1.5, "vsk": 1.5, "doppel": 0.7078, "cassandra": 0.6939, "friends": 0.6766, "wirecard": 0.8908, "peter": 2.0, "allmen": 0.7502, "highstakes": 0.7071, "nohit": 0.7063, "seeed": 1.7778, "solomun": 1.9958};
 /* ===== EDIT HERE: your projects =====
    One list feeds the work cards and the portfolio table.
    group: "film", "short-form" or "music-video".
@@ -442,6 +446,10 @@ const RATIO = {"milliardenmarsch": 0.7070, "herzilein": 0.8101, "homemade": 1.0,
    The hues generate a placeholder still for now. */
 const projects = [
   { title: "Doppelhaushälfte", awards: ["Deutscher Fernsehpreis – Best Comedy Series, Nominee 2022 &amp; 2023"], still: "doppel", sub: "ZDFneo", ep: "Seasons 2021–2026", type: "TV Series", group: "film", year: 2026, yearLabel: "2021–2026", hovNote: "Seasons 1–5", role: "Editor", director: "Various", production: "Iconoclast Films", dist: "ZDFneo", tags: ["Series"], hues: [95, 180], featured: true, video: "BBK9jy-HQ9I", links: [{ label: "Trailer (YouTube)", url: "https://www.youtube.com/watch?v=BBK9jy-HQ9I" }, { label: "ZDFmediathek", url: "https://www.zdf.de/serien/doppelhaushaelfte-102" }] },
+  { title: "Doppelhaushälfte", gridOnly: true, still: "doppel2", sub: "ZDFneo", ep: "Season 2", type: "TV Series", group: "film", year: 2026, yearLabel: "Season 2", hovNote: "Season 2", role: "Editor", director: "Various", production: "Iconoclast Films", dist: "ZDFneo", tags: ["Series"], hues: [95, 180], featured: true, links: [{ label: "ZDFmediathek", url: "https://www.zdf.de/serien/doppelhaushaelfte-102" }] },
+  { title: "Doppelhaushälfte", gridOnly: true, still: "doppel3", sub: "ZDFneo", ep: "Season 3", type: "TV Series", group: "film", year: 2026, yearLabel: "Season 3", hovNote: "Season 3", role: "Editor", director: "Various", production: "Iconoclast Films", dist: "ZDFneo", tags: ["Series"], hues: [95, 180], featured: true, links: [{ label: "ZDFmediathek", url: "https://www.zdf.de/serien/doppelhaushaelfte-102" }] },
+  { title: "Doppelhaushälfte", gridOnly: true, still: "doppel4", sub: "ZDFneo", ep: "Season 4", type: "TV Series", group: "film", year: 2026, yearLabel: "Season 4", hovNote: "Season 4", role: "Editor", director: "Various", production: "Iconoclast Films", dist: "ZDFneo", tags: ["Series"], hues: [95, 180], featured: true, links: [{ label: "ZDFmediathek", url: "https://www.zdf.de/serien/doppelhaushaelfte-102" }] },
+  { title: "Doppelhaushälfte", gridOnly: true, still: "doppel5", sub: "ZDFneo", ep: "Season 5", type: "TV Series", group: "film", year: 2026, yearLabel: "Season 5", hovNote: "Season 5", role: "Editor", director: "Various", production: "Iconoclast Films", dist: "ZDFneo", tags: ["Series"], hues: [95, 180], featured: true, links: [{ label: "ZDFmediathek", url: "https://www.zdf.de/serien/doppelhaushaelfte-102" }] },
   { title: "Cassandra", awards: ["Blauer Panther – TV &amp; Streaming Award 2025 – Best Actress: Lavinia Wilson (Winner)"], still: "cassandra", sub: "Netflix", ep: "", type: "Limited Series", group: "film", year: 2024, role: "Editor", director: "Benjamin Gutsche", production: "Rat Pack Filmproduktion", dist: "Netflix", tags: ["Limited Series", "Thriller"], hues: [265, 190], featured: true, video: "uUx9tr3Cfuk", links: [{ label: "Trailer (YouTube)", url: "https://www.youtube.com/watch?v=uUx9tr3Cfuk" }] },
   { title: "Friends Sex and Games", awards: ["Seriencamp Festival 2026 – Premiere"], still: "friends", sub: "Prime Video", ep: "", type: "TV Series", group: "film", year: 2025, role: "Editor", director: "Sinje Köhler &amp; Barbara Kronenberg", production: "UFA Fiction", dist: "Prime Video", tags: ["Series"], hues: [330, 20], featured: true, video: "wu8fg04W3VA", links: [{ label: "Teaser (YouTube)", url: "https://www.youtube.com/watch?v=wu8fg04W3VA" }] },
   { title: "No Hit Wonder", awards: ["IFFR Rotterdam 2026"], still: "nohit", sub: "Warner Bros.", ep: "", note: "Additional Editor", type: "Feature Film", group: "film", year: 2025, role: "Additional Editor", director: "Florian Dietrich", production: "Pantaleon Films", dist: "Warner Bros.", tags: ["Feature"], hues: [215, 235], featured: true, video: "gKiWM_2IGjM", links: [{ label: "Trailer (YouTube)", url: "https://www.youtube.com/watch?v=gKiWM_2IGjM" }] },
@@ -572,10 +580,10 @@ const LAYOUT4 = [
   ["friends", "clueso", "vsk2", "wirecard"]
 ];
 const FILM4 = [ /* Film page, desktop (4 columns) */
-  ["doppel", "highstakes", "cuatro"],
-  ["cassandra", "wirecard", "freibad", "schuss", "auto"],
-  ["friends", "viva", "clueso", "homemade"],
-  ["nohit", "allmen", "lehman", "mayday"]
+  ["doppel", "highstakes", "doppel4", "cuatro", "herzilein"],
+  ["cassandra", "doppel2", "wirecard", "freibad", "schuss", "auto", "mayday"],
+  ["friends", "doppel3", "viva", "clueso", "homemade"],
+  ["nohit", "allmen", "doppel5", "lehman", "milliardenmarsch"]
 ];
 const STACK = { allmen: "nohit" }; /* Allmen always directly below No Hit Wonder (tablet) */
 function render(key) {
@@ -590,6 +598,7 @@ function render(key) {
   const LAY = n === 4 ? ({ selected: LAYOUT4, film: FILM4 })[key] : null;
   const fixed = !!LAY;
   if (fixed) list = LAY.flat().map(k => list.find(p => p.still === k)).filter(Boolean).concat(list.filter(p => !LAY.flat().includes(p.still)));
+  if (key === "film" && !fixed) { const seas = list.filter(p => p.gridOnly); list = list.filter(p => !p.gridOnly); seas.forEach((p, i) => list.splice(Math.min(list.length, 3 + i * 4), 0, p)); } /* spread Doppelhaushälfte seasons through the page on tablet and phone */
   const cols = [], hs = [];
   for (let c = 0; c < n; c++) { const d = document.createElement("div"); d.className = "col"; grid.appendChild(d); cols.push(d); hs.push(0); }
   const placed = {};
@@ -619,7 +628,7 @@ const cell = v => (v && v !== "–") ? v : '<span class="dash">–</span>';
 /* Interim version: commercials that are not on the main page are hidden (data kept). Set SHOW_ALL_COMMERCIAL = true to bring the Commercial filter and the full commercial list back. */
 const SHOW_ALL_COMMERCIAL = false;
 if (SHOW_ALL_COMMERCIAL) { const cb = document.querySelector('[data-key="commercial"]'); if (cb) cb.hidden = false; }
-const listed = p => !p.hidden && (SHOW_ALL_COMMERCIAL || p.group !== "commercial" || p.inList || SELECTED.includes(p.still));
+const listed = p => !p.hidden && !p.gridOnly && (SHOW_ALL_COMMERCIAL || p.group !== "commercial" || p.inList || SELECTED.includes(p.still));
 document.getElementById("rows").innerHTML = projects.filter(listed).sort((a, b) => (b.year - a.year) || ((b.month || 0) - (a.month || 0))).map(p =>
   "<tr><td>" + (p.yearLabel || p.year) + '</td><td class="title">' + p.title + (p.note ? '<span class="note ' + (p.note === "Additional Editor" ? "role" : "info") + '">' + p.note + "</span>" : "") + (p.awards ? '<span class="note aw">' + [].concat(p.awards).join(" \u00b7 ") + "</span>" : "") + "</td><td>" + cell(p.type) + "</td><td>" + cell(p.production) + "</td><td>" + cell(p.director) + "</td><td>" + cell(p.dist) + "</td></tr>"
 ).join("");
