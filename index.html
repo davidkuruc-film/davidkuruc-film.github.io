@@ -370,6 +370,17 @@ html.fv #ftoggle[aria-expanded="false"] .pm { animation: nudge 2.4s ease-in-out 
 .cinfo .icons svg { width: 26px; height: 26px; }
 .cinfo .icons a[aria-label="Crew United"] { width: 48px; }
 .cinfo .icons .cu { display: block; width: 39px; height: 26px; background: currentColor; -webkit-mask: url(images/crewunited.png) center / contain no-repeat; mask: url(images/crewunited.png) center / contain no-repeat; }
+/* Full List ist nicht klickbar, also auch kein Hover-Effekt */
+tbody tr:hover td { background: none !important; }
+/* Textkacheln fuer Spots ohne Standbild */
+.card.txt .still { position: relative; background: #1a1614; }
+.card.txt canvas { visibility: hidden; }
+.card.txt .tt { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 8px; padding: 16px; text-align: center; pointer-events: none; }
+.card.txt .tt b { font-family: "Gabarito", system-ui, sans-serif; font-weight: 600; font-size: clamp(22px, 2.2vw, 34px); line-height: 1; letter-spacing: -.01em; text-transform: uppercase; color: var(--text); }
+.card.txt .tt i { font-style: normal; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); max-width: 90%; }
+.card.txt .tcap { display: none !important; }
+@media (hover: hover) { .card.txt:hover .tt { opacity: 0; transition: opacity .25s ease; } }
+@media (hover: none) and (pointer: coarse) { .card.txt .hov { display: none !important; } }
 </style>
 </head>
 <body>
@@ -396,7 +407,7 @@ html.fv #ftoggle[aria-expanded="false"] .pm { animation: nudge 2.4s ease-in-out 
             <button type="button" data-key="selected" aria-pressed="true">Selected</button>
             <button type="button" data-key="film" aria-pressed="false">Film &amp; Series</button>
             <button type="button" data-key="commercial" aria-pressed="false" hidden>Commercial</button>
-            <button type="button" data-key="music-video" aria-pressed="false">Music Video</button>
+            <button type="button" data-key="music-video" aria-pressed="false">Music Video &amp; Commercial</button>
           </div>
         </div>
       </div>
@@ -534,6 +545,15 @@ const IMAGES = {
   clueso: "images/clueso.jpg",
   mayday: "images/mayday.jpg",
   mayday_poster: "images/mayday-poster.jpg",
+  sparkasse_privat: "images/sparkasse_privat.jpg",
+  sparkasse_auto: "images/sparkasse_auto.jpg",
+  ford_mustang: "images/ford_mustang.jpg",
+  business_bike: "images/business_bike.jpg",
+  mini: "images/mini.jpg",
+  hornbach_buchstaben: "images/hornbach_buchstaben.jpg",
+  etsy: "images/etsy.jpg",
+  fukushima: "images/fukushima.jpg",
+  yourself: "images/yourself.jpg",
   viva: "images/viva.jpg",
   schuss: "images/schuss.jpg",
   cuatro: "images/cuatro.jpg",
@@ -558,7 +578,7 @@ const IMAGES = {
   seeed: "images/seeed.jpg",
   solomun: "images/solomun.jpg"
 };
-const RATIO = {"entwurzelt": 0.7291, "doppel2": 0.7012, "doppel3": 0.75, "doppel4": 0.7012, "doppel5": 0.7964, "milliardenmarsch": 0.7070, "herzilein": 0.8101, "homemade": 1.0, "auto": 1.7778, "subway": 1.7778, "fisher": 1.7112, "deezer": 2.3819, "clueso": 1.0, "mayday": 2.349, "mayday_poster": 0.6669, "viva": 0.6877, "schuss": 2.3245, "cuatro": 0.6669, "lehman": 0.6669, "poisel": 1.4986, "merton": 1.7778, "freibad": 0.6959, "mv_romano": 1.7778, "mv_marilyn": 1.7778, "mv_niemand": 1.7778, "mv5d": 1.7778, "vsk2": 1.5, "vsk": 1.5, "doppel": 0.7078, "cassandra": 0.6939, "friends": 0.6766, "wirecard": 0.8908, "peter": 2.0, "allmen": 0.7502, "highstakes": 0.7062, "nohit": 0.7063, "seeed": 1.7778, "solomun": 1.9958};
+const RATIO = {"sparkasse_privat": 1.7778, "sparkasse_auto": 1.7778, "ford_mustang": 1.7778, "business_bike": 1.7778, "mini": 1.7778, "hornbach_buchstaben": 1.7778, "etsy": 1.7778, "fukushima": 1.7778, "yourself": 1.7778, "entwurzelt": 0.7291, "doppel2": 0.7012, "doppel3": 0.75, "doppel4": 0.7012, "doppel5": 0.7964, "milliardenmarsch": 0.7070, "herzilein": 0.8101, "homemade": 1.0, "auto": 1.7778, "subway": 1.7778, "fisher": 1.7112, "deezer": 2.3819, "clueso": 1.0, "mayday": 2.349, "mayday_poster": 0.6669, "viva": 0.6877, "schuss": 2.3245, "cuatro": 0.6669, "lehman": 0.6669, "poisel": 1.7778, "merton": 1.7778, "freibad": 0.6959, "mv_romano": 1.7778, "mv_marilyn": 1.7778, "mv_niemand": 1.7778, "mv5d": 1.7778, "vsk2": 1.5, "vsk": 1.5, "doppel": 0.7078, "cassandra": 0.6939, "friends": 0.6766, "wirecard": 0.8908, "peter": 2.0, "allmen": 0.7502, "highstakes": 0.7062, "nohit": 0.7063, "seeed": 1.7778, "solomun": 1.9958};
 /* ===== EDIT HERE: your projects =====
    One list feeds the work cards and the portfolio table.
    group: "film", "short-form" or "music-video".
@@ -575,9 +595,9 @@ const projects = [
   { title: "Friends Sex and Games", awards: ["Seriencamp Festival 2026 – Premiere"], still: "friends", sub: "Prime Video", ep: "", type: "TV Series", group: "film", year: 2025, role: "Editor", director: "Sinje Köhler &amp; Barbara Kronenberg", production: "UFA Fiction", dist: "Prime Video", tags: ["Series"], hues: [330, 20], featured: true, video: "wu8fg04W3VA", links: [{ label: "Teaser (YouTube)", url: "https://www.youtube.com/watch?v=wu8fg04W3VA" }] },
   { title: "No Hit Wonder", awards: ["IFFR Rotterdam 2026"], still: "nohit", sub: "Warner Bros.", ep: "", note: "Additional Editor", type: "Feature Film", group: "film", year: 2025, role: "Additional Editor", director: "Florian Dietrich", production: "Pantaleon Films", dist: "Warner Bros.", tags: ["Feature"], hues: [215, 235], featured: true, video: "gKiWM_2IGjM", links: [{ label: "Trailer (YouTube)", url: "https://www.youtube.com/watch?v=gKiWM_2IGjM" }] },
   { title: "High Stakes", awards: ["Filmfest München 2025 – Neues Deutsches Fernsehen", "Blauer Panther – TV &amp; Streaming Award 2026 – Best Actress: Via Jikeli (Nominee)"], still: "highstakes", sub: "ZDFneo", ep: "", type: "TV Series", group: "film", year: 2024, month: 2, role: "Editor", director: "Marijana Verhoef", production: "Odeon Fiction", dist: "ZDFneo", tags: ["Series"], hues: [10, 340], featured: true, video: "wIKQkrLAXDg", links: [{ label: "Trailer (YouTube)", url: "https://www.youtube.com/watch?v=wIKQkrLAXDg" }, { label: "ZDFmediathek", url: "https://www.zdf.de/serien/high-stakes-100" }] },
-  { title: "Allmen und das Geheimnis des Koi", still: "allmen", sub: "ARD Degeto", ep: "", type: "TV Movie", group: "film", year: 2023, role: "Editor", director: "Sinje Köhler", production: "UFA Fiction", dist: "ARD / Degeto", tags: ["TV Movie"], hues: [160, 40], featured: true },
+  { title: "Allmen und das Geheimnis des Koi", still: "allmen", sub: "ARD Degeto", ep: "", type: "TV Movie", group: "film", year: 2023, role: "Editor", director: "Sinje Köhler", production: "UFA Fiction", dist: "ARD / Degeto", tags: ["TV Movie"], hues: [160, 40], featured: true, vimeo: "1191834639", vimeoH: "6d1921ec8a" },
   { title: "Der große Fake – Die Wirecard-Story", still: "wirecard", sub: "RTL / TVNOW", ep: "", type: "TV Movie", group: "film", year: 2021, role: "Editor", director: "Raymond Ley", production: "UFA Fiction", dist: "RTL / TVNOW", tags: ["Docu-Fiction"], hues: [30, 350], featured: true, video: "2sM9Uxlc7vs", links: [{ label: "Trailer (YouTube)", url: "https://www.youtube.com/watch?v=2sM9Uxlc7vs" }] },
-  { title: "Lehman. Gier frisst Herz", awards: ["New York Festivals TV &amp; Film Awards – Silver World Medal"], still: "lehman", sub: "ARD", ep: "", type: "TV Movie", group: "film", year: 2018, role: "Editor", director: "Raymond Ley", production: "AVE Publishing", dist: "ARD / hr", tags: ["TV Movie", "Docudrama"], hues: [40, 210], featured: true },
+  { title: "Lehman. Gier frisst Herz", awards: ["New York Festivals TV &amp; Film Awards – Silver World Medal"], still: "lehman", sub: "ARD", ep: "", type: "TV Movie", group: "film", year: 2018, role: "Editor", director: "Raymond Ley", production: "AVE Publishing", dist: "ARD / hr", tags: ["TV Movie", "Docudrama"], hues: [40, 210], featured: true, vimeo: "297563280" },
   { title: "Schuss in der Nacht", still: "schuss", sub: "ARD / hr", ep: "", note: "Additional Editor", type: "TV Movie", group: "film", year: 2020, role: "Additional Editor", director: "Raymond Ley", production: "AVE Publishing", dist: "ARD / hr", tags: ["TV Movie", "Docudrama"], hues: [220, 10], featured: true },
   { title: "Viva Forever", awards: ["Filmfest München 2021 – Neues Deutsches Kino"], still: "viva", sub: "ZDF – Das kleine Fernsehspiel", ep: "", type: "Feature Film", group: "film", year: 2020, role: "Editor", director: "Sinje Köhler", production: "Filmakademie Baden-Württemberg", dist: "ZDF", tags: ["Feature", "Tragicomedy"], hues: [20, 330], featured: true, video: "xLoLWm0TtN4", links: [{ label: "Trailer (YouTube)", url: "https://www.youtube.com/watch?v=xLoLWm0TtN4" }] },
   { title: "Los Cuatro Vientos", awards: ["Young C. Award 2022", "DOK Leipzig 2021"], still: "cuatro", sub: "SWR", ep: "", note: "Additional Editor", type: "Documentary", group: "film", year: 2019, role: "Additional Editor", director: "Anna-Sophia Richard", production: "Giganten Film", dist: "SWR", tags: ["Documentary"], hues: [220, 20], featured: true, vimeo: "675886454", vimeoH: "c8cb7eaed0", links: [{ label: "Trailer (Vimeo)", url: "https://vimeo.com/675886454/c8cb7eaed0" }] },
@@ -586,13 +606,17 @@ const projects = [
   { title: "Homemade – Casino", still: "homemade", sub: "Netflix", ep: "", note: "", hovNote: "Netflix anthology", type: "Short Film", group: "film", year: 2020, role: "Editor", director: "Sebastian Schipper", production: "Fabula / The Apartment Pictures", dist: "Netflix", tags: ["Short Film"], hues: [25, 10], featured: true, video: "9JaGmaiKRLA", links: [{ label: "Trailer (YouTube)", url: "https://www.youtube.com/watch?v=9JaGmaiKRLA" }] },
   { title: "Charlotte Link – Ohne Schuld", sub: "ARD / Degeto", ep: "", note: "Additional Editor", type: "TV Movie", group: "film", year: 2023, role: "Additional Editor", director: "Roland Suso Richter", production: "W&amp;B Television", dist: "ARD / Degeto", tags: ["TV Movie"], hues: [200, 20], featured: false },
   { title: "Freibadsinfonie", awards: ["Filmschool Fest Munich 2017 – Young Talent Award", "Filmschau Baden-Württemberg 2017 – Best Short Film", "German Camera Award 2018 – Short Film", "Student Academy Awards 2017 – Nominee"], still: "freibad", sub: "Short film", ep: "", type: "Short Film", group: "film", year: 2017, role: "Editor", director: "Sinje Köhler", production: "Filmakademie Baden-Württemberg", dist: "", tags: ["Short Film"], hues: [210, 220], featured: true, video: "nLXD07lQAyw", links: [{ label: "Trailer (YouTube)", url: "https://www.youtube.com/watch?v=nLXD07lQAyw" }] },
-  { title: "Mayday Relay", awards: ["Deutscher Kurzfilmpreis 2016 – Nominee", "Roger Deakins Award – Plymouth Film Festival (Winner)", "Arte Short Film Award – Filmschool Fest Munich 2016", "Max Ophüls Preis 2016 – Honorable Mention, Best Short Film"], still: "mayday", sub: "Short film", ep: "", type: "Short Film", group: "film", year: 2015, role: "Editor", director: "Florian Tscharf", production: "Filmakademie Baden-Württemberg", dist: "", tags: ["Short Film", "Drama"], hues: [205, 195], featured: true, video: "yKoRK-gJmw8", links: [{ label: "Trailer (YouTube)", url: "https://www.youtube.com/watch?v=yKoRK-gJmw8" }] },
+  { title: "Mayday Relay", awards: ["Deutscher Kurzfilmpreis 2016 – Nominee", "Roger Deakins Award – Plymouth Film Festival (Winner)", "Arte Short Film Award – Filmschool Fest Munich 2016", "Max Ophüls Preis 2016 – Honorable Mention, Best Short Film"], still: "mayday", sub: "Short film", ep: "", type: "Short Film", group: "film", year: 2015, role: "Editor", director: "Florian Tscharf", production: "Filmakademie Baden-Württemberg", dist: "", tags: ["Short Film", "Drama"], hues: [205, 195], featured: true, vimeo: "287019927", vimeoH: "f043899ed1" },
   { title: "Ouzo – Relax. We are Greeks", sub: "Commercial", ep: "", type: "Commercial", group: "commercial", year: 2024, role: "Editor", director: "Sebastian Schipper", production: "Kanu Film", dist: "Ouzo", tags: ["Commercial"], hues: [190, 50], featured: false },
   { title: "Marteria x Fisherman's Friend", still: "fisher", inList: true, sub: "Sind sie zu stark?", ep: "", type: "Commercial", group: "commercial", year: 2022, role: "Editor", director: "Jakob Grunert", production: "Zauberberg Productions", dist: "Fisherman's Friend", tags: ["Commercial"], hues: [140, 200], featured: true, video: "d_5RgwKLcVw", links: [{ label: "Video (YouTube)", url: "https://www.youtube.com/watch?v=d_5RgwKLcVw" }] },
   { title: "Deezer – Sag es mit Deezer", still: "deezer", inList: true, sub: "Commercial", ep: "", type: "Commercial", group: "commercial", year: 2021, role: "Editor", director: "Eoin Glaister", production: "Stink", dist: "Deezer", tags: ["Commercial"], hues: [300, 240], featured: true, video: "W52o2Ty38Sk", links: [{ label: "Video (YouTube)", url: "https://www.youtube.com/watch?v=W52o2Ty38Sk" }] },
-  { title: "Etsy – Das perfekte Geschenk", still: "", sub: "Etsy", ep: "", type: "Commercial", group: "commercial", year: 2020, yearLabel: "2020", role: "Editor", director: "Julie", production: "Kanu Film", dist: "Etsy", tags: ["Commercial"], hues: [25, 340], featured: true, vimeo: "528344468", links: [{ label: "Video (Vimeo)", url: "https://vimeo.com/528344468" }] },
+  { title: "Etsy – Das perfekte Geschenk", inList: true, still: "etsy", sub: "Etsy", ep: "", type: "Commercial", group: "commercial", year: 2020, yearLabel: "2020", role: "Editor", director: "Julie", production: "Kanu Film", dist: "Etsy", tags: ["Commercial"], hues: [25, 340], featured: true, vimeo: "528344468", links: [{ label: "Video (Vimeo)", url: "https://vimeo.com/528344468" }] },
+  { title: "Levi’s – Yourself", inList: true, still: "yourself", sub: "Levi’s", ep: "", type: "Spec Commercial", group: "commercial", year: 2019, yearLabel: "2019", role: "Editor", director: "Thilo Gundelach", production: "", dist: "Levi’s", tags: ["Spec Commercial"], hues: [40, 20], featured: true, vimeo: "368475246" },
   { title: "SUBWAY – Teriyaki Remix “Taste Like Chicken”", still: "subway", sub: "Subway", ep: "", type: "Commercial", group: "commercial", year: 2020, yearLabel: "2020", role: "Editor", director: "Ben &amp; Julia", production: "", dist: "Subway", tags: ["Commercial"], hues: [110, 60], featured: true, video: "A6t-b7l_4iw", links: [{ label: "Video (YouTube)", url: "https://www.youtube.com/watch?v=A6t-b7l_4iw" }] },
-  { title: "Hornbach – Buchstaben", inList: true, still: "", sub: "Hornbach", ep: "", type: "Commercial", group: "commercial", year: 2022, yearLabel: "2022", role: "Editor", director: "Tom Dream", production: "Kanu", dist: "Hornbach", tags: ["Commercial"], hues: [20, 350], featured: true, video: "9HS5WBO3h_s", vimeo: "790959309", links: [{ label: "Video (Vimeo)", url: "https://vimeo.com/790959309" }, { label: "Kurzfassung (YouTube)", url: "https://www.youtube.com/watch?v=9HS5WBO3h_s" }] },
+  { title: "Hornbach – Buchstaben", inList: true, still: "hornbach_buchstaben", sub: "Hornbach", ep: "", type: "Commercial", group: "commercial", year: 2022, yearLabel: "2022", role: "Editor", director: "Tom Dream", production: "Kanu", dist: "Hornbach", tags: ["Commercial"], hues: [20, 350], featured: true, video: "9HS5WBO3h_s", vimeo: "790959309", links: [{ label: "Video (Vimeo)", url: "https://vimeo.com/790959309" }, { label: "Kurzfassung (YouTube)", url: "https://www.youtube.com/watch?v=9HS5WBO3h_s" }] },
+  { title: "Business Bike", inList: true, still: "business_bike", sub: "Business Bike Germany", ep: "", type: "Commercial", group: "commercial", year: 2022, month: 5, yearLabel: "2022", role: "Editor", director: "Andre Maat", production: "CNDY Film", dist: "Business Bike Germany", agency: "Jung von Matt/Sports", tags: ["Commercial"], hues: [140, 30], featured: true, video: "eMGLdwpRuN0", links: [{ label: "Video (YouTube)", url: "https://www.youtube.com/watch?v=eMGLdwpRuN0" }] },
+  { title: "MINI – The New MINI 3-Door Hatch", inList: true, still: "mini", sub: "MINI", ep: "", type: "Commercial", group: "commercial", year: 2021, month: 7, yearLabel: "2021", role: "Editor", director: "", production: "Iconoclast Deutschland", dist: "MINI", tags: ["Commercial"], hues: [210, 20], featured: true, vimeo: "722658219", vimeoH: "bb44301d38" },
+  { title: "Ford Mustang – Watch Me", inList: true, still: "ford_mustang", sub: "Ford", ep: "", type: "Commercial", group: "commercial", year: 2021, month: 6, yearLabel: "2021", role: "Editor", director: "Edward Paginton", production: "Iconoclast", dist: "Ford", tags: ["Commercial"], hues: [0, 30], featured: true, vimeo: "722663021", vimeoH: "ac404e1ce2" },
   { title: "Peter Fox – Zukunft Pink", still: "peter", sub: "Music video", ep: "", type: "Music Video", group: "music-video", year: 2022, yearLabel: "2022", month: 10, role: "Editor", director: "Jakob Grunert", production: "6ank", dist: "–", tags: ["Music Video"], hues: [335, 285], featured: true, video: "kNT87WiK1dg", links: [{ label: "Video (YouTube)", url: "https://www.youtube.com/watch?v=kNT87WiK1dg" }] },
   { title: "Solomun feat. Jamie Foxx – Ocean", still: "solomun", sub: "Music video", ep: "", type: "Music Video", group: "music-video", year: 2021, yearLabel: "2021", month: 5, role: "Editor", director: "Jakob Grunert", production: "Kanu Film", dist: "–", tags: ["Music Video"], hues: [205, 255], featured: true, video: "60hm8kADQvU", links: [{ label: "Video (YouTube)", url: "https://www.youtube.com/watch?v=60hm8kADQvU" }] },
   { title: "SEEED – G€LD", still: "seeed", sub: "Music video", ep: "", type: "Music Video", group: "music-video", year: 2019, role: "Editor", director: "Jakob Grunert", production: "Kanu Film", dist: "Warner Music", tags: ["Music Video"], hues: [30, 200], featured: true, video: "OxAP6ieuDgI", links: [{ label: "Video (YouTube)", url: "https://www.youtube.com/watch?v=OxAP6ieuDgI" }] },
@@ -600,11 +624,12 @@ const projects = [
   { title: "Marteria – Marilyn", still: "mv_marilyn", sub: "Music video", ep: "", type: "Music Video", group: "music-video", year: 2021, role: "Editor", director: "", production: "", dist: "Four Music", tags: ["Music Video"], hues: [200, 20], featured: true, video: "jVsIYQicQRY", links: [{ label: "Video (YouTube)", url: "https://www.youtube.com/watch?v=jVsIYQicQRY" }] },
   { title: "Marteria – 5. Dimension", still: "mv5d", sub: "Music video", ep: "", type: "Music Video", group: "music-video", year: 2021, yearLabel: "2021", month: 10, role: "Editor", director: "Jakob Grunert", production: "", dist: "Four Music", tags: ["Music Video"], hues: [200, 20], featured: true, video: "2f63hDAkQOo", links: [{ label: "Video (YouTube)", url: "https://www.youtube.com/watch?v=2f63hDAkQOo" }] },
   { title: "VSK – Schönen Guten Tag", still: "vsk2", sub: "Music video", ep: "", type: "Music Video", group: "music-video", year: 2018, yearLabel: "2018", month: 7, role: "Editor", director: "Boris Saposchnikow", production: "ifeelfine Film &amp; Design", dist: "", tags: ["Music Video"], hues: [200, 20], featured: true, video: "4hQaPFZzqXI", links: [{ label: "Video (YouTube)", url: "https://www.youtube.com/watch?v=4hQaPFZzqXI" }] },
-  { title: "VSK – An alle MCees da draußen", still: "vsk", sub: "Music video", ep: "", type: "Music Video", group: "music-video", year: 2018, yearLabel: "2018", month: 8, role: "Editor", director: "Boris Saposchnikow", production: "ifeelfine Film &amp; Design", dist: "", tags: ["Music Video"], hues: [200, 20], featured: true, video: "DXepFXg1Iww", links: [{ label: "Video (YouTube)", url: "https://www.youtube.com/watch?v=DXepFXg1Iww" }] },
+  { title: "VSK – An alle MCees da draußen", still: "vsk", sub: "Music video", ep: "", type: "Music Video", group: "music-video", year: 2018, yearLabel: "2018", month: 8, role: "Editor", director: "Boris Saposchnikow", production: "ifeelfine Film &amp; Design", dist: "", tags: ["Music Video"], hues: [200, 20], featured: false, video: "DXepFXg1Iww", links: [{ label: "Video (YouTube)", url: "https://www.youtube.com/watch?v=DXepFXg1Iww" }] },
   { title: "Romano – Ein Mann für gewisse Stunden", still: "mv_romano", sub: "Music video", ep: "", type: "Music Video", group: "music-video", year: 2021, yearLabel: "2021", month: 12, role: "Editor", director: "Moritz Friedrich", production: "", dist: "", tags: ["Music Video"], hues: [200, 20], featured: true, video: "fSTzwURHb8c", links: [{ label: "Video (YouTube)", url: "https://www.youtube.com/watch?v=fSTzwURHb8c" }] },
   { title: "Philipp Poisel – 10m²", still: "poisel", sub: "Music video", ep: "", type: "Music Video", group: "music-video", year: 2026, yearLabel: "2026", month: 9, role: "Editor", director: "", production: "", dist: "", tags: ["Music Video"], hues: [200, 20], featured: true, video: "N9_p9CZz13I", links: [{ label: "Video (YouTube)", url: "https://www.youtube.com/watch?v=N9_p9CZz13I" }] },
   { title: "Alice Merton – Hero", hidden: true, still: "merton", sub: "Music video", ep: "", type: "Music Video", group: "music-video", year: 2021, yearLabel: "2021", month: 9, role: "Editor", director: "Anuk Rohde", production: "Studio 11:40", dist: "", tags: ["Music Video"], hues: [200, 20], featured: true, video: "4rHFchfrA4s", links: [{ label: "Video (YouTube)", url: "https://www.youtube.com/watch?v=4rHFchfrA4s" }] },
-  { title: "Sparkasse – Kredit auf Nummer Sparkasse. Der Autokredit.", sub: "", ep: "", type: "Commercial", group: "commercial", year: 2021, role: "Editor", director: "Eoin Glaister", production: "Stink", dist: "", tags: [], hues: [200, 20], featured: false },
+  { title: "Sparkasse – Kredit auf Nummer Sparkasse. Der Autokredit.", inList: true, still: "sparkasse_auto", sub: "Sparkasse", ep: "", type: "Commercial", group: "commercial", year: 2021, yearLabel: "2021", role: "Editor", director: "Eoin Glaister", production: "Stink", dist: "Sparkasse", tags: ["Commercial"], hues: [200, 20], featured: true, vimeo: "722662933", vimeoH: "7cf850fe18" },
+  { title: "Sparkasse – Kredit auf Nummer Sparkasse. Der Privatkredit.", inList: true, still: "sparkasse_privat", sub: "Sparkasse", ep: "", type: "Commercial", group: "commercial", year: 2021, yearLabel: "2021", role: "Editor", director: "Eoin Glaister", production: "Stink", dist: "Sparkasse", tags: ["Commercial"], hues: [200, 20], featured: true, vimeo: "722662857", vimeoH: "2371771975" },
   { title: "Hornbach – Große Fahrt", sub: "", ep: "", type: "Commercial", group: "commercial", year: 2020, role: "Editor", director: "", production: "Kanu Film", dist: "", tags: [], hues: [200, 20], featured: false },
   { title: "Rampensau", sub: "", ep: "", note: "Additional Editor", type: "TV Series", group: "film", year: 2019, role: "Additional Editor", director: "", production: "UFA Serial Drama", dist: "VOX", tags: [], hues: [200, 20], featured: false },
   { title: "Bayern LB – Der Traumjob, von dem du als Kind nie geträumt hast", sub: "", ep: "", type: "Commercial", group: "commercial", year: 2019, role: "Editor", director: "Nils Münter", production: "", dist: "", tags: [], hues: [200, 20], featured: false },
@@ -614,10 +639,9 @@ const projects = [
   { title: "Herzilein", still: "herzilein", awards: ["Max Ophüls Preis 2018", "Exground Filmfest 2018 – Nominee"], sub: "", ep: "", type: "Short Film", group: "film", year: 2017, role: "Editor", director: "Sinje Köhler", production: "Filmakademie Baden-Württemberg", dist: "", tags: [], hues: [200, 20], featured: true },
   { title: "On Your Way", sub: "", ep: "", type: "Short Film", group: "film", year: 2016, role: "Editor", director: "Thomas Sali", production: "Filmakademie Baden-Württemberg", dist: "", tags: [], hues: [200, 20], featured: false },
   { title: "Milliardenmarsch", still: "milliardenmarsch", sub: "", ep: "", type: "Short Film", group: "film", year: 2016, role: "Editor", director: "Adrian Goiginger", production: "Filmakademie Baden-Württemberg", dist: "", tags: [], hues: [200, 20], featured: true },
-  { title: "Social Spot – Fukushima Water", awards: ["ADC Awards 2016 – Gold", "Deutscher Wirtschaftsfilmpreis 2016 – Nachwuchsfilme, Nominee"], sub: "", ep: "", type: "Short Film", group: "film", year: 2015, role: "Editor", director: "Florian Tscharf", production: "Filmakademie Baden-Württemberg", dist: "", tags: [], hues: [200, 20], featured: false },
+  { title: "Fukushima Water", awards: ["ADC Awards 2016 – Gold", "Deutscher Wirtschaftsfilmpreis 2016 – Nachwuchsfilme, Nominee"], inList: true, still: "fukushima", sub: "", ep: "", type: "Mockumentary", group: "commercial", year: 2015, yearLabel: "2015", role: "Editor", director: "Florian Tscharf", production: "Filmakademie Baden-Württemberg", dist: "", tags: ["Mockumentary"], hues: [200, 20], featured: true, video: "hGHD3pqkKmk" },
   { title: "Wir sind frei", sub: "", ep: "", type: "Short Film", group: "film", year: 2014, role: "Editor", director: "Britta Schöning", production: "Filmakademie Baden-Württemberg", dist: "", tags: [], hues: [200, 20], featured: false },
   { title: "Entwurzelt", still: "entwurzelt", awards: ["Max Ophüls Preis 2014 – Competition"], sub: "", ep: "", type: "Short Film", group: "film", year: 2013, role: "Editor", director: "Duc Ngo Ngoc", production: "Bauhaus-Universität Weimar", dist: "", tags: [], hues: [200, 20], featured: true },
-  { title: "toom – Belohnbier", sub: "", ep: "", type: "Commercial", group: "commercial", year: 2021, role: "Editor", director: "Eoin Glaister", production: "Stink", dist: "toom", tags: [], hues: [200, 20], featured: false }
 ];
 
 const WIDE = {
@@ -682,14 +706,14 @@ function choose(key) {
 
 
 /* Selected: hand-picked and mixed across all categories. Order = order of this list (image keys). */
-const SELECTED = ["doppel", "cassandra", "peter", "friends", "solomun", "highstakes", "seeed", "nohit", "allmen", "clueso", "viva", "mv_niemand", "vsk2", "wirecard", "mayday", "freibad", "mv5d", "mv_romano"]; /* desktop and tablet: order tuned for the column layout */
-const SELECTED_MOBILE = ["doppel", "peter", "cassandra", "solomun", "friends", "highstakes", "nohit", "allmen", "clueso", "viva", "wirecard", "mayday", "freibad", "seeed", "mv_niemand", "mv_romano", "vsk2", "mv5d"]; /* phone: single column, this is the reading order */
+const SELECTED = ["doppel", "cassandra", "peter", "friends", "highstakes", "seeed", "solomun", "hornbach_buchstaben", "freibad", "nohit", "viva", "allmen", "mayday", "mv5d", "clueso", "mini", "ford_mustang", "wirecard", "sparkasse_privat"]; /* desktop and tablet: order tuned for the column layout */
+const SELECTED_MOBILE = ["doppel", "peter", "cassandra", "solomun", "friends", "hornbach_buchstaben", "highstakes", "nohit", "mini", "allmen", "clueso", "viva", "sparkasse_privat", "wirecard", "freibad", "ford_mustang", "seeed", "mv5d", "mayday"]; /* phone: single column, this is the reading order */
 /* Desktop (4 columns): fixed layout, top to bottom per column. Tablet and phone use the order in SELECTED. */
 const LAYOUT4 = [
-  ["doppel", "mv5d", "viva", "mayday", "mv_romano"],
-  ["cassandra", "seeed", "nohit", "wirecard"],
-  ["peter", "solomun", "highstakes", "mv_niemand", "freibad"],
-  ["friends", "clueso", "vsk2", "allmen"]
+  ["doppel", "highstakes", "freibad", "mayday"],
+  ["cassandra", "seeed", "nohit", "mv5d", "ford_mustang"],
+  ["peter", "solomun", "viva", "clueso", "wirecard"],
+  ["friends", "hornbach_buchstaben", "allmen", "mini", "sparkasse_privat"]
 ];
 const FILM4 = [
   ["doppel", "highstakes", "cuatro", "doppel5", "herzilein", "auto"],
@@ -699,17 +723,25 @@ const FILM4 = [
 ];
 const SEASON_AT = window.innerWidth <= 560 ? [3, 8, 13, 18] : [5, 11, 16, 21]; /* tablet/phone: where seasons 2–5 go in the film list */
 const STACK = { allmen: "nohit" }; /* Allmen always directly below No Hit Wonder (tablet) */
+const MV4 = [
+  ["solomun", "hornbach_buchstaben", "business_bike", "clueso", "etsy"],
+  ["seeed", "yourself", "vsk2", "fisher", "mv_romano"],
+  ["mv5d", "ford_mustang", "subway", "deezer", "mv_marilyn", "poisel"],
+  ["peter", "sparkasse_auto", "mini", "fukushima", "mv_niemand", "sparkasse_privat"]
+];
+const MV_ORDER = ["solomun", "seeed", "mv5d", "peter", "hornbach_buchstaben", "yourself", "ford_mustang", "sparkasse_auto", "business_bike", "vsk2", "subway", "mini", "clueso", "fisher", "deezer", "fukushima", "etsy", "mv_romano", "mv_marilyn", "mv_niemand", "poisel", "sparkasse_privat"]; /* tablet and phone: row by row */
 const FILM_STILL = { mayday: "mayday_poster" };
 function render(key) {
   let list = key === "selected"
     ? (window.innerWidth <= 560 ? SELECTED_MOBILE : SELECTED).map(k => projects.find(p => p.still === k)).filter(Boolean)
-    : projects.filter(p => p.featured && !p.hidden && (p.group === key || p.also === key));
+    : projects.filter(p => p.featured && !p.hidden && (p.group === key || p.also === key || (key === "music-video" && p.group === "commercial" && (p.still || p.vimeo || p.video)))); /* commercials join Music Video as soon as they have a still */
   if (key === "music-video") { const a = list.findIndex(p => p.still === "clueso"), c = list.findIndex(p => p.still === "solomun"); if (a > -1 && c > -1) [list[a], list[c]] = [list[c], list[a]]; } /* Jamie Foxx / Solomun first, Clueso takes its old slot */
   if (key === "film") { const a = list.findIndex(p => p.still === "lehman"), c = list.findIndex(p => p.still === "viva"); if (a > -1 && c > -1) [list[a], list[c]] = [list[c], list[a]]; } /* Viva Forever takes Lehman's slot and vice versa */
   grid.innerHTML = "";
   if (!list.length) { grid.innerHTML = '<p class="empty">Projects coming soon.</p>'; return; }
   const n = window.innerWidth <= 560 ? 1 : window.innerWidth <= 900 ? 2 : 4;
-  const LAY = n === 4 ? ({ selected: LAYOUT4, film: FILM4 })[key] : null;
+  const LAY = n === 4 ? ({ selected: LAYOUT4, film: FILM4, "music-video": MV4 })[key] : null;
+  if (key === "music-video" && !LAY) list = MV_ORDER.map(k => list.find(p => p.still === k)).filter(Boolean).concat(list.filter(p => !MV_ORDER.includes(p.still)));
   const fixed = !!LAY;
   if (fixed) list = LAY.flat().map(k => list.find(p => p.still === k)).filter(Boolean).concat(list.filter(p => !LAY.flat().includes(p.still)));
   if (key === "film" && !fixed) { const seas = list.filter(p => p.gridOnly); list = list.filter(p => !p.gridOnly); seas.forEach((p, i) => list.splice(Math.min(list.length, SEASON_AT[i] ?? list.length), 0, p)); } /* spread Doppelhaushälfte seasons through the page on tablet and phone */
@@ -720,9 +752,10 @@ function render(key) {
     const i = projects.indexOf(p);
     const sk = (key === "film" && FILM_STILL[p.still]) || p.still; /* film page may show a poster instead */
     const b = document.createElement("div");
-    b.className = "card";
+    b.className = "card" + (p.still ? "" : " txt");
+    const tparts = p.title.split(" \u2013 "); /* text tile until a still exists */
     b.innerHTML =
-      '<button type="button" class="still" aria-label="Open ' + p.title + '" style="aspect-ratio:' + (RATIO[sk] || 16 / 9) + '"><canvas width="' + Math.round((RATIO[sk] || 16 / 9) >= 1 ? 960 : 800) + '" height="' + Math.round(((RATIO[sk] || 16 / 9) >= 1 ? 960 : 800) / (RATIO[sk] || 16 / 9)) + '"></canvas></button>' +
+      '<button type="button" class="still" aria-label="Open ' + p.title + '" style="aspect-ratio:' + (RATIO[sk] || 16 / 9) + '"><canvas width="' + Math.round((RATIO[sk] || 16 / 9) >= 1 ? 960 : 800) + '" height="' + Math.round(((RATIO[sk] || 16 / 9) >= 1 ? 960 : 800) / (RATIO[sk] || 16 / 9)) + '"></canvas>' + (p.still ? '' : '<span class="tt"><b>' + tparts[0] + '</b>' + (tparts[1] ? '<i>' + tparts.slice(1).join(" \u2013 ") + '</i>' : '') + '</span>') + '</button>' +
       ((RATIO[sk] || 16 / 9) > 1.05 ? '<div class="tcap">' + p.title + '</div>' : '') +
       '<div class="hov"><span class="k">' + p.type + (p.role === 'Additional Editor' ? ' · Additional Editor' : '') + (p.hovNote ? ' · ' + p.hovNote : '') + '</span><span class="t">' + p.title + '</span></div>';
     drawStill(b.querySelector("canvas"), p.hues, i, sk);
@@ -730,7 +763,7 @@ function render(key) {
     let m = 0; for (let c = 1; c < n; c++) if (hs[c] < hs[m] - 0.001) m = c;
     if (fixed) { const c = LAY.findIndex(col => col.includes(p.still)); if (c > -1) m = c; } else if (key === "selected" && n > 1 && STACK[p.still] && placed[STACK[p.still]] !== undefined) m = placed[STACK[p.still]]; /* sits directly under its partner */
     placed[p.still] = m;
-    b.dataset.r = RATIO[sk] || 16 / 9; b._draw = () => drawStill(b.querySelector("canvas"), p.hues, i, sk);
+    b.dataset.r = RATIO[sk] || 16 / 9; b.dataset.k = sk; b._draw = () => drawStill(b.querySelector("canvas"), p.hues, i, sk);
     cols[m].appendChild(b); hs[m] += 1 / (RATIO[sk] || 16 / 9);
   });
   if (n > 1) requestAnimationFrame(() => evenCols(cols));
@@ -738,15 +771,20 @@ function render(key) {
 }
 let introDone = false;
 /* Even column bottoms: the last landscape still of each shorter column grows (cropped to fill) until all columns end at the same height. */
+const NOSTRETCH = ["sparkasse_auto", "yourself", "poisel", "mv_romano", "fisher"]; /* close-ups that look too big when stretched */
 function evenCols(cols) {
   const H = cols.map(c => c.getBoundingClientRect().height), max = Math.max(...H);
   cols.forEach((c, k) => {
     const diff = max - H[k]; if (diff < 2) return;
     const cards = [...c.querySelectorAll(".card")];
-    const pick = cards.slice().reverse().find(x => +x.dataset.r > 1) || cards[cards.length - 1]; if (!pick) return;
-    const st = pick.querySelector(".still"), w = st.getBoundingClientRect().width, h = st.getBoundingClientRect().height;
-    st.style.aspectRatio = w / (h + diff);
-    const cv = pick.querySelector("canvas"); cv.dataset.cover = "1"; pick._draw();
+    let picks = cards.filter(x => +x.dataset.r > 1 && !NOSTRETCH.includes(x.dataset.k));
+    if (!picks.length) picks = [cards.slice().reverse().find(x => +x.dataset.r > 1) || cards[cards.length - 1]];
+    const each = diff / picks.length; /* spread the extra height over several stills so none looks oversized */
+    picks.forEach(pick => {
+      const st = pick.querySelector(".still"), w = st.getBoundingClientRect().width, h = st.getBoundingClientRect().height;
+      st.style.aspectRatio = w / (h + each);
+      const cv = pick.querySelector("canvas"); cv.dataset.cover = "1"; pick._draw();
+    });
   });
 }
 buttons.forEach(btn => btn.addEventListener("click", () => choose(btn.dataset.key)));
