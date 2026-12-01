@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta name="google-site-verification" content="cR9xCy1U8c4rGgFWLrqJ_RgONx_JXzIsaQJ2jXSAVJY" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>David Kuruc – Filmeditor, Berlin</title>
+<meta name="robots" content="noindex, follow, noai, noimageai">
+<meta name="description" content="David Kuruc ist Filmeditor in Berlin und schneidet Serien, Filme, Musikvideos und Werbung.">
+<link rel="canonical" href="https://davidkuruc.com/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="David Kuruc – Filmeditor">
+<meta property="og:description" content="Filmeditor in Berlin. Serien, Filme, Musikvideos und Werbung.">
+<meta property="og:url" content="https://davidkuruc.com/">
+<meta property="og:image" content="https://davidkuruc.com/images/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://davidkuruc.com/images/og.jpg">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"David Kuruc","url":"https://davidkuruc.com/","jobTitle":"Filmeditor","image":"https://davidkuruc.com/images/portrait.jpg","address":{"@type":"PostalAddress","addressLocality":"Berlin","addressCountry":"DE"},"sameAs":["https://www.instagram.com/dawiedort/","https://www.crew-united.com/de/David-Kuruc_143065.html"]}
+</script>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/vt323-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: "VT323"; src: url(/fonts/vt323-latin-400-normal.woff2) format("woff2"); font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+25B6, U+25C0, U+FEFF, U+FFFD; }
+@font-face { font-family: "VT323"; src: url(/fonts/vt323-latin-ext-400-normal.woff2) format("woff2"); font-display: swap; unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+:root { --w: #ffffff; --y: #ffff00; --c: #00ffff; --g: #00ff00; --m: #ff00ff; --r: #ff0000; --b: #0000ff; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: #000; height: 100%; overflow: hidden; }
+body { color: var(--w); font-family: "VT323", "Courier New", monospace; font-size: clamp(20px, 4.6vw, 30px); line-height: 1.12; -webkit-font-smoothing: none; }
+a { color: var(--c); text-decoration: none; }
+a:hover, a:focus-visible { color: var(--y); background: var(--b); outline: none; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+.tv { height: 100vh; height: 100dvh; max-width: 1040px; margin: 0 auto; padding: 18px 16px 12px; display: flex; flex-direction: column; gap: 6px; }
+.bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 2px 20px; flex: none; }
+.head { margin: 6px 0 0; background: var(--b); color: var(--y); font-weight: 400; font-size: clamp(36px, 8.5vw, 64px); line-height: 1; padding: 8px 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex: none; }
+.sub { color: #000; padding: 2px 14px; display: flex; justify-content: space-between; gap: 12px; flex: none; }
+.sub span:first-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#area { flex: 1 1 auto; min-height: 0; overflow: hidden; position: relative; margin-top: 8px; }
+.flow { display: flex; flex-direction: column; gap: 6px; height: 100%; overflow: hidden; }
+.mi { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px; }
+.dots { color: var(--g); white-space: nowrap; overflow: hidden; }
+.pic { position: relative; border: 5px solid var(--m); background: #000; overflow: hidden; }
+.pic img { display: block; width: 100%; height: 100%; object-fit: cover; filter: saturate(2) contrast(1.35); }
+.pic::after, .player::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(0deg, rgba(0,0,0,.38) 0 2px, transparent 2px 4px); z-index: 1; }
+.grid { display: grid; gap: 14px; justify-content: center; align-content: start; height: 100%; }
+.grid a { color: var(--w); display: block; min-width: 0; }
+.grid a:hover, .grid a:focus-visible { background: none; color: var(--y); }
+.grid a:hover .pic, .grid a:focus-visible .pic { border-color: var(--w) !important; }
+.cap { padding-top: 3px; font-size: .8em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cap b { font-weight: 400; color: var(--c); margin-right: .4em; }
+.player { position: relative; border: 5px solid var(--y); background: #000; aspect-ratio: 16 / 9; overflow: hidden; }
+.player img { width: 100%; height: 100%; object-fit: cover; display: block; filter: saturate(2) contrast(1.35); }
+.player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; z-index: 3; }
+.play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 84px; height: 84px; background: var(--r); clip-path: polygon(22% 10%, 92% 50%, 22% 90%); z-index: 2; }
+.play:hover, .play:focus-visible { background: var(--y); outline: none; }
+dialog#dlg { width: min(1040px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); overflow: auto; background: #000; color: var(--w); border: 6px solid var(--b); padding: 12px 16px 16px; font: inherit; }
+dialog#dlg::backdrop { background: rgba(0, 0, 0, .82); }
+.dbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.dx { color: #000; background: var(--y); padding: 2px 12px; min-height: 40px; }
+.dx:hover, .dx:focus-visible { background: var(--w); outline: none; }
+.dbody { display: flex; flex-wrap: wrap; gap: 16px 20px; margin-top: 12px; }
+.dl { flex: 1.4 1 420px; min-width: 0; }
+.dl .player { width: min(100%, calc((100dvh - 330px) * 16 / 9)); }
+.dr { flex: 1 1 260px; min-width: 0; }
+.split { display: flex; gap: 20px; height: 100%; }
+.split > .l { flex: none; height: 100%; }
+.split > .r { flex: 1 1 auto; min-width: 0; height: 100%; }
+.kv { display: grid; grid-template-columns: 11ch minmax(0, 1fr); gap: 0 12px; }
+.kv dt { color: var(--c); } .kv dd { margin: 0; }
+.tag { color: #000; padding: 0 10px; justify-self: start; }
+.steck { display: grid; grid-template-columns: 12ch minmax(0, 1fr); gap: 4px 16px; align-items: center; }
+.doc h3 { font-weight: 400; color: var(--y); margin: 10px 0 0; font-size: 1em; }
+.doc p { margin: 0; }
+.pager { display: flex; justify-content: space-between; align-items: center; gap: 8px 16px; flex: none; }
+.pager button { min-height: 40px; padding: 0 10px; color: var(--y); }
+.pager button:disabled { color: #444; cursor: default; }
+.pager button:not(:disabled):hover { background: var(--b); }
+.goto { display: inline-flex; align-items: center; gap: 6px; }
+.goto input { font: inherit; width: 3.4ch; background: #000; color: var(--y); border: 0; border-bottom: 2px solid var(--y); padding: 0 2px; text-align: center; caret-color: var(--y); }
+.goto input:focus { outline: none; background: var(--b); }
+.fast { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); flex: none; }
+.fast a { color: #000; padding: 4px 10px; min-height: 46px; display: flex; align-items: center; white-space: nowrap; overflow: hidden; }
+.fast a:hover, .fast a:focus-visible { color: var(--w); background: var(--b); }
+.blink { animation: bl 1s steps(1) infinite; }
+@keyframes bl { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .blink { animation: none; } }
+@media (max-width: 560px) { .kv { grid-template-columns: 9ch minmax(0, 1fr); } .steck { grid-template-columns: 1fr; gap: 0; } .fast a { padding: 4px 6px; font-size: .82em; } .tv { padding-top: 12px; } }
+</style>
+</head>
+<body>
+<div class="tv">
+  <div class="bar">
+    <span>P<span id="pnum">100</span></span>
+    <a href="#100" style="color: var(--y)">KURUC-TEXT</a>
+    <span id="date">01.12.</span>
+    <span id="clock" style="color: var(--y)">00:00:00</span>
+  </div>
+  <h1 class="head" id="head">DAVID KURUC</h1>
+  <div class="sub" id="sub"><span id="subt">FILMSCHNITT IN BERLIN</span><span id="subn"></span></div>
+  <main id="area" aria-live="polite"><p>Filmeditor in Berlin. Serien, Filme, Musikvideos und Werbung.</p></main>
+  <div class="pager">
+    <button type="button" id="prev" aria-label="Vorherige Unterseite">◀ zurück</button>
+    <label class="goto">Seite <input id="goto" inputmode="numeric" maxlength="3" autocomplete="off" aria-label="Seitennummer eingeben"></label>
+    <button type="button" id="next" aria-label="Nächste Unterseite">weiter ▶</button>
+  </div>
+  <nav class="fast" aria-label="Schnellwahl">
+    <a href="#300" style="background: var(--r)">Filme+TV</a>
+    <a href="#400" style="background: var(--g)">Musik+Spots</a>
+    <a href="#600" style="background: var(--y)">Über</a>
+    <a href="#700" style="background: var(--c)">Kontakt</a>
+  </nav>
+</div>
+<dialog id="dlg" aria-label="Projekt"></dialog>
+<script>
+(function () {
+const IMAGES = {
+  doppel2: "/images/doppel2.jpg",
+  doppel3: "/images/doppel3.jpg",
+  doppel4: "/images/doppel4.jpg",
+  doppel5: "/images/doppel5.jpg",
+  milliardenmarsch: "/images/milliardenmarsch.jpg",
+  herzilein: "/images/herzilein.jpg",
+  entwurzelt: "/images/entwurzelt.jpg",
+  homemade: "/images/homemade.jpg",
+  auto: "/images/auto.jpg",
+  subway: "/images/subway.jpg",
+  fisher: "/images/fisher.jpg",
+  deezer: "/images/deezer.jpg",
+  clueso: "/images/clueso.jpg",
+  mayday: "/images/mayday.jpg",
+  mayday_poster: "/images/mayday-poster.jpg",
+  sparkasse_privat: "/images/sparkasse_privat.jpg",
+  sparkasse_auto: "/images/sparkasse_auto.jpg",
+  ford_mustang: "/images/ford_mustang.jpg",
+  business_bike: "/images/business_bike.jpg",
+  mini: "/images/mini.jpg",
+  hornbach_buchstaben: "/images/hornbach_buchstaben.jpg",
+  etsy: "/images/etsy.jpg",
+  fukushima: "/images/fukushima.jpg",
+  yourself: "/images/yourself.jpg",
+  viva: "/images/viva.jpg",
+  schuss: "/images/schuss.jpg",
+  cuatro: "/images/cuatro.jpg",
+  lehman: "/images/lehman.jpg",
+  poisel: "/images/poisel.jpg",
+  merton: "/images/merton.jpg",
+  freibad: "/images/freibad.jpg",
+  mv_romano: "/images/mv_romano.jpg",
+  mv_marilyn: "/images/mv_marilyn.jpg",
+  mv_niemand: "/images/mv_niemand.jpg",
+  mv5d: "/images/mv5d.jpg",
+  vsk2: "/images/vsk2.jpg",
+  vsk: "/images/vsk.jpg",
+  doppel: "/images/doppel.jpg",
+  cassandra: "/images/cassandra.jpg",
+  friends: "/images/friends.jpg",
+  wirecard: "/images/wirecard.jpg",
+  peter: "/images/peter.jpg",
+  allmen: "/images/allmen.jpg",
+  highstakes: "/images/highstakes.jpg",
+  nohit: "/images/nohit.jpg",
+  seeed: "/images/seeed.jpg",
+  solomun: "/images/solomun.jpg"
+};
+const RATIO = {"sparkasse_privat": 1.7778, "sparkasse_auto": 1.7778, "ford_mustang": 1.7778, "business_bike": 1.7778, "mini": 1.7778, "hornbach_buchstaben": 1.7778, "etsy": 1.7778, "fukushima": 1.7778, "yourself": 1.7778, "entwurzelt": 0.7291, "doppel2": 0.7012, "doppel3": 0.75, "doppel4": 0.7012, "doppel5": 0.7964, "milliardenmarsch": 0.7070, "herzilein": 0.8101, "homemade": 1.0, "auto": 1.7778, "subway": 1.7778, "fisher": 1.7112, "deezer": 2.3819, "clueso": 1.0, "mayday": 2.349, "mayday_poster": 0.6669, "viva": 0.6877, "schuss": 2.3245, "cuatro": 0.6669, "lehman": 0.6669, "poisel": 1.7778, "merton": 1.7778, "freibad": 0.6959, "mv_romano": 1.7778, "mv_marilyn": 1.7778, "mv_niemand": 1.7778, "mv5d": 1.7778, "vsk2": 1.5, "vsk": 1.5, "doppel": 0.7078, "cassandra": 0.6939, "friends": 0.6766, "wirecard": 0.8908, "peter": 2.0, "allmen": 0.7502, "highstakes": 0.7062, "nohit": 0.7063, "seeed": 1.7778, "solomun": 1.9958};
+/* ===== EDIT HERE: your projects =====
+   One list feeds the work cards and the portfolio table.
+   group: "film", "short-form" or "music-video".
+   featured: true shows the project as a card under Selected Work.
+   Source: editor credits on Crew United (20 most recent).
+   The hues generate a placeholder still for now. */
+const projects = [
+  { title: "Doppelhaushälfte", awards: ["Deutscher Fernsehpreis – Best Comedy Series, Nominee 2022 &amp; 2023"], still: "doppel", sub: "ZDFneo", ep: "Seasons 2021–2026", type: "TV Series", group: "film", year: 2026, yearLabel: "2021–2026", hovNote: "Seasons 1–5", role: "Editor", director: "Various", production: "Iconoclast Films", dist: "ZDFneo", tags: ["Series"], hues: [95, 180], featured: true, video: "BBK9jy-HQ9I", links: [{ label: "Trailer Season 1 (YouTube)", url: "https://www.youtube.com/watch?v=BBK9jy-HQ9I" }, { label: "ZDFmediathek", url: "https://www.zdf.de/serien/doppelhaushaelfte-102" }] },
+  { title: "Doppelhaushälfte", gridOnly: true, still: "doppel2", sub: "ZDFneo", ep: "Season 2", type: "TV Series", group: "film", year: 2023, yearLabel: "2022–2023", hovNote: "Season 2", role: "Editor", director: "Various", production: "Iconoclast Films", dist: "ZDFneo", tags: ["Series"], hues: [95, 180], featured: true, video: "8uI8C-LR8Z8", links: [{ label: "Trailer Season 2 (YouTube)", url: "https://www.youtube.com/watch?v=8uI8C-LR8Z8" }, { label: "ZDFmediathek", url: "https://www.zdf.de/serien/doppelhaushaelfte-102" }] },
+  { title: "Doppelhaushälfte", gridOnly: true, still: "doppel3", sub: "ZDFneo", ep: "Season 3", type: "TV Series", group: "film", year: 2024, yearLabel: "2023", hovNote: "Season 3", role: "Editor", director: "Various", production: "Iconoclast Films", dist: "ZDFneo", tags: ["Series"], hues: [95, 180], featured: true, video: "9qy0zj78C5s", links: [{ label: "Trailer Season 3 (YouTube)", url: "https://www.youtube.com/watch?v=9qy0zj78C5s" }, { label: "ZDFmediathek", url: "https://www.zdf.de/serien/doppelhaushaelfte-102" }] },
+  { title: "Doppelhaushälfte", gridOnly: true, still: "doppel4", sub: "ZDFneo", ep: "Season 4", type: "TV Series", group: "film", year: 2025, yearLabel: "2024–2025", hovNote: "Season 4", role: "Editor", director: "Various", production: "Iconoclast Films", dist: "ZDFneo", tags: ["Series"], hues: [95, 180], featured: true, video: "fePYYW5LpWU", links: [{ label: "Trailer Season 4 (YouTube)", url: "https://www.youtube.com/watch?v=fePYYW5LpWU" }, { label: "ZDFmediathek", url: "https://www.zdf.de/serien/doppelhaushaelfte-102" }] },
+  { title: "Doppelhaushälfte", gridOnly: true, still: "doppel5", sub: "ZDFneo", ep: "Season 5", type: "TV Series", group: "film", year: 2026, yearLabel: "2025–2026", hovNote: "Season 5", role: "Editor", director: "Various", production: "Iconoclast Films", dist: "ZDFneo", tags: ["Series"], hues: [95, 180], featured: true, video: "xjYLwwnjrj0", links: [{ label: "Trailer Season 5 (YouTube)", url: "https://www.youtube.com/watch?v=xjYLwwnjrj0" }, { label: "ZDFmediathek", url: "https://www.zdf.de/serien/doppelhaushaelfte-102" }] },
+  { title: "Cassandra", awards: ["Blauer Panther – TV &amp; Streaming Award 2025 – Best Actress: Lavinia Wilson (Winner)"], still: "cassandra", sub: "Netflix", ep: "", type: "Limited Series", group: "film", year: 2024, month: 1, role: "Editor", director: "Benjamin Gutsche", production: "Rat Pack Filmproduktion", dist: "Netflix", tags: ["Limited Series", "Thriller"], hues: [265, 190], featured: true, video: "uUx9tr3Cfuk", links: [{ label: "Trailer (YouTube)", url: "https://www.youtube.com/watch?v=uUx9tr3Cfuk" }] },
+  { title: "Friends Sex and Games", awards: ["Seriencamp Festival 2026 – Premiere"], still: "friends", sub: "Prime Video", ep: "", type: "TV Series", group: "film", year: 2025, role: "Editor", director: "Sinje Köhler &amp; Barbara Kronenberg", production: "UFA Fiction", dist: "Prime Video", tags: ["Series"], hues: [330, 20], featured: true, video: "wu8fg04W3VA", links: [{ label: "Teaser (YouTube)", url: "https://www.youtube.com/watch?v=wu8fg04W3VA" }] },
+  { title: "No Hit Wonder", awards: ["IFFR Rotterdam 2026"], still: "nohit", sub: "Warner Bros.", ep: "", note: "Additional Editor", type: "Feature Film", group: "film", year: 2025, role: "Additional Editor", director: "Florian Dietrich", production: "Pantaleon Films", dist: "Warner Bros.", tags: ["Feature"], hues: [215, 235], featured: true, video: "gKiWM_2IGjM", links: [{ label: "Trailer (YouTube)", url: "https://www.youtube.com/watch?v=gKiWM_2IGjM" }] },
+  { title: "High Stakes", awards: ["Filmfest München 2025 – Neues Deutsches Fernsehen", "Blauer Panther – TV &amp; Streaming Award 2026 – Best Actress: Via Jikeli (Nominee)"], still: "highstakes", sub: "ZDFneo", ep: "", type: "TV Series", group: "film", year: 2024, month: 2, role: "Editor", director: "Marijana Verhoef", production: "Odeon Fiction", dist: "ZDFneo", tags: ["Series"], hues: [10, 340], featured: true, video: "wIKQkrLAXDg", links: [{ label: "Trailer (YouTube)", url: "https://www.youtube.com/watch?v=wIKQkrLAXDg" }, { label: "ZDFmediathek", url: "https://www.zdf.de/serien/high-stakes-100" }] },
+  { title: "Allmen und das Geheimnis des Koi", still: "allmen", sub: "ARD Degeto", ep: "", type: "TV Movie", group: "film", year: 2023, role: "Editor", director: "Sinje Köhler", production: "UFA Fiction", dist: "ARD / Degeto", tags: ["TV Movie"], hues: [160, 40], featured: true, vimeo: "1191834639", vimeoH: "6d1921ec8a" },
+  { title: "Der große Fake – Die Wirecard-Story", still: "wirecard", sub: "RTL / TVNOW", ep: "", type: "TV Movie", group: "film", year: 2021, role: "Editor", director: "Raymond Ley", production: "UFA Fiction", dist: "RTL / TVNOW", tags: ["Docu-Fiction"], hues: [30, 350], featured: true, video: "2sM9Uxlc7vs", links: [{ label: "Trailer (YouTube)", url: "https://www.youtube.com/watch?v=2sM9Uxlc7vs" }] },
+  { title: "Lehman. Gier frisst Herz", awards: ["New York Festivals TV &amp; Film Awards – Silver World Medal"], still: "lehman", sub: "ARD", ep: "", type: "TV Movie", group: "film", year: 2018, role: "Editor", director: "Raymond Ley", production: "AVE Publishing", dist: "ARD / hr", tags: ["TV Movie", "Docudrama"], hues: [40, 210], featured: true, vimeo: "297563280" },
+  { title: "Schuss in der Nacht", still: "schuss", sub: "ARD / hr", ep: "", note: "Additional Editor", type: "TV Movie", group: "film", year: 2020, role: "Additional Editor", director: "Raymond Ley", production: "AVE Publishing", dist: "ARD / hr", tags: ["TV Movie", "Docudrama"], hues: [220, 10], featured: true },
+  { title: "Viva Forever", awards: ["Filmfest München 2021 – Neues Deutsches Kino"], still: "viva", sub: "ZDF – Das kleine Fernsehspiel", ep: "", type: "Feature Film", group: "film", year: 2020, role: "Editor", director: "Sinje Köhler", production: "Filmakademie Baden-Württemberg", dist: "ZDF", tags: ["Feature", "Tragicomedy"], hues: [20, 330], featured: true, video: "xLoLWm0TtN4", links: [{ label: "Trailer (YouTube)", url: "https://www.youtube.com/watch?v=xLoLWm0TtN4" }] },
+  { title: "Los Cuatro Vientos", awards: ["Young C. Award 2022", "DOK Leipzig 2021"], still: "cuatro", sub: "SWR", ep: "", note: "Additional Editor", type: "Documentary", group: "film", year: 2019, role: "Additional Editor", director: "Anna-Sophia Richard", production: "Giganten Film", dist: "SWR", tags: ["Documentary"], hues: [220, 20], featured: true, vimeo: "675886454", vimeoH: "c8cb7eaed0", links: [{ label: "Trailer (Vimeo)", url: "https://vimeo.com/675886454/c8cb7eaed0" }] },
+  { title: "Clueso – Stadtrandlichter Live", still: "clueso", sub: "Concert film", ep: "", type: "Concert Film", group: "music-video", year: 2014, role: "Editor", director: "Baris Aladag", production: "Park17", dist: "Zughafen", tags: ["Concert Film"], hues: [200, 30], featured: true, video: "yegDrLD8Uwo", links: [{ label: "Video (YouTube)", url: "https://www.youtube.com/watch?v=yegDrLD8Uwo" }] },
+  { title: "AUTO", still: "auto", awards: ["Max Ophüls Preis 2021 – Competition"], sub: "Max Ophüls Preis 2021", ep: "", type: "Short Film", group: "film", year: 2020, role: "Editor", director: "Jakob Grunert", production: "Kanu Film", dist: "", tags: ["Short Film"], hues: [215, 25], featured: true, vimeo: "499125955", links: [{ label: "Video (Vimeo)", url: "https://vimeo.com/499125955" }] },
+  { title: "Homemade – Casino", still: "homemade", sub: "Netflix", ep: "", note: "", hovNote: "Netflix anthology", type: "Short Film", group: "film", year: 2020, role: "Editor", director: "Sebastian Schipper", production: "Fabula / The Apartment Pictures", dist: "Netflix", tags: ["Short Film"], hues: [25, 10], featured: true, video: "9JaGmaiKRLA", links: [{ label: "Trailer (YouTube)", url: "https://www.youtube.com/watch?v=9JaGmaiKRLA" }] },
+  { title: "Charlotte Link – Ohne Schuld", sub: "ARD / Degeto", ep: "", note: "Additional Editor", type: "TV Movie", group: "film", year: 2023, role: "Additional Editor", director: "Roland Suso Richter", production: "W&amp;B Television", dist: "ARD / Degeto", tags: ["TV Movie"], hues: [200, 20], featured: false },
+  { title: "Freibadsinfonie", awards: ["Filmschool Fest Munich 2017 – Young Talent Award", "Filmschau Baden-Württemberg 2017 – Best Short Film", "German Camera Award 2018 – Short Film", "Student Academy Awards 2017 – Nominee"], still: "freibad", sub: "Short film", ep: "", type: "Short Film", group: "film", year: 2017, role: "Editor", director: "Sinje Köhler", production: "Filmakademie Baden-Württemberg", dist: "", tags: ["Short Film"], hues: [210, 220], featured: true, video: "nLXD07lQAyw", links: [{ label: "Trailer (YouTube)", url: "https://www.youtube.com/watch?v=nLXD07lQAyw" }] },
+  { title: "Mayday Relay", awards: ["Deutscher Kurzfilmpreis 2016 – Nominee", "Roger Deakins Award – Plymouth Film Festival (Winner)", "Arte Short Film Award – Filmschool Fest Munich 2016", "Max Ophüls Preis 2016 – Honorable Mention, Best Short Film"], still: "mayday", sub: "Short film", ep: "", type: "Short Film", group: "film", year: 2015, role: "Editor", director: "Florian Tscharf", production: "Filmakademie Baden-Württemberg", dist: "", tags: ["Short Film", "Drama"], hues: [205, 195], featured: true, vimeo: "287019927", vimeoH: "f043899ed1" },
+  { title: "Ouzo – Relax. We are Greeks", sub: "Commercial", ep: "", type: "Commercial", group: "commercial", year: 2024, role: "Editor", director: "Sebastian Schipper", production: "Kanu Film", dist: "Ouzo", tags: ["Commercial"], hues: [190, 50], featured: false },
+  { title: "Marteria x Fisherman's Friend", still: "fisher", inList: true, sub: "Sind sie zu stark?", ep: "", type: "Commercial", group: "commercial", year: 2022, role: "Editor", director: "Jakob Grunert", production: "Zauberberg Productions", dist: "Fisherman's Friend", tags: ["Commercial"], hues: [140, 200], featured: true, video: "d_5RgwKLcVw", links: [{ label: "Video (YouTube)", url: "https://www.youtube.com/watch?v=d_5RgwKLcVw" }] },
+  { title: "Deezer – Sag es mit Deezer", still: "deezer", inList: true, sub: "Commercial", ep: "", type: "Commercial", group: "commercial", year: 2021, role: "Editor", director: "Eoin Glaister", production: "Stink", dist: "Deezer", tags: ["Commercial"], hues: [300, 240], featured: true, video: "W52o2Ty38Sk", links: [{ label: "Video (YouTube)", url: "https://www.youtube.com/watch?v=W52o2Ty38Sk" }] },
+  { title: "Etsy – Das perfekte Geschenk", inList: true, still: "etsy", sub: "Etsy", ep: "", type: "Commercial", group: "commercial", year: 2020, yearLabel: "2020", role: "Editor", director: "Julie", production: "Kanu Film", dist: "Etsy", tags: ["Commercial"], hues: [25, 340], featured: true, vimeo: "528344468", links: [{ label: "Video (Vimeo)", url: "https://vimeo.com/528344468" }] },
+  { title: "Levi’s – Yourself", inList: true, still: "yourself", sub: "Levi’s", ep: "", type: "Spec Commercial", group: "commercial", year: 2019, yearLabel: "2019", role: "Editor", director: "Thilo Gundelach", production: "", dist: "Levi’s", tags: ["Spec Commercial"], hues: [40, 20], featured: true, vimeo: "368475246" },
+  { title: "SUBWAY – Teriyaki Remix “Taste Like Chicken”", still: "subway", sub: "Subway", ep: "", type: "Commercial", group: "commercial", year: 2020, yearLabel: "2020", role: "Editor", director: "Ben &amp; Julia", production: "", dist: "Subway", tags: ["Commercial"], hues: [110, 60], featured: true, video: "A6t-b7l_4iw", links: [{ label: "Video (YouTube)", url: "https://www.youtube.com/watch?v=A6t-b7l_4iw" }] },
+  { title: "Hornbach – Buchstaben", inList: true, still: "hornbach_buchstaben", sub: "Hornbach", ep: "", type: "Commercial", group: "commercial", year: 2022, yearLabel: "2022", role: "Editor", director: "Tom Dream", production: "Kanu", dist: "Hornbach", tags: ["Commercial"], hues: [20, 350], featured: true, video: "9HS5WBO3h_s", vimeo: "790959309", links: [{ label: "Video (Vimeo)", url: "https://vimeo.com/790959309" }, { label: "Kurzfassung (YouTube)", url: "https://www.youtube.com/watch?v=9HS5WBO3h_s" }] },
+  { title: "Business Bike", inList: true, still: "business_bike", sub: "Business Bike Germany", ep: "", type: "Commercial", group: "commercial", year: 2022, month: 5, yearLabel: "2022", role: "Editor", director: "Andre Maat", production: "CNDY Film", dist: "Business Bike Germany", agency: "Jung von Matt/Sports", tags: ["Commercial"], hues: [140, 30], featured: true, video: "eMGLdwpRuN0", links: [{ label: "Video (YouTube)", url: "https://www.youtube.com/watch?v=eMGLdwpRuN0" }] },
+  { title: "MINI – The New MINI 3-Door Hatch", inList: true, still: "mini", sub: "MINI", ep: "", type: "Commercial", group: "commercial", year: 2021, month: 7, yearLabel: "2021", role: "Editor", director: "", production: "Iconoclast Deutschland", dist: "MINI", tags: ["Commercial"], hues: [210, 20], featured: true, vimeo: "722658219", vimeoH: "bb44301d38" },
+  { title: "Ford Mustang – Watch Me", inList: true, still: "ford_mustang", sub: "Ford", ep: "", type: "Commercial", group: "commercial", year: 2021, month: 6, yearLabel: "2021", role: "Editor", director: "Edward Paginton", production: "Iconoclast", dist: "Ford", tags: ["Commercial"], hues: [0, 30], featured: true, vimeo: "722663021", vimeoH: "ac404e1ce2" },
+  { title: "Peter Fox – Zukunft Pink", still: "peter", sub: "Music video", ep: "", type: "Music Video", group: "music-video", year: 2022, yearLabel: "2022", month: 10, role: "Editor", director: "Jakob Grunert", production: "6ank", dist: "–", tags: ["Music Video"], hues: [335, 285], featured: true, video: "kNT87WiK1dg", links: [{ label: "Video (YouTube)", url: "https://www.youtube.com/watch?v=kNT87WiK1dg" }] },
+  { title: "Solomun feat. Jamie Foxx – Ocean", still: "solomun", sub: "Music video", ep: "", type: "Music Video", group: "music-video", year: 2021, yearLabel: "2021", month: 5, role: "Editor", director: "Jakob Grunert", production: "Kanu Film", dist: "–", tags: ["Music Video"], hues: [205, 255], featured: true, video: "60hm8kADQvU", links: [{ label: "Video (YouTube)", url: "https://www.youtube.com/watch?v=60hm8kADQvU" }] },
+  { title: "SEEED – G€LD", still: "seeed", sub: "Music video", ep: "", type: "Music Video", group: "music-video", year: 2019, role: "Editor", director: "Jakob Grunert", production: "Kanu Film", dist: "Warner Music", tags: ["Music Video"], hues: [30, 200], featured: true, video: "OxAP6ieuDgI", links: [{ label: "Video (YouTube)", url: "https://www.youtube.com/watch?v=OxAP6ieuDgI" }] },
+  { title: "Marteria – Niemand bringt Marten um", still: "mv_niemand", sub: "Music video", ep: "", type: "Music Video", group: "music-video", year: 2021, yearLabel: "2021", month: 3, role: "Editor", director: "Jakob Grunert", production: "Kanu Film", dist: "Four Music", tags: ["Music Video"], hues: [200, 20], featured: true, video: "5mDOuEIbWUE", links: [{ label: "Video (YouTube)", url: "https://www.youtube.com/watch?v=5mDOuEIbWUE" }] },
+  { title: "Marteria – Marilyn", still: "mv_marilyn", sub: "Music video", ep: "", type: "Music Video", group: "music-video", year: 2021, role: "Editor", director: "", production: "", dist: "Four Music", tags: ["Music Video"], hues: [200, 20], featured: true, video: "jVsIYQicQRY", links: [{ label: "Video (YouTube)", url: "https://www.youtube.com/watch?v=jVsIYQicQRY" }] },
+  { title: "Marteria – 5. Dimension", still: "mv5d", sub: "Music video", ep: "", type: "Music Video", group: "music-video", year: 2021, yearLabel: "2021", month: 10, role: "Editor", director: "Jakob Grunert", production: "", dist: "Four Music", tags: ["Music Video"], hues: [200, 20], featured: true, video: "2f63hDAkQOo", links: [{ label: "Video (YouTube)", url: "https://www.youtube.com/watch?v=2f63hDAkQOo" }] },
+  { title: "VSK – Schönen Guten Tag", still: "vsk2", sub: "Music video", ep: "", type: "Music Video", group: "music-video", year: 2018, yearLabel: "2018", month: 7, role: "Editor", director: "Boris Saposchnikow", production: "ifeelfine Film &amp; Design", dist: "", tags: ["Music Video"], hues: [200, 20], featured: true, video: "4hQaPFZzqXI", links: [{ label: "Video (YouTube)", url: "https://www.youtube.com/watch?v=4hQaPFZzqXI" }] },
+  { title: "VSK – An alle MCees da draußen", still: "vsk", sub: "Music video", ep: "", type: "Music Video", group: "music-video", year: 2018, yearLabel: "2018", month: 8, role: "Editor", director: "Boris Saposchnikow", production: "ifeelfine Film &amp; Design", dist: "", tags: ["Music Video"], hues: [200, 20], featured: false, video: "DXepFXg1Iww", links: [{ label: "Video (YouTube)", url: "https://www.youtube.com/watch?v=DXepFXg1Iww" }] },
+  { title: "Romano – Ein Mann für gewisse Stunden", still: "mv_romano", sub: "Music video", ep: "", type: "Music Video", group: "music-video", year: 2021, yearLabel: "2021", month: 12, role: "Editor", director: "Moritz Friedrich", production: "", dist: "", tags: ["Music Video"], hues: [200, 20], featured: true, video: "fSTzwURHb8c", links: [{ label: "Video (YouTube)", url: "https://www.youtube.com/watch?v=fSTzwURHb8c" }] },
+  { title: "Philipp Poisel – 10m²", still: "poisel", sub: "Music video", ep: "", type: "Music Video", group: "music-video", year: 2026, yearLabel: "2026", month: 9, role: "Editor", director: "", production: "", dist: "", tags: ["Music Video"], hues: [200, 20], featured: true, video: "N9_p9CZz13I", links: [{ label: "Video (YouTube)", url: "https://www.youtube.com/watch?v=N9_p9CZz13I" }] },
+  { title: "Alice Merton – Hero", hidden: true, still: "merton", sub: "Music video", ep: "", type: "Music Video", group: "music-video", year: 2021, yearLabel: "2021", month: 9, role: "Editor", director: "Anuk Rohde", production: "Studio 11:40", dist: "", tags: ["Music Video"], hues: [200, 20], featured: true, video: "4rHFchfrA4s", links: [{ label: "Video (YouTube)", url: "https://www.youtube.com/watch?v=4rHFchfrA4s" }] },
+  { title: "Sparkasse – Kredit auf Nummer Sparkasse. Der Autokredit.", inList: true, still: "sparkasse_auto", sub: "Sparkasse", ep: "", type: "Commercial", group: "commercial", year: 2021, yearLabel: "2021", role: "Editor", director: "Eoin Glaister", production: "Stink", dist: "Sparkasse", tags: ["Commercial"], hues: [200, 20], featured: true, vimeo: "722662933", vimeoH: "7cf850fe18" },
+  { title: "Sparkasse – Kredit auf Nummer Sparkasse. Der Privatkredit.", inList: true, still: "sparkasse_privat", sub: "Sparkasse", ep: "", type: "Commercial", group: "commercial", year: 2021, yearLabel: "2021", role: "Editor", director: "Eoin Glaister", production: "Stink", dist: "Sparkasse", tags: ["Commercial"], hues: [200, 20], featured: true, vimeo: "722662857", vimeoH: "2371771975" },
+  { title: "Hornbach – Große Fahrt", sub: "", ep: "", type: "Commercial", group: "commercial", year: 2020, role: "Editor", director: "", production: "Kanu Film", dist: "", tags: [], hues: [200, 20], featured: false },
+  { title: "Rampensau", sub: "", ep: "", note: "Additional Editor", type: "TV Series", group: "film", year: 2019, role: "Additional Editor", director: "", production: "UFA Serial Drama", dist: "VOX", tags: [], hues: [200, 20], featured: false },
+  { title: "Bayern LB – Der Traumjob, von dem du als Kind nie geträumt hast", sub: "", ep: "", type: "Commercial", group: "commercial", year: 2019, role: "Editor", director: "Nils Münter", production: "", dist: "", tags: [], hues: [200, 20], featured: false },
+  { title: "Porsche – Weniger Dreh, mehr Drehmoment", sub: "", ep: "", type: "Commercial", group: "commercial", year: 2019, role: "Editor", director: "Nils Münter", production: "Florida TV", dist: "", tags: [], hues: [200, 20], featured: false },
+  { title: "Mercedes Benz – S.O.S", sub: "", ep: "", note: "", type: "Commercial (Spec)", group: "commercial", year: 2019, role: "Editor", director: "Raphael Ghobadloo", production: "", dist: "", tags: [], hues: [200, 20], featured: false },
+  { title: "Aldi Nord – Gab's schon", sub: "", ep: "", type: "Commercial", group: "commercial", year: 2018, role: "Editor", director: "Nils Münter", production: "It's Us", dist: "", tags: [], hues: [200, 20], featured: false },
+  { title: "Herzilein", still: "herzilein", awards: ["Max Ophüls Preis 2018", "Exground Filmfest 2018 – Nominee"], sub: "", ep: "", type: "Short Film", group: "film", year: 2017, role: "Editor", director: "Sinje Köhler", production: "Filmakademie Baden-Württemberg", dist: "", tags: [], hues: [200, 20], featured: true },
+  { title: "On Your Way", sub: "", ep: "", type: "Short Film", group: "film", year: 2016, role: "Editor", director: "Thomas Sali", production: "Filmakademie Baden-Württemberg", dist: "", tags: [], hues: [200, 20], featured: false },
+  { title: "Milliardenmarsch", still: "milliardenmarsch", sub: "", ep: "", type: "Short Film", group: "film", year: 2016, role: "Editor", director: "Adrian Goiginger", production: "Filmakademie Baden-Württemberg", dist: "", tags: [], hues: [200, 20], featured: true },
+  { title: "Fukushima Water", awards: ["ADC Awards 2016 – Gold", "Deutscher Wirtschaftsfilmpreis 2016 – Nachwuchsfilme, Nominee"], inList: true, still: "fukushima", sub: "", ep: "", type: "Mockumentary", group: "commercial", year: 2015, yearLabel: "2015", role: "Editor", director: "Florian Tscharf", production: "Filmakademie Baden-Württemberg", dist: "", tags: ["Mockumentary"], hues: [200, 20], featured: true, video: "hGHD3pqkKmk" },
+  { title: "Wir sind frei", sub: "", ep: "", type: "Short Film", group: "film", year: 2014, role: "Editor", director: "Britta Schöning", production: "Filmakademie Baden-Württemberg", dist: "", tags: [], hues: [200, 20], featured: false },
+  { title: "Entwurzelt", still: "entwurzelt", awards: ["Max Ophüls Preis 2014 – Competition"], sub: "", ep: "", type: "Short Film", group: "film", year: 2013, role: "Editor", director: "Duc Ngo Ngoc", production: "Bauhaus-Universität Weimar", dist: "", tags: [], hues: [200, 20], featured: true },
+];
+
+const WIDE = {
+  allmen: "/images/allmen-wide.jpg",
+  cassandra: "/images/cassandra-wide.jpg",
+  doppel: "/images/doppel-wide.jpg",
+  friends: "/images/friends-wide.jpg",
+  highstakes: "/images/highstakes-wide.jpg",
+  viva: "/images/viva-wide.jpg",
+  wirecard: "/images/wirecard-wide.jpg",
+  clueso: "/images/clueso-wide.jpg",
+  nohit: "/images/nohit-wide.jpg",
+  lehman: "/images/lehman-wide.jpg",
+  cuatro: "/images/cuatro-wide.jpg",
+  freibad: "/images/freibad-wide.jpg"
+};
+
+const LEGAL = "<h3>Information pursuant to § 5 DDG</h3>\n  <p>David Kuruc<br>Gottschedstraße 8<br>13357 Berlin<br>Germany</p>\n  <h3>Contact</h3>\n  <p>Email: <a href=\"#\" data-u=\"info\" data-d=\"davidkuruc.com\">info [at] davidkuruc.com</a></p>\n  <h3>Occupation</h3>\n  <p>Film editor (freelance)</p>\n  <h3>Responsible for content (§ 18 para. 2 MStV)</h3>\n  <p>David Kuruc, address as above.</p>\n  <h3>Image and film rights</h3>\n  <p>Stills, posters and film titles shown on this website belong to their respective rights holders, producers and broadcasters. They are shown only to present David Kuruc's work as an editor.</p>\n  <h3>Liability for links</h3>\n  <p>This website links to external websites. I have no influence on their content and accept no liability for it. The respective provider is responsible for the content of linked pages. If I become aware of a legal violation, I will remove the link promptly.</p>";
+const PRIVACY = "<h3>Controller</h3>\n  <p>David Kuruc, Gottschedstraße 8, 13357 Berlin, Germany. Email: <a href=\"#\" data-u=\"info\" data-d=\"davidkuruc.com\">info [at] davidkuruc.com</a></p>\n  <h3>Hosting and server logs</h3>\n  <p>This website is hosted on GitHub Pages (GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA). When you visit the site, the hosting provider processes technical data such as your IP address, date and time of the request, the requested file and your browser type in server log files. This is necessary to deliver the website securely and stably (Art. 6 para. 1 lit. f GDPR). Data may be transferred to the USA; this happens on the basis of the EU-U.S. Data Privacy Framework or standard contractual clauses.</p>\n  <h3>No cookies, no tracking</h3>\n  <p>This website does not use cookies, analytics or advertising tools. The fonts are part of the website and are not loaded from external servers.</p>\n  <h3>Embedded videos</h3>\n  <p>Some projects include videos from YouTube (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland; embedded in privacy-enhanced mode via youtube-nocookie.com) or Vimeo (Vimeo, Inc., 330 West 34th Street, New York, NY 10001, USA). Nothing is loaded from these providers when you merely visit this website. When you open a project that has a video, the video player is loaded from the provider; only then is a connection established and your IP address transmitted to the video provider, which may also store cookies or similar technologies on your device. By opening the project video, you consent to this (Art. 6(1)(a) GDPR, § 25(1) TDDDG). You can withdraw your consent at any time by closing the video window or not opening videos. Please see their privacy policies for details.</p>\n  <h3>Contact by email</h3>\n  <p>If you write to me, I process your email address and the content of your message solely to answer your request (Art. 6 para. 1 lit. b and f GDPR). I delete the data once the request is dealt with, unless legal retention periods apply.</p>\n  <h3>External links</h3>\n  <p>Links to other websites, for example Instagram or Crew United, lead away from this site. Their operators are responsible for how they handle your data.</p>\n  <h3>Your rights</h3>\n  <p>You have the right to access, rectification, erasure, restriction of processing, data portability and to object to processing. To exercise these rights, write to the email address above. You also have the right to lodge a complaint with a supervisory authority, for example the Berliner Beauftragte für Datenschutz und Informationsfreiheit, Alt-Moabit 59–61, 10555 Berlin, Germany.</p>\n  <p>Last updated: November 2026</p>";
+  const $ = id => document.getElementById(id);
+  const area = $("area");
+  const esc = s => String(s == null ? "" : s).replace(/&(?!amp;|#\d+;)/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  const TYPE = { "TV Series": "Serie", "Limited Series": "Miniserie", "Feature Film": "Kinofilm", "TV Movie": "TV-Film", "Short Film": "Kurzfilm", "Documentary": "Doku", "Concert Film": "Konzertfilm", "Mockumentary": "Mockumentary", "Music Video": "Musikvideo", "Commercial": "Werbung", "Spec Commercial": "Spec-Spot", "Commercial (Spec)": "Spec-Spot" };
+  const de = t => TYPE[t] || t;
+  const dir = v => v === "Various" ? "Diverse" : v;
+  const mail = () => "info" + "@" + "davidkuruc.com";
+  const POSTER = { mayday: "mayday_poster", homemade: "homemade_poster" };
+  const POSTER_SRC = { homemade_poster: "/images/homemade-poster.jpg" };
+  const img = k => IMAGES[k] || "";
+  const poster = p => { const k = POSTER[p.still] || p.still; return IMAGES[k] || POSTER_SRC[k] || ""; };
+  const wide = k => WIDE[k] || IMAGES[k] || "";
+  const COLS = ["var(--m)", "var(--c)", "var(--y)", "var(--g)", "var(--r)"];
+  const seasons = projects.filter(p => /^doppel\d$/.test(p.still));
+
+  /* same order as the old site: film page read row by row, music video + commercial page as MV_ORDER */
+  const FILM4 = [["doppel", "wirecard", "cuatro", "doppel5", "herzilein", "auto"], ["cassandra", "freibad", "homemade", "schuss", "milliardenmarsch", "entwurzelt"], ["friends", "highstakes", "doppel3", "lehman", "doppel4"], ["nohit", "allmen", "viva", "doppel2", "mayday"]];
+  const MV_ORDER = ["solomun", "seeed", "mv5d", "peter", "hornbach_buchstaben", "yourself", "ford_mustang", "sparkasse_auto", "business_bike", "vsk2", "subway", "mini", "clueso", "fisher", "deezer", "fukushima", "etsy", "mv_romano", "mv_marilyn", "mv_niemand", "poisel", "sparkasse_privat"];
+  const byStill = k => projects.find(p => p.still === k && !p.gridOnly && !p.hidden);
+  const rowwise = [];
+  for (let r = 0; r < 6; r++) FILM4.forEach(c => { if (c[r]) rowwise.push(c[r]); });
+  /* David's order for the Videotext page: High Stakes, Allmen, Viva moved up to 305–307 */
+  const FILM_ORDER = ["doppel", "cassandra", "friends", "nohit", "highstakes", "allmen", "viva"];
+  const rest = rowwise.filter(k => FILM_ORDER.indexOf(k) < 0 && !/^doppel\d$/.test(k));
+  /* Doppelhaushälfte seasons 5 to 2 sprinkled in, roughly chronological */
+  const filmKeys = FILM_ORDER.concat(["doppel5"], rest.slice(0, 2), ["doppel4"], rest.slice(2, 4), ["doppel3"], rest.slice(4, 6), ["doppel2"], rest.slice(6));
+  const seasonOf = k => { const p = projects.find(q => q.still === k); return p && Object.assign({}, p, { title: p.title + " – " + String(p.ep).replace("Season", "Staffel") }); };
+  const film = filmKeys.map(k => /^doppel\d$/.test(k) ? seasonOf(k) : byStill(k)).filter(p => p && IMAGES[p.still]);
+  const clips = MV_ORDER.map(byStill).filter(p => p && IMAGES[p.still]);
+  const PAGES = {};
+  film.forEach((p, i) => PAGES[301 + i] = p);
+  clips.forEach((p, i) => PAGES[401 + i] = p);
+  const num = p => +Object.keys(PAGES).find(k => PAGES[k] === p);
+
+  /* ---------- page definitions ---------- */
+  function def(n) {
+    if (n === 100) {
+      const top = PAGES[301], cas = byStill("cassandra"), casN = num(cas);
+      const menu = [["Filme + TV", 300], ["Musikvideos &amp; Werbung", 400], ["Über David", 600], ["Kontakt", 700]];
+      return { t: "DAVID KURUC", s: "FILMSCHNITT IN BERLIN", c: "var(--c)", blocks: [
+        menu.map(r => '<div class="mi"><span class="dots">' + r[0] + ' ' + '.'.repeat(40) + '</span><a href="#' + r[1] + '">' + r[1] + '</a></div>').join(""),
+        '<div style="margin-top:12px">Neu auf <a href="#301">301</a>: <span style="color:var(--y)">' + esc(top.title).toUpperCase() + '</span></div><div>' + esc(top.dist) + ', Staffel 1 bis 5.</div>',
+        '<a href="mailto:' + mail() + '" style="color:var(--w);font-size:clamp(28px,4.2vw,44px);margin-top:10px;display:inline-block">' + mail() + '</a>'
+      ].concat(narrow() ? [{ fill: true, html: '<a href="#' + casN + '" style="display:block;height:100%;background:none"><div class="pic" style="height:100%"><img src="' + wide("cassandra") + '" alt="Cassandra"></div></a>' }] : []), side: narrow() ? null : { w: .5, html: '<a href="#' + casN + '" style="display:block;background:none"><div class="pic" style="aspect-ratio:16/9"><img src="' + wide("cassandra") + '" alt="Cassandra"></div></a><div style="color:var(--m);margin-top:6px">Cassandra, Seite <a href="#' + casN + '">' + casN + '</a> ▶</div>' } };
+    }
+    if (n === 300) return { t: "FILME + TV", s: film.length + " Titel", c: "var(--r)", grid: film, start: 301, ratio: 2 / 3, src: poster, target: 300 };
+    if (n === 400 || n === 500) return { t: "MUSIK &amp; WERBUNG", s: clips.length + " Videos und Spots", c: "var(--g)", grid: clips, start: 401, ratio: 16 / 9, src: p => img(p.still), target: 200 };
+    if (n === 600) {
+      const r = (l, c, v) => '<span class="tag" style="background:' + c + '">' + l + '</span><span>' + v + '</span>';
+      const pt = { src: "/images/portrait.jpg", alt: "Porträt David Kuruc", ratio: 4 / 5, col: "var(--c)" };
+      return { t: "ÜBER DAVID", s: "STECKBRIEF", c: "var(--m)", side: narrow() ? null : pt, blocks: (narrow() ? [{ fill: true, html: '<div class="pic" style="height:100%;max-width:' + 0 + 'px;border-color:var(--c)"></div>' }] : []).slice(0, 0).concat([
+        '<div style="font-size:clamp(34px,6vw,52px);line-height:1;color:var(--y)">DAVID KURUC</div>',
+        '<div style="color:var(--c)">Filmeditor für Serien, Filme, Musikvideos und Werbung.</div>',
+        '<div class="steck" style="margin-top:8px">' + r("HERKUNFT", "var(--c)", "Stuttgart") + r("STUDIUM", "var(--g)", "Medienkunst, Bauhaus-Uni Weimar") + r("DIPLOM", "var(--y)", "Filmschnitt, Filmakademie BW") + '</div>',
+        '<div class="steck">' + r("STANDORT", "var(--m)", "Berlin") + r("SPRACHEN", "var(--c)", "Deutsch, Englisch") + r("GEHEIMWAFFE", "var(--r)", "Strg+Z") + '</div>',
+        '<div style="margin-top:10px;background:var(--m);color:#000;padding:2px 12px">▶ LÄUFT GERADE: <a href="#301" style="color:#000">' + esc(PAGES[301].title) + ', ' + esc(PAGES[301].dist) + '</a></div>'
+      ]).concat(narrow() ? [{ fill: true, html: '<div class="pic" style="height:100%;aspect-ratio:4/5;max-width:100%;border-color:var(--c)"><img src="/images/portrait.jpg" alt="Porträt David Kuruc"></div>' }] : []) };
+    }
+    if (n === 700) return { t: "KONTAKT", s: "Neue Projekte, Anfragen, Hallo sagen", c: "var(--c)", blocks: [
+      '<a href="mailto:' + mail() + '" style="font-size:clamp(28px,7vw,56px);color:var(--y);margin-top:10px;display:inline-block">' + mail() + '</a>',
+      '<dl class="kv" style="margin:14px 0 0"><dt>Instagram</dt><dd><a href="https://www.instagram.com/dawiedort/" target="_blank" rel="noopener noreferrer">@dawiedort</a></dd><dt>Crew United</dt><dd><a href="https://www.crew-united.com/de/David-Kuruc_143065.html" target="_blank" rel="noopener noreferrer">Profil ansehen</a></dd></dl>',
+      '<div class="mi" style="margin-top:14px"><span class="dots">Impressum ' + '.'.repeat(40) + '</span><a href="#800">800</a></div><div class="mi"><span class="dots">Datenschutz ' + '.'.repeat(40) + '</span><a href="#801">801</a></div>',
+      '<div style="margin-top:16px;background:var(--r);color:var(--w);padding:4px 14px;align-self:flex-start">Rückruf per Fernbedienung leider nicht möglich.</div>'
+    ] };
+    if (n === 800 || n === 801) {
+      const box = document.createElement("div"); box.innerHTML = n === 800 ? LEGAL : PRIVACY;
+      box.querySelectorAll("a[data-u]").forEach(a => { a.href = "mailto:" + mail(); a.textContent = mail(); });
+      const blocks = []; let cur = "";
+      [].forEach.call(box.children, el => { if (el.tagName === "H3") { if (cur) blocks.push(cur); cur = el.outerHTML; } else { cur += el.outerHTML; } });
+      if (cur) blocks.push(cur);
+      return { t: n === 800 ? "IMPRESSUM" : "DATENSCHUTZ", s: "Rechtliches", c: "var(--w)", cls: "doc", blocks: blocks };
+    }
+    return { t: "SEITE " + n, s: "Diese Seite wird zur Zeit nicht ausgestrahlt", c: "var(--r)", blocks: [
+      '<div style="margin-top:16px;font-size:clamp(64px,16vw,120px);line-height:1;color:var(--m)">P' + n + ' <span class="blink">...</span></div>',
+      '<div style="margin-top:14px">Diese Tafel ist zur Zeit nicht belegt.</div><div>Bitte wählen Sie eine andere Seitennummer.</div>',
+      '<div style="margin-top:14px">Zurück zur Startseite <a href="#100">100</a></div>'
+    ] };
+  }
+  function dlgHtml(p, n) {
+    const isFilm = n < 400;
+    const hasVid = p.video || p.vimeo;
+    const rows = [["Rolle", p.role], ["Art", de(p.type)], ["Jahr", p.yearLabel || p.year], ["Regie", dir(p.director)], ["Produktion", p.production], [p.group === "commercial" ? "Kunde" : (p.group === "music-video" ? "Label" : "Sender"), p.dist]].filter(r => r[1] && r[1] !== "–");
+    let info = '<dl class="kv" style="margin:0">' + rows.map(r => '<dt>' + r[0] + '</dt><dd>' + esc(r[1]) + '</dd>').join("") + '</dl>';
+    if (/^doppel\d?$/.test(p.still)) info += '<div style="margin-top:10px;color:var(--y)">Trailer pro Staffel:</div><div style="display:flex;flex-wrap:wrap;gap:0 18px">' + [projects.find(q => q.still === "doppel")].concat(seasons).map(s => '<button type="button" class="season" data-v="' + s.video + '" style="color:var(--g);min-height:36px">' + (s.still === "doppel" ? "Staffel 1" : esc(String(s.ep).replace("Season", "Staffel"))) + ' ▶</button>').join("") + '</div>';
+    if (p.awards) info += '<div style="margin-top:10px;color:var(--y)">Festivals &amp; Preise:</div>' + [].concat(p.awards).map(a => '<div style="color:var(--g)">' + a + '</div>').join("");
+    return '<div class="dbar"><span>P' + n + '</span><button type="button" id="dclose" class="dx">✕ Schließen</button></div>' +
+      '<h2 class="head" style="margin:4px 0 0">' + esc(p.title).toUpperCase() + '</h2><div class="sub" style="background:' + (isFilm ? "var(--r)" : "var(--g)") + '"><span>' + esc(de(p.type)) + (p.dist ? "  " + esc(p.dist) : "") + '</span></div>' +
+      '<div class="dbody"><div class="dl"><div class="player" id="player"><img src="' + wide(p.still) + '" alt="' + esc(p.title) + '">' + (hasVid ? '<button type="button" class="play" id="play" aria-label="' + esc(p.title) + ' abspielen"></button>' : '<div style="position:absolute;left:0;right:0;bottom:0;z-index:2;background:var(--b);color:var(--y);padding:2px 10px">Kein Video online</div>') + '</div>' +
+      (hasVid ? '<div style="font-size:.7em;color:#9a9a9a;margin-top:4px">Beim Abspielen lädt der Player von ' + (p.vimeo ? "Vimeo" : "YouTube") + ' (siehe <a href="#801">801</a>).</div>' : '') + '</div><div class="dr">' + info + '</div></div>';
+  }
+  const narrow = () => window.innerWidth < 760;
+
+  /* ---------- pagination ---------- */
+  function paginate(d) {
+    const W = area.clientWidth, H = area.clientHeight;
+    if (d.grid) {
+      const fs = parseFloat(getComputedStyle(document.body).fontSize), cap = Math.ceil(fs * .8 * 1.12) + 4, gap = 14, bd = 10;
+      let rows = Math.max(1, Math.round(H / d.target));
+      let tileH = (H - gap * (rows - 1)) / rows, imgH = tileH - cap - bd, tileW = imgH * d.ratio + bd;
+      if (tileW > W) { tileW = W; imgH = (W - bd) / d.ratio; rows = Math.max(1, Math.floor((H + gap) / (imgH + bd + cap + gap))); }
+      const cols = Math.max(1, Math.floor((W + gap) / (tileW + gap))), per = cols * rows, pages = [];
+      for (let i = 0; i < d.grid.length; i += per) {
+        pages.push('<div class="grid" style="grid-template-columns:repeat(' + cols + ',' + Math.floor(tileW) + 'px)">' + d.grid.slice(i, i + per).map((p, k) => {
+          const no = d.start + i + k;
+          return '<a href="#' + no + '"><div class="pic" style="height:' + Math.floor(imgH + bd) + 'px;border-color:' + COLS[(i + k) % COLS.length] + '"><img src="' + d.src(p) + '" alt="' + esc(p.title) + '"></div><div class="cap"><b>' + no + '</b>' + esc(p.title) + '</div></a>';
+        }).join("") + '</div>');
+      }
+      return pages;
+    }
+    /* blocks: fill a column, start a new subpage when it overflows */
+    let frame = h => '<div class="flow ' + (d.cls || "") + '">' + h + '</div>', target = null;
+    if (d.side) {
+      const sw = d.side.html ? Math.floor(W * d.side.w) : Math.min(Math.floor(W * .42), Math.floor(H * d.side.ratio));
+      const sideHtml = d.side.html ? d.side.html : '<div class="pic" style="height:100%;border-color:' + d.side.col + '"><img src="' + d.side.src + '" alt="' + esc(d.side.alt) + '"' + (d.side.contain ? ' style="object-fit:contain"' : '') + '></div>';
+      frame = h => '<div class="split"><div class="l" style="width:' + sw + 'px">' + sideHtml + '</div><div class="r"><div class="flow ' + (d.cls || "") + '">' + h + '</div></div></div>';
+    }
+    const pages = []; let cur = [];
+    const html = b => typeof b === "string" ? '<div>' + b + '</div>' : (b.fill ? '<div class="fill" style="flex:1 1 0;min-height:120px">' + b.html + '</div>' : '<div>' + b.html + '</div>');
+    const fits = () => { const f = area.querySelector(".flow"); return f.scrollHeight <= f.clientHeight + 1; };
+    d.blocks.forEach(b => {
+      area.innerHTML = frame(cur.concat([b]).map(html).join(""));
+      if (cur.length && !fits()) { pages.push(cur); cur = [b]; }
+      else cur.push(b);
+    });
+    if (cur.length) pages.push(cur);
+    return pages.map(pg => frame(pg.map(html).join("")));
+  }
+
+  /* ---------- render ---------- */
+  let cur = { n: 100, sub: 0, pages: [], d: null };
+  function show() {
+    area.innerHTML = cur.pages[cur.sub] || "";
+    const total = cur.pages.length;
+    $("subn").textContent = total > 1 ? (cur.sub + 1) + "/" + total : "";
+    $("prev").disabled = cur.sub === 0; $("next").disabled = cur.sub >= total - 1;
+  }
+  const dlg = $("dlg");
+  function openDlg(p, n) {
+    dlg.innerHTML = dlgHtml(p, n);
+    if (!dlg.open) dlg.showModal();
+    $("pnum").textContent = n;
+    document.title = "P" + n + " – " + p.title;
+    $("dclose").addEventListener("click", () => dlg.close());
+    const pb = $("play"); if (pb) pb.addEventListener("click", () => play(p));
+    dlg.querySelectorAll(".season").forEach(b => b.addEventListener("click", () => play({ video: b.dataset.v, title: "Doppelhaushälfte" })));
+    $("dclose").focus();
+  }
+  dlg.addEventListener("close", () => {
+    dlg.innerHTML = "";
+    history.replaceState(null, "", "#" + cur.n);
+    $("pnum").textContent = cur.n;
+    document.title = "P" + cur.n + " – David Kuruc";
+  });
+  dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+  function render(keepSub) {
+    let n = parseInt((location.hash || "#100").slice(1), 10) || 100;
+    if (n === 500) n = 400;
+    const item = PAGES[n], pn = item ? (n < 400 ? 300 : 400) : n;
+    if (!item && dlg.open) dlg.close();
+    if (!item || cur.n !== pn || !cur.pages.length) {
+      const d = def(pn);
+      $("head").innerHTML = d.t; $("subt").innerHTML = d.s; $("sub").style.background = d.c;
+      $("pnum").textContent = pn;
+      document.title = pn === 100 ? "David Kuruc – Filmeditor, Berlin" : "P" + pn + " – David Kuruc";
+      const sub = keepSub && cur.n === pn ? cur.sub : 0;
+      cur = { n: pn, sub: 0, pages: paginate(d), d: d };
+      cur.sub = Math.min(sub, cur.pages.length - 1);
+      if (item) { const k = cur.pages.findIndex(h => h.indexOf('href="#' + n + '"') >= 0); if (k >= 0) cur.sub = k; }
+      show();
+    }
+    if (item) openDlg(item, n);
+  }
+  function go(dx) { const s = cur.sub + dx; if (s < 0 || s >= cur.pages.length) return; cur.sub = s; show(); }
+  $("prev").addEventListener("click", () => go(-1));
+  $("next").addEventListener("click", () => go(1));
+  function play(p) {
+    const box = $("player"); if (!box) return;
+    box.querySelectorAll("iframe").forEach(f => f.remove());
+    let inFrame = false; try { inFrame = window.self !== window.top; } catch (e) { inFrame = true; }
+    const url = p.vimeo ? "https://vimeo.com/" + p.vimeo + (p.vimeoH ? "/" + p.vimeoH : "") : "https://www.youtube.com/watch?v=" + p.video;
+    if (inFrame || /claude|anthropic/i.test(location.hostname) || location.protocol === "blob:") { window.open(url, "_blank", "noopener"); return; }
+    const f = document.createElement("iframe");
+    f.title = p.title; f.allow = "autoplay; fullscreen; picture-in-picture; encrypted-media"; f.allowFullscreen = true; f.referrerPolicy = "strict-origin-when-cross-origin";
+    f.src = p.vimeo ? "https://player.vimeo.com/video/" + p.vimeo + "?" + (p.vimeoH ? "h=" + p.vimeoH + "&" : "") + "autoplay=1&dnt=1" : "https://www.youtube-nocookie.com/embed/" + p.video + "?autoplay=1&playsinline=1&rel=0";
+    box.appendChild(f);
+  }
+  window.addEventListener("hashchange", () => render(false));
+  let rt, lw = window.innerWidth, lh = window.innerHeight;
+  window.addEventListener("resize", () => { if (window.innerWidth === lw && Math.abs(window.innerHeight - lh) < 80) return; clearTimeout(rt); rt = setTimeout(() => { lw = window.innerWidth; lh = window.innerHeight; if (!dlg.open) render(true); }, 200); });
+  (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(() => render(false));
+  render(false);
+
+  /* swipe between subpages */
+  let tx = null, ty = 0;
+  area.addEventListener("touchstart", e => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, { passive: true });
+  area.addEventListener("touchend", e => { if (tx === null) return; const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty; if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) go(dx < 0 ? 1 : -1); tx = null; }, { passive: true });
+
+  /* live clock */
+  const D = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"], z = v => String(v).padStart(2, "0");
+  function tick() { const d = new Date(); $("date").textContent = D[d.getDay()] + " " + z(d.getDate()) + "." + z(d.getMonth() + 1) + "."; $("clock").textContent = z(d.getHours()) + ":" + z(d.getMinutes()) + ":" + z(d.getSeconds()); }
+  tick(); setInterval(tick, 1000);
+
+  /* page number input, like on the remote */
+  const inp = $("goto");
+  inp.addEventListener("input", () => { inp.value = inp.value.replace(/\D/g, "").slice(0, 3); if (inp.value.length === 3) { location.hash = inp.value; inp.value = ""; inp.blur(); } });
+  let buf = "", bt;
+  document.addEventListener("keydown", e => {
+    if (e.target === inp || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (dlg.open) return;
+    if (e.key === "ArrowRight") return go(1);
+    if (e.key === "ArrowLeft") return go(-1);
+    if (!/^\d$/.test(e.key)) return;
+    buf += e.key; $("pnum").textContent = (buf + "__").slice(0, 3); clearTimeout(bt);
+    if (buf.length === 3) { location.hash = buf; buf = ""; } else bt = setTimeout(() => { buf = ""; $("pnum").textContent = cur.n; }, 2500);
+  });
+})();
+</script>
+</body>
+</html>

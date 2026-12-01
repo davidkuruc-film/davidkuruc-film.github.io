@@ -3,7 +3,18 @@
 <head>
 <meta name="google-site-verification" content="cR9xCy1U8c4rGgFWLrqJ_RgONx_JXzIsaQJ2jXSAVJY" />
 <meta charset="utf-8">
-<script>/* Zufall: jeder zweite Aufruf im Schnitt zeigt das Videotext-Design. Suchmaschinen sehen immer diese Seite. */try{if(!location.hash&&!/bot|crawl|spider|slurp|google|bing|duckduck|yandex|baidu|facebookexternalhit|lighthouse/i.test(navigator.userAgent)&&Math.random()<.5)location.replace("/tv/")}catch(e){}</script>
+<script>/* Design-Weiche: Bei jedem Aufruf und jedem Neuladen wählt der Zufall ein Design. Die Adresse bleibt immer davidkuruc.com. Weitere Designs einfach in DESIGNS eintragen. Suchmaschinen sehen immer diese Seite. */
+(function(){try{
+var DESIGNS=[{url:"/tv.html",hash:/^#\d{3}$/}];
+if(/bot|crawl|spider|slurp|google|bing|duckduck|yandex|baidu|facebookexternalhit|lighthouse/i.test(navigator.userAgent))return;
+var h=location.hash,pick=null;
+if(h){for(var i=0;i<DESIGNS.length;i++)if(DESIGNS[i].hash&&DESIGNS[i].hash.test(h))pick=DESIGNS[i];}
+else{var n=Math.floor(Math.random()*(DESIGNS.length+1));if(n>0)pick=DESIGNS[n-1];}
+if(!pick)return;
+document.documentElement.style.display="none";
+fetch(pick.url,{cache:"no-cache"}).then(function(r){if(!r.ok)throw 0;return r.text();}).then(function(t){if(window.stop)window.stop();document.open();document.write(t);document.close();}).catch(function(){location.reload();});
+}catch(e){}})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>David Kuruc – Film Editor, Berlin</title>
 <meta name="robots" content="index, follow, noai, noimageai">
