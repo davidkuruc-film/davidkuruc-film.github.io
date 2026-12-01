@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Final Cut – by David Kuruc, film editor</title>
+<meta name="robots" content="noindex, follow, noai, noimageai">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Ccircle cx=%2732%27 cy=%2732%27 r=%2732%27 fill=%27%231b1b1b%27/%3E%3Ctext x=%2732%27 y=%2741%27 font-family=%27Courier New,monospace%27 font-weight=%27700%27 font-size=%2726%27 text-anchor=%27middle%27 fill=%27%23fff%27%3EDK%3C/text%3E%3C/svg%3E">
+<style>
+@font-face { font-family: "Courier Prime"; src: url(/fonts/courier-prime-latin-400-normal.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Courier Prime"; src: url(/fonts/courier-prime-latin-700-normal.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Courier Prime"; src: url(/fonts/courier-prime-latin-ext-400-normal.woff2) format("woff2"); font-weight: 400; font-display: swap; unicode-range: U+0100-02AF, U+1E00-1EFF, U+20AC; }
+:root { --ink: #1b1b1b; --soft: #6b6b6b; --desk: #d6d9de; --paper: #ffffff; --red: #c8102e; }
+* { box-sizing: border-box; }
+html { background: var(--desk); }
+body { margin: 0; color: var(--ink); font-family: "Courier Prime", "Courier New", monospace; font-size: 16px; line-height: 1.5; }
+a { color: var(--ink); text-underline-offset: 3px; }
+a:hover, a:focus-visible { color: var(--red); }
+button { font: inherit; color: inherit; }
+.sheet { max-width: 860px; margin: 32px auto; background: var(--paper); box-shadow: 0 1px 2px rgba(0,0,0,.14), 0 8px 24px rgba(0,0,0,.06); }
+/* title page */
+.cover { min-height: calc(100vh - 64px); padding: 64px clamp(24px, 9vw, 96px) 56px; display: flex; flex-direction: column; }
+.cover .mid { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 10px; padding: 40px 0; }
+.cover h1 { margin: 0; font-size: clamp(30px, 6vw, 44px); font-weight: 700; letter-spacing: .08em; text-decoration: underline; text-underline-offset: 10px; text-decoration-thickness: 2px; }
+.cover .by { margin-top: 26px; }
+.cover .name { font-weight: 700; letter-spacing: .06em; }
+a.home { text-decoration: none; }
+a.home:hover, a.home:focus-visible { text-decoration: underline; color: var(--red); }
+.cover .bottom { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; }
+.cover .bottom div { line-height: 1.45; }
+.cover .draft { text-align: right; color: var(--soft); }
+.scroll { margin-top: 28px; color: var(--soft); font-size: 15px; }
+/* script */
+.script { padding: 56px clamp(20px, 9vw, 104px) 72px; border-top: 1px dashed #c9c9c9; }
+.sc { position: relative; margin: 44px 0 14px; font-size: 1em; font-weight: 700; display: flex; gap: 14px; align-items: baseline; }
+.sc .h { flex: 1; }
+.sc .no { position: absolute; left: calc(-1 * clamp(14px, 6vw, 72px)); font-weight: 700; }
+.sc .no.r { left: auto; right: calc(-1 * clamp(14px, 6vw, 72px)); }
+.act { margin: 0 0 16px; max-width: 62ch; }
+.dlg { margin: 0 0 16px; padding-left: 26%; max-width: calc(26% + 36ch); }
+.dlg .who { padding-left: 14%; text-transform: uppercase; }
+.dlg .par { padding-left: 7%; }
+.tr { margin: 30px 0; text-align: right; }
+.tr.l { text-align: left; }
+.pre { text-align: center; font-size: 1em; font-weight: 700; text-decoration: underline; text-underline-offset: 6px; margin: 0 0 28px; }
+hr.pb { border: 0; border-top: 1px dashed #c9c9c9; margin: 56px calc(-1 * clamp(20px, 9vw, 104px)); }
+.credits { text-align: center; margin: 56px 0 0; }
+.credits p { margin: 0 0 4px; }
+.credits .pre { margin-bottom: 20px; }
+.credits .cn { font-weight: 700; letter-spacing: .06em; }
+.about { margin: 40px 0; padding: 16px 20px; border: 1px solid var(--ink); }
+.end { text-align: center; margin: 56px 0 0; text-decoration: underline; text-underline-offset: 6px; }
+.insw { margin: 6px 0 20px; }
+.ins { display: block; width: min(100%, 420px); padding: 0; margin: 0; background: none; border: 0; text-align: left; cursor: pointer; }
+.ins img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border: 1px solid var(--ink); filter: grayscale(1) contrast(1.08); transition: filter .25s ease; }
+.ins:hover img, .ins:focus-visible img { filter: none; }
+.ins.tall { width: min(100%, 240px); }
+.ins.tall img { aspect-ratio: 2 / 3; }
+.player.tall img { object-fit: contain; }
+.ins:focus-visible { outline: 2px solid var(--red); outline-offset: 4px; }
+.ins .cap { display: block; margin-top: 6px; font-weight: 700; }
+.ins .cap::before { content: "INSERT: "; font-weight: 400; }
+.ins .meta, .ins .role { display: block; color: var(--soft); font-size: 15px; }
+.ins:hover .cap, .ins:focus-visible .cap { color: var(--red); }
+.strip { align-items: start; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; margin: 6px 0 20px; }
+.ins.sm { width: 100%; }
+.ins.sm .cap { font-size: 14px; font-weight: 400; line-height: 1.3; }
+.ins.sm .cap::before { content: ""; }
+.contact { margin: 48px 0 0; text-align: center; }
+.contact .mail { font-size: clamp(20px, 3.4vw, 26px); font-weight: 700; display: inline-block; margin-bottom: 6px; }
+.legal { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 24px; margin: 48px 0 0; padding-top: 18px; border-top: 1px dashed #c9c9c9; font-size: 14px; color: var(--soft); }
+.legal a { color: var(--soft); }
+dialog.doc { max-width: 720px; }
+dialog.doc h2 { margin: 0 0 18px; font-size: 1.15em; text-transform: uppercase; }
+dialog.doc h3 { margin: 22px 0 4px; font-size: 1em; text-transform: uppercase; }
+dialog.doc p { margin: 0 0 10px; font-size: 15px; }
+dialog.doc .dx { float: right; margin: 0 0 12px 16px; }
+/* project window */
+dialog { width: min(820px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); overflow: auto; padding: 28px clamp(18px, 4vw, 40px) 30px; border: 0; background: var(--paper); color: var(--ink); font: inherit; box-shadow: 0 20px 60px rgba(0,0,0,.35); }
+dialog::backdrop { background: rgba(20, 22, 26, .78); }
+.dtop { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+.dtop h3 { margin: 0; font-size: 1.15em; font-weight: 700; text-transform: uppercase; }
+.dx { background: none; border: 1px solid var(--ink); padding: 4px 12px; cursor: pointer; min-height: 40px; white-space: nowrap; }
+.dx:hover, .dx:focus-visible { border-color: var(--red); color: var(--red); outline: none; }
+.dsub { color: var(--soft); margin: 2px 0 16px; }
+.player { position: relative; aspect-ratio: 16 / 9; background: #000; border: 1px solid var(--ink); }
+.player img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); background: var(--paper); border: 1px solid var(--ink); padding: 10px 20px; cursor: pointer; font-weight: 700; }
+.play:hover, .play:focus-visible { color: var(--red); border-color: var(--red); outline: none; }
+.note { font-size: 13px; color: var(--soft); margin-top: 6px; }
+.kv { display: grid; grid-template-columns: 12ch minmax(0, 1fr); gap: 2px 14px; margin: 18px 0 0; }
+.kv dt { color: var(--soft); text-transform: uppercase; font-size: 15px; padding-top: 2px; }
+.kv dd { margin: 0; }
+@media (max-width: 640px) {
+  body { font-size: 16px; }
+  .sheet { margin: 0; box-shadow: none; }
+  .cover { min-height: 100vh; }
+  .sc .no { display: none; }
+  .dlg { padding-left: 12%; max-width: none; }
+  .dlg .who { padding-left: 18%; }
+  .contact { margin-left: 0; }
+  .cover .draft { text-align: left; }
+  .kv { grid-template-columns: 1fr; gap: 0; }
+  .kv dd { margin-bottom: 8px; }
+}
+@media (prefers-reduced-motion: reduce) { .ins img { transition: none; } }
+</style>
+</head>
+<body>
+<main class="sheet">
+  <section class="cover" aria-label="Title page">
+    <div class="mid">
+      <h1>FINAL CUT</h1>
+      <div>Cmd + Z was not an option.</div>
+      <div class="by">by</div>
+      <div class="name"><a class="home" href="/" title="Another cut">DAVID KURUC</a></div>
+      <div class="scroll">Scroll down ↓</div>
+    </div>
+    <div class="bottom">
+      <div>David Kuruc<br>Film Editor<br><a class="mail" href="#" data-u="info" data-d="davidkuruc.com">info [at] davidkuruc.com</a></div>
+      <div class="draft">Revised draft<br>1 December 2026</div>
+    </div>
+  </section>
+  <section class="script" aria-label="Screenplay">
+<h2 class="pre">PREFACE</h2>
+<p class="tr l">FADE IN:</p>
+<h2 class="sc"><span class="h">INT. AN EDITING ROOM IN BERLIN – NIGHT</span></h2>
+<p class="act">A dark room. A timeline that never seems to end.</p>
+<p class="act">DAVID KURUC, film editor, at the keyboard. Grew up in Stuttgart. Studied media art at the Bauhaus-Universität Weimar, then film editing at the Filmakademie Baden-Württemberg, diploma in hand. Now cuts series, feature films, music videos and commercials in Berlin, in German and English.</p>
+<p class="act">His finger hovers over Cmd + Z. He doesn’t press it.</p>
+<div class="dlg"><div class="who">DAVID</div><div class="line">Twenty-eight scenes, one asteroid. Let’s start at the end.</div></div>
+<p class="tr">SMASH CUT TO:</p>
+<hr class="pb">
+<h2 class="sc"><span class="no">1</span><span class="h">EXT. SCHÖNEFELDE – THE SEMI-DETACHED HOUSE – DAY</span><span class="no r">1</span></h2>
+<p class="act">One house, two halves. On one side ANDI and TRACY KNUPPE with son ROCCO. On the other MARI SAWADI, THEO KRÖGER, ZOE and FRIDA.</p>
+<p class="act">An old friend of Mari’s turns up with a film crew and shoots a daily soap in the house. Andi, sceptical at first, gets a small part. He also inherits a very special property from his aunt. Then an asteroid heads for Schönefelde.</p>
+<p class="act">Theo grabs a laptop and hits Cmd + Z. Nothing happens.</p>
+<div class="insw"><button type="button" class="ins tall" data-k="doppel5" aria-label="Open Doppelhaushälfte"><img src="/images/doppel5.jpg" alt="Doppelhaushälfte" loading="lazy"><span class="cap">DOPPELHAUSHÄLFTE – SEASON 5</span><span class="meta">TV Series, 2026</span></button></div>
+<div class="dlg"><div class="who">A VOICE</div><div class="par">(from an old loudspeaker)</div><div class="line">Undo is not available. Rewinding instead.</div></div>
+<p class="tr">REWIND TO:</p>
+<h2 class="sc"><span class="no">2</span><span class="h">INT. A DINING ROOM IN BERLIN – NIGHT</span><span class="no r">2</span></h2>
+<p class="act">Four couples, one bowl of house keys. Everyone draws one. Nobody goes home with the person they came with.</p>
+<div class="insw"><button type="button" class="ins" data-k="friends" aria-label="Open Friends Sex and Games"><img src="/images/friends-still.jpg" alt="Friends Sex and Games" loading="lazy"><span class="cap">FRIENDS SEX AND GAMES</span><span class="meta">TV Series, 2026</span></button></div>
+<p class="act">One key in the bowl fits none of their doors. The tag says SCHÖNEFELDE. No take-backs.</p>
+<h2 class="sc"><span class="no">3</span><span class="h">INT. A CLOSED PSYCHIATRIC WARD – DAY</span><span class="no r">3</span></h2>
+<p class="act">DANIEL had one hit, then the worst night of his life, and now he’s on a closed ward. LISSI, a nurse who researches happiness, makes him an offer: he gets out if he makes people happy. By singing.</p>
+<div class="insw"><button type="button" class="ins" data-k="nohit" aria-label="Open No Hit Wonder"><img src="/images/nohit-wide.jpg" alt="No Hit Wonder" loading="lazy"><span class="cap">NO HIT WONDER</span><span class="meta">Feature Film, 2025</span><span class="role">Additional Editor</span></button></div>
+<p class="act">In the corridor THEO from Schönefelde hums Daniel’s hit. He thinks he wrote it first.</p>
+<h2 class="sc"><span class="no">4</span><span class="h">EXT. THE SEMI-DETACHED HOUSE – THE FENCE – DAY</span><span class="no r">4</span></h2>
+<div class="insw"><button type="button" class="ins tall" data-k="doppel4" aria-label="Open Doppelhaushälfte"><img src="/images/doppel4.jpg" alt="Doppelhaushälfte" loading="lazy"><span class="cap">DOPPELHAUSHÄLFTE – SEASON 4</span><span class="meta">TV Series, 2025</span></button></div>
+<p class="act">New neighbours, Rocco’s revenge, a village chief, therapy, and Christmas. Somewhere under the fence lies a key with a tag on it.</p>
+<h2 class="sc"><span class="no">5</span><span class="h">INT. GERMANY’S OLDEST SMART HOME – NIGHT</span><span class="no r">5</span></h2>
+<p class="act">SAMIRA moves her family into a smart home from the seventies. Her son wakes up the house’s AI housekeeper. She has been switched off since the seventies.</p>
+<div class="dlg"><div class="who">CASSANDRA</div><div class="line">Welcome home.</div></div>
+<div class="insw"><button type="button" class="ins" data-k="cassandra" aria-label="Open Cassandra"><img src="/images/cassandra-still.jpg" alt="Cassandra" loading="lazy"><span class="cap">CASSANDRA</span><span class="meta">Limited Series, 2025</span></button></div>
+<p class="act">That voice again. The one that can’t undo, only rewind.</p>
+<h2 class="sc"><span class="no">6</span><span class="h">INT. A BACK ROOM, POKER TABLE – NIGHT</span><span class="no r">6</span></h2>
+<p class="act">AYLA, astrophysics student, needs 22,000 euros for an internship at NASA. VINCENT teaches her poker. At the table she calls herself NINA.</p>
+<div class="insw"><button type="button" class="ins" data-k="highstakes" aria-label="Open High Stakes"><img src="/images/highstakes-wide.jpg" alt="High Stakes" loading="lazy"><span class="cap">HIGH STAKES</span><span class="meta">TV Series, 2025</span></button></div>
+<p class="act">On a napkin she calculates an orbit: something large, about a year out, heading for a village near Berlin. Nobody listens.</p>
+<h2 class="sc"><span class="no">7</span><span class="h">INT. THE SEMI-DETACHED HOUSE – DAY</span><span class="no r">7</span></h2>
+<div class="insw"><button type="button" class="ins" data-k="doppel3" aria-label="Open Doppelhaushälfte"><img src="/images/doppel3-still.jpg" alt="Doppelhaushälfte" loading="lazy"><span class="cap">DOPPELHAUSHÄLFTE – SEASON 3</span><span class="meta">TV Series, 2024</span></button></div>
+<p class="act">A flashback to the 2010 World Cup, the gender pay gap, homework that ends in a garden dinner. Then Oma Thuy dies, and there is a Vietnamese farewell.</p>
+<h2 class="sc"><span class="no">8</span><span class="h">EXT. TENERIFE – DAY</span><span class="no r">8</span></h2>
+<p class="act">VON ALLMEN only wanted to visit JOJO on Tenerife. Instead a film producer blackmails him into finding a missing koi worth millions. He and his butler CARLOS soon have a murder case on their hands.</p>
+<div class="insw"><button type="button" class="ins" data-k="allmen" aria-label="Open Allmen und das Geheimnis des Koi"><img src="/images/allmen-wide.jpg" alt="Allmen und das Geheimnis des Koi" loading="lazy"><span class="cap">ALLMEN UND DAS GEHEIMNIS DES KOI</span><span class="meta">TV Movie, 2023</span></button></div>
+<p class="act">Where is the koi? It swims backwards through this script.</p>
+<h2 class="sc"><span class="no">9</span><span class="h">INT. THE KNUPPES’ CELLAR – NIGHT</span><span class="no r">9</span></h2>
+<div class="insw"><button type="button" class="ins tall" data-k="doppel2" aria-label="Open Doppelhaushälfte"><img src="/images/doppel2.jpg" alt="Doppelhaushälfte" loading="lazy"><span class="cap">DOPPELHAUSHÄLFTE – SEASON 2</span><span class="meta">TV Series, 2023</span></button></div>
+<p class="act">A golf war, an amour fou, a trip into virtual reality, a quarantine showdown down here. Behind the paint tins, a bucket. A koi swims in it.</p>
+<h2 class="sc"><span class="no">10</span><span class="h">EXT. SCHÖNEFELDE – HALF A HOUSE TO LET – DAY</span><span class="no r">10</span></h2>
+<p class="act">MARI goes house hunting and finds a gem. The agent showing her round is secretly ANDI. He lives next door.</p>
+<div class="insw"><button type="button" class="ins" data-k="doppel" aria-label="Open Doppelhaushälfte"><img src="/images/doppel-wide.jpg" alt="Doppelhaushälfte" loading="lazy"><span class="cap">DOPPELHAUSHÄLFTE – SEASON 1</span><span class="meta">TV Series, 2022</span></button></div>
+<p class="act">He hands her the key. Yes, that key.</p>
+<h2 class="sc"><span class="no">11</span><span class="h">EXT. CONCRETE COURTYARDS – DAY</span><span class="no r">11</span></h2>
+<p class="act">Grey tower blocks, and a man who sees the future in pink.</p>
+<div class="insw"><button type="button" class="ins" data-k="peter" aria-label="Open Peter Fox – Zukunft Pink"><img src="/images/peter.jpg" alt="Peter Fox – Zukunft Pink" loading="lazy"><span class="cap">PETER FOX – ZUKUNFT PINK</span><span class="meta">Music Video, 2022</span></button></div>
+<h2 class="sc"><span class="no">12</span><span class="h">INT. A BOARDROOM – NIGHT</span><span class="no r">12</span></h2>
+<p class="act">A CEO in a black turtleneck. A COO about to vanish. Billions on paper, nowhere else.</p>
+<div class="insw"><button type="button" class="ins" data-k="wirecard" aria-label="Open Der große Fake – Die Wirecard-Story"><img src="/images/wirecard-still.jpg" alt="Der große Fake – Die Wirecard-Story" loading="lazy"><span class="cap">DER GROSSE FAKE – DIE WIRECARD-STORY</span><span class="meta">TV Movie, 2021</span></button></div>
+<h2 class="sc"><span class="no">13</span><span class="h">MONTAGE – UNDER WATER</span><span class="no r">13</span></h2>
+<p class="act">Whales in the puddles of Los Angeles, the koi among them. A rapper adrift at sea: a harpoon, a whale, a submarine, and still nobody kills Marten. Tuned cars at dusk. An ode to Marilyn. A schlager gigolo, available by the hour.</p>
+<div class="strip"><button type="button" class="ins sm" data-k="solomun" aria-label="Open Solomun feat. Jamie Foxx – Ocean"><img src="/images/solomun.jpg" alt="Solomun feat. Jamie Foxx – Ocean" loading="lazy"><span class="cap">SOLOMUN FEAT. JAMIE FOXX – OCEAN</span></button><button type="button" class="ins sm" data-k="mv_niemand" aria-label="Open Marteria – Niemand bringt Marten um"><img src="/images/mv_niemand.jpg" alt="Marteria – Niemand bringt Marten um" loading="lazy"><span class="cap">MARTERIA – NIEMAND BRINGT MARTEN UM</span></button><button type="button" class="ins sm" data-k="mv5d" aria-label="Open Marteria – 5. Dimension"><img src="/images/mv5d-still.jpg" alt="Marteria – 5. Dimension" loading="lazy"><span class="cap">MARTERIA – 5. DIMENSION</span></button><button type="button" class="ins sm" data-k="mv_marilyn" aria-label="Open Marteria – Marilyn"><img src="/images/mv_marilyn.jpg" alt="Marteria – Marilyn" loading="lazy"><span class="cap">MARTERIA – MARILYN</span></button><button type="button" class="ins sm" data-k="mv_romano" aria-label="Open Romano – Ein Mann für gewisse Stunden"><img src="/images/mv_romano.jpg" alt="Romano – Ein Mann für gewisse Stunden" loading="lazy"><span class="cap">ROMANO – EIN MANN FÜR GEWISSE STUNDEN</span></button></div>
+<h2 class="sc"><span class="no">14</span><span class="h">EXT. LAKE GARDA – DAY</span><span class="no r">14</span></h2>
+<p class="act">Six school friends, one summer tradition. Francesca is getting married. Lotte doesn’t show up and won’t pick up.</p>
+<div class="insw"><button type="button" class="ins" data-k="viva" aria-label="Open Viva Forever"><img src="/images/viva-wide.jpg" alt="Viva Forever" loading="lazy"><span class="cap">VIVA FOREVER</span><span class="meta">Feature Film, 2021</span></button></div>
+<h2 class="sc"><span class="no">15</span><span class="h">INT. A CAR, A FOREST ROAD – NIGHT</span><span class="no r">15</span></h2>
+<p class="act">A couple, an argument, a bang. No undo. They get out. In the dark, everything looks different.</p>
+<div class="insw"><button type="button" class="ins" data-k="auto" aria-label="Open AUTO"><img src="/images/auto-still.jpg" alt="AUTO" loading="lazy"><span class="cap">AUTO</span><span class="meta">Short Film, 2021</span></button></div>
+<h2 class="sc"><span class="no">16</span><span class="h">EXT. FONDO NEGRO, DOMINICAN REPUBLIC – DAY</span><span class="no r">16</span></h2>
+<p class="act">A village where almost everyone has family abroad. One woman left as if for a holiday. That was more than thirty years ago.</p>
+<div class="insw"><button type="button" class="ins" data-k="cuatro" aria-label="Open Los Cuatro Vientos"><img src="/images/cuatro-wide.jpg" alt="Los Cuatro Vientos" loading="lazy"><span class="cap">LOS CUATRO VIENTOS</span><span class="meta">Documentary, 2021</span><span class="role">Additional Editor</span></button></div>
+<h2 class="sc"><span class="no">17</span><span class="h">INT. A FLAT DURING LOCKDOWN – DAY</span><span class="no r">17</span></h2>
+<p class="act">A man alone at home keeps meeting himself from a few days ago. They become friends. Bad sign.</p>
+<div class="insw"><button type="button" class="ins tall" data-k="homemade" aria-label="Open Homemade – Casino"><img src="/images/homemade-poster.jpg" alt="Homemade – Casino" loading="lazy"><span class="cap">HOMEMADE – CASINO</span><span class="meta">Short Film, 2020</span></button></div>
+<h2 class="sc"><span class="no">18</span><span class="h">EXT. A VILLAGE IN HESSE – NIGHT</span><span class="no r">18</span></h2>
+<p class="act">The film goes quiet. 1 June 2019: the murder of Walter Lübcke, a few metres from the village fair.</p>
+<div class="insw"><button type="button" class="ins" data-k="schuss" aria-label="Open Schuss in der Nacht"><img src="/images/schuss.jpg" alt="Schuss in der Nacht" loading="lazy"><span class="cap">SCHUSS IN DER NACHT</span><span class="meta">TV Movie, 2020</span><span class="role">Additional Editor</span></button></div>
+<h2 class="sc"><span class="no">19</span><span class="h">EXT. A STREET IN BERLIN – DAY</span><span class="no r">19</span></h2>
+<p class="act">A song about everything money can buy, and the few things it can’t.</p>
+<div class="insw"><button type="button" class="ins" data-k="seeed" aria-label="Open SEEED – G€LD"><img src="/images/seeed.jpg" alt="SEEED – G€LD" loading="lazy"><span class="cap">SEEED – G€LD</span><span class="meta">Music Video, 2019</span></button></div>
+<h2 class="sc"><span class="no">20</span><span class="h">INT. A SAVINGS BANK IN FRANKFURT – DAY</span><span class="no r">20</span></h2>
+<p class="act">Advisers sell Lehman certificates to customers who trust them. 15 September 2008: Lehman goes bust. There is no undo for a certificate.</p>
+<div class="insw"><button type="button" class="ins" data-k="lehman" aria-label="Open Lehman. Gier frisst Herz"><img src="/images/lehman-wide.jpg" alt="Lehman. Gier frisst Herz" loading="lazy"><span class="cap">LEHMAN. GIER FRISST HERZ</span><span class="meta">TV Movie, 2018</span></button></div>
+<h2 class="sc"><span class="no">21</span><span class="h">EXT. A TREE WITH A HEART – DAY</span><span class="no r">21</span></h2>
+<p class="act">Old HERBERT is still seventeen in his head, still in the summer of 1961, still madly in love with REGINA.</p>
+<div class="insw"><button type="button" class="ins tall" data-k="herzilein" aria-label="Open Herzilein"><img src="/images/herzilein.jpg" alt="Herzilein" loading="lazy"><span class="cap">HERZILEIN</span><span class="meta">Short Film, 2018</span></button></div>
+<h2 class="sc"><span class="no">22</span><span class="h">EXT. A FRONT DOOR – DAY</span><span class="no r">22</span></h2>
+<p class="act">Two rap videos ring the bell: one says good day, one calls out every MC.</p>
+<div class="strip"><button type="button" class="ins sm" data-k="vsk2" aria-label="Open VSK – Schönen Guten Tag"><img src="/images/vsk2.jpg" alt="VSK – Schönen Guten Tag" loading="lazy"><span class="cap">VSK – SCHÖNEN GUTEN TAG</span></button><button type="button" class="ins sm" data-k="vsk" aria-label="Open VSK – An alle MCees da draußen"><img src="/images/vsk.jpg" alt="VSK – An alle MCees da draußen" loading="lazy"><span class="cap">VSK – AN ALLE MCEES DA DRAUSSEN</span></button></div>
+<h2 class="sc"><span class="no">23</span><span class="h">EXT. AN OPEN-AIR POOL – DAY</span><span class="no r">23</span></h2>
+<p class="act">A public pool on a summer day: dozing, daydreaming, LIFEGUARD GERD. In the deep end, briefly, a koi. On a towel, a woman ignores eleven missed calls. Lotte?</p>
+<div class="insw"><button type="button" class="ins" data-k="freibad" aria-label="Open Freibadsinfonie"><img src="/images/freibad-still.jpg" alt="Freibadsinfonie" loading="lazy"><span class="cap">FREIBADSINFONIE</span><span class="meta">Short Film, 2017</span></button></div>
+<h2 class="sc"><span class="no">24</span><span class="h">EXT. THE ROAD – DAY</span><span class="no r">24</span></h2>
+<p class="act">Twenty young men walk for a billion dollars. Whoever stops, dies. Not even the tape may stop.</p>
+<div class="insw"><button type="button" class="ins tall" data-k="milliardenmarsch" aria-label="Open Milliardenmarsch"><img src="/images/milliardenmarsch.jpg" alt="Milliardenmarsch" loading="lazy"><span class="cap">MILLIARDENMARSCH</span><span class="meta">Short Film, 2016</span></button></div>
+<h2 class="sc"><span class="no">25</span><span class="h">EXT. THE MEDITERRANEAN – DAY</span><span class="no r">25</span></h2>
+<p class="act">A German sailor and his daughter on a small yacht hear a mayday. They change course. On the sinking boat: more than a hundred people.</p>
+<div class="insw"><button type="button" class="ins" data-k="mayday" aria-label="Open Mayday Relay"><img src="/images/mayday.jpg" alt="Mayday Relay" loading="lazy"><span class="cap">MAYDAY RELAY</span><span class="meta">Short Film, 2016</span></button></div>
+<h2 class="sc"><span class="no">26</span><span class="h">INT. A CONCERT HALL – NIGHT</span><span class="no r">26</span></h2>
+<p class="act">Lights at the edge of town, played live. At the back, a future no-hit wonder takes notes.</p>
+<div class="insw"><button type="button" class="ins" data-k="clueso" aria-label="Open Clueso – Stadtrandlichter Live"><img src="/images/clueso-wide.jpg" alt="Clueso – Stadtrandlichter Live" loading="lazy"><span class="cap">CLUESO – STADTRANDLICHTER LIVE</span><span class="meta">Concert Film, 2015</span></button></div>
+<h2 class="sc"><span class="no">27</span><span class="h">INT. A FAMILY FLAT – DAY</span><span class="no r">27</span></h2>
+<p class="act">A Vietnamese family, tolerated for years. Then the letter. An officer at the door.</p>
+<div class="insw"><button type="button" class="ins tall" data-k="entwurzelt" aria-label="Open Entwurzelt"><img src="/images/entwurzelt.jpg" alt="Entwurzelt" loading="lazy"><span class="cap">ENTWURZELT</span><span class="meta">Short Film, 2014</span></button></div>
+<p class="tr">FAST FORWARD TO:</p>
+<h2 class="sc"><span class="no">28</span><span class="h">EXT. SCHÖNEFELDE – DAY</span><span class="no r">28</span></h2>
+<p class="act">The asteroid is still coming. The key is in the bowl, the koi in the puddle. Lotte still isn’t picking up. Nothing here can be undone. But all of it can be cut.</p>
+<div class="dlg"><div class="who">CASSANDRA</div><div class="par">(V.O.)</div><div class="line">Final cut.</div></div>
+<p class="tr">CUT TO BLACK.</p>
+<p class="end">THE END</p>
+<div class="credits"><p class="pre">END CREDITS</p><p>Edited by</p><p class="cn"><a class="home" href="/" title="Another cut">DAVID KURUC</a></p><p>Berlin</p></div><div class="contact"><a class="mail" href="#" data-u="info" data-d="davidkuruc.com">info [at] davidkuruc.com</a><div><a href="https://www.instagram.com/dawiedort/" target="_blank" rel="noopener noreferrer">Instagram</a>, <a href="https://www.crew-united.com/de/David-Kuruc_143065.html" target="_blank" rel="noopener noreferrer">Crew United</a></div></div><footer class="legal"><span>© 2026 David Kuruc</span><a href="#legal" data-doc="doc-legal">Legal Notice</a><a href="#privacy" data-doc="doc-privacy">Privacy Policy</a></footer>
+  </section>
+</main>
+<dialog id="dlg" aria-labelledby="dtitle">
+  <div class="dtop"><h3 id="dtitle"></h3><button type="button" class="dx" id="dclose">CUT. ✕</button></div>
+  <div class="dsub" id="dsub"></div>
+  <div class="player" id="player"></div>
+  <div class="note" id="dnote"></div>
+  <dl class="kv" id="dkv"></dl>
+</dialog>
+<dialog id="doc-legal" class="doc" aria-labelledby="doc-legal-t">
+  <button type="button" class="dx" data-close>CLOSE ✕</button>
+  <h2 id="doc-legal-t">Legal Notice</h2>
+  <h3>Information pursuant to § 5 DDG</h3>
+  <p>David Kuruc<br>Gottschedstraße 8<br>13357 Berlin<br>Germany</p>
+  <h3>Contact</h3>
+  <p>Email: <a href="#" data-u="info" data-d="davidkuruc.com">info [at] davidkuruc.com</a></p>
+  <h3>Occupation</h3>
+  <p>Film editor (freelance)</p>
+  <h3>Responsible for content (§ 18 para. 2 MStV)</h3>
+  <p>David Kuruc, address as above.</p>
+  <h3>Image and film rights</h3>
+  <p>Stills, posters and film titles shown on this website belong to their respective rights holders, producers and broadcasters. They are shown only to present David Kuruc's work as an editor.</p>
+  <h3>Liability for links</h3>
+  <p>This website links to external websites. I have no influence on their content and accept no liability for it. The respective provider is responsible for the content of linked pages. If I become aware of a legal violation, I will remove the link promptly.</p>
+</dialog>
+<dialog id="doc-privacy" class="doc" aria-labelledby="doc-privacy-t">
+  <button type="button" class="dx" data-close>CLOSE ✕</button>
+  <h2 id="doc-privacy-t">Privacy Policy</h2>
+  <h3>Controller</h3>
+  <p>David Kuruc, Gottschedstraße 8, 13357 Berlin, Germany. Email: <a href="#" data-u="info" data-d="davidkuruc.com">info [at] davidkuruc.com</a></p>
+  <h3>Hosting and server logs</h3>
+  <p>This website is hosted on GitHub Pages (GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA). When you visit the site, the hosting provider processes technical data such as your IP address, date and time of the request, the requested file and your browser type in server log files. This is necessary to deliver the website securely and stably (Art. 6 para. 1 lit. f GDPR). Data may be transferred to the USA; this happens on the basis of the EU-U.S. Data Privacy Framework or standard contractual clauses.</p>
+  <h3>No cookies, no tracking</h3>
+  <p>This website does not use cookies, analytics or advertising tools. The fonts are part of the website and are not loaded from external servers. To alternate between its designs, the site keeps a short note of the last design shown in the name of the browser tab (window.name). This note never leaves your browser and disappears when you close the tab.</p>
+  <h3>Embedded videos</h3>
+  <p>Some projects include videos from YouTube (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland; embedded in privacy-enhanced mode via youtube-nocookie.com) or Vimeo (Vimeo, Inc., 330 West 34th Street, New York, NY 10001, USA). Nothing is loaded from these providers when you merely visit this website. Only when you click PLAY in a project window is the video player loaded from the provider; only then is a connection established and your IP address transmitted to the video provider, which may also store cookies or similar technologies on your device. By clicking PLAY, you consent to this (Art. 6(1)(a) GDPR, § 25(1) TDDDG). You can withdraw your consent at any time by closing the project window or not playing videos. Please see their privacy policies for details.</p>
+  <h3>Contact by email</h3>
+  <p>If you write to me, I process your email address and the content of your message solely to answer your request (Art. 6 para. 1 lit. b and f GDPR). I delete the data once the request is dealt with, unless legal retention periods apply.</p>
+  <h3>External links</h3>
+  <p>Links to other websites, for example Instagram or Crew United, lead away from this site. Their operators are responsible for how they handle your data.</p>
+  <h3>Your rights</h3>
+  <p>You have the right to access, rectification, erasure, restriction of processing, data portability and to object to processing. To exercise these rights, write to the email address above. You also have the right to lodge a complaint with a supervisory authority, for example the Berliner Beauftragte für Datenschutz und Informationsfreiheit, Alt-Moabit 59–61, 10555 Berlin, Germany.</p>
+  <p>Last updated: November 2026</p>
+</dialog>
+<script>
+(function () {
+  const DATA = {"doppel5": {"title": "Doppelhaushälfte", "ep": "Season 5", "type": "TV Series", "year": "2026", "director": "Various", "production": "Iconoclast Films", "dist": "ZDFneo", "awards": [], "role": "Editor", "video": "xjYLwwnjrj0", "vimeo": "", "vimeoH": "", "img": "/images/doppel5.jpg", "wide": "/images/doppel5.jpg", "group": "film", "tall": true}, "friends": {"title": "Friends Sex and Games", "ep": "", "type": "TV Series", "year": "2026", "director": "Sinje Köhler &amp; Barbara Kronenberg", "production": "UFA Fiction", "dist": "Prime Video", "awards": ["Seriencamp Festival 2026 – Premiere"], "role": "Editor", "video": "wu8fg04W3VA", "vimeo": "", "vimeoH": "", "img": "/images/friends.jpg", "wide": "/images/friends-still.jpg", "group": "film", "tall": false}, "nohit": {"title": "No Hit Wonder", "ep": "", "type": "Feature Film", "year": "2025", "director": "Florian Dietrich", "production": "Pantaleon Films", "dist": "Warner Bros.", "awards": ["IFFR Rotterdam 2026"], "role": "Additional Editor", "video": "gKiWM_2IGjM", "vimeo": "", "vimeoH": "", "img": "/images/nohit.jpg", "wide": "/images/nohit-wide.jpg", "group": "film", "tall": false}, "doppel4": {"title": "Doppelhaushälfte", "ep": "Season 4", "type": "TV Series", "year": "2025", "director": "Various", "production": "Iconoclast Films", "dist": "ZDFneo", "awards": [], "role": "Editor", "video": "fePYYW5LpWU", "vimeo": "", "vimeoH": "", "img": "/images/doppel4.jpg", "wide": "/images/doppel4.jpg", "group": "film", "tall": true}, "cassandra": {"title": "Cassandra", "ep": "", "type": "Limited Series", "year": "2025", "director": "Benjamin Gutsche", "production": "Rat Pack Filmproduktion", "dist": "Netflix", "awards": ["Blauer Panther – TV &amp; Streaming Award 2025 – Best Actress: Lavinia Wilson (Winner)"], "role": "Editor", "video": "uUx9tr3Cfuk", "vimeo": "", "vimeoH": "", "img": "/images/cassandra.jpg", "wide": "/images/cassandra-still.jpg", "group": "film", "tall": false}, "highstakes": {"title": "High Stakes", "ep": "", "type": "TV Series", "year": "2025", "director": "Marijana Verhoef", "production": "Odeon Fiction", "dist": "ZDFneo", "awards": ["Filmfest München 2025 – Neues Deutsches Fernsehen", "Blauer Panther – TV &amp; Streaming Award 2026 – Best Actress: Via Jikeli (Nominee)"], "role": "Editor", "video": "wIKQkrLAXDg", "vimeo": "", "vimeoH": "", "img": "/images/highstakes.jpg", "wide": "/images/highstakes-wide.jpg", "group": "film", "tall": false}, "doppel3": {"title": "Doppelhaushälfte", "ep": "Season 3", "type": "TV Series", "year": "2024", "director": "Various", "production": "Iconoclast Films", "dist": "ZDFneo", "awards": [], "role": "Editor", "video": "9qy0zj78C5s", "vimeo": "", "vimeoH": "", "img": "/images/doppel3.jpg", "wide": "/images/doppel3-still.jpg", "group": "film", "tall": false}, "allmen": {"title": "Allmen und das Geheimnis des Koi", "ep": "", "type": "TV Movie", "year": "2023", "director": "Sinje Köhler", "production": "UFA Fiction", "dist": "ARD / Degeto", "awards": [], "role": "Editor", "video": "", "vimeo": "1191834639", "vimeoH": "6d1921ec8a", "img": "/images/allmen.jpg", "wide": "/images/allmen-wide.jpg", "group": "film", "tall": false}, "doppel2": {"title": "Doppelhaushälfte", "ep": "Season 2", "type": "TV Series", "year": "2023", "director": "Various", "production": "Iconoclast Films", "dist": "ZDFneo", "awards": [], "role": "Editor", "video": "8uI8C-LR8Z8", "vimeo": "", "vimeoH": "", "img": "/images/doppel2.jpg", "wide": "/images/doppel2.jpg", "group": "film", "tall": true}, "doppel": {"title": "Doppelhaushälfte", "ep": "Season 1", "type": "TV Series", "year": "2022", "director": "Various", "production": "Iconoclast Films", "dist": "ZDFneo", "awards": ["Deutscher Fernsehpreis – Best Comedy Series, Nominee 2022 &amp; 2023"], "role": "Editor", "video": "BBK9jy-HQ9I", "vimeo": "", "vimeoH": "", "img": "/images/doppel.jpg", "wide": "/images/doppel-wide.jpg", "group": "film", "tall": false}, "peter": {"title": "Peter Fox – Zukunft Pink", "ep": "", "type": "Music Video", "year": "2022", "director": "Jakob Grunert", "production": "6ank", "dist": "–", "awards": [], "role": "Editor", "video": "kNT87WiK1dg", "vimeo": "", "vimeoH": "", "img": "/images/peter.jpg", "wide": "/images/peter.jpg", "group": "music-video", "tall": false}, "wirecard": {"title": "Der große Fake – Die Wirecard-Story", "ep": "", "type": "TV Movie", "year": "2021", "director": "Raymond Ley", "production": "UFA Fiction", "dist": "RTL / TVNOW", "awards": [], "role": "Editor", "video": "2sM9Uxlc7vs", "vimeo": "", "vimeoH": "", "img": "/images/wirecard.jpg", "wide": "/images/wirecard-still.jpg", "group": "film", "tall": false}, "solomun": {"title": "Solomun feat. Jamie Foxx – Ocean", "ep": "", "type": "Music Video", "year": "2021", "director": "Jakob Grunert", "production": "Kanu Film", "dist": "–", "awards": [], "role": "Editor", "video": "60hm8kADQvU", "vimeo": "", "vimeoH": "", "img": "/images/solomun.jpg", "wide": "/images/solomun.jpg", "group": "music-video", "tall": false}, "mv_niemand": {"title": "Marteria – Niemand bringt Marten um", "ep": "", "type": "Music Video", "year": "2021", "director": "Jakob Grunert", "production": "Kanu Film", "dist": "Four Music", "awards": [], "role": "Editor", "video": "5mDOuEIbWUE", "vimeo": "", "vimeoH": "", "img": "/images/mv_niemand.jpg", "wide": "/images/mv_niemand.jpg", "group": "music-video", "tall": false}, "mv5d": {"title": "Marteria – 5. Dimension", "ep": "", "type": "Music Video", "year": "2021", "director": "Jakob Grunert", "production": "", "dist": "Four Music", "awards": [], "role": "Editor", "video": "2f63hDAkQOo", "vimeo": "", "vimeoH": "", "img": "/images/mv5d-still.jpg", "wide": "/images/mv5d-still.jpg", "group": "music-video", "tall": false}, "mv_marilyn": {"title": "Marteria – Marilyn", "ep": "", "type": "Music Video", "year": "2021", "director": "", "production": "", "dist": "Four Music", "awards": [], "role": "Editor", "video": "jVsIYQicQRY", "vimeo": "", "vimeoH": "", "img": "/images/mv_marilyn.jpg", "wide": "/images/mv_marilyn.jpg", "group": "music-video", "tall": false}, "mv_romano": {"title": "Romano – Ein Mann für gewisse Stunden", "ep": "", "type": "Music Video", "year": "2021", "director": "Moritz Friedrich", "production": "", "dist": "", "awards": [], "role": "Editor", "video": "fSTzwURHb8c", "vimeo": "", "vimeoH": "", "img": "/images/mv_romano.jpg", "wide": "/images/mv_romano.jpg", "group": "music-video", "tall": false}, "viva": {"title": "Viva Forever", "ep": "", "type": "Feature Film", "year": "2021", "director": "Sinje Köhler", "production": "Filmakademie Baden-Württemberg", "dist": "ZDF", "awards": ["Filmfest München 2021 – Neues Deutsches Kino"], "role": "Editor", "video": "xLoLWm0TtN4", "vimeo": "", "vimeoH": "", "img": "/images/viva.jpg", "wide": "/images/viva-wide.jpg", "group": "film", "tall": false}, "auto": {"title": "AUTO", "ep": "", "type": "Short Film", "year": "2021", "director": "Jakob Grunert", "production": "Kanu Film", "dist": "", "awards": ["Max Ophüls Preis 2021 – Competition"], "role": "Editor", "video": "", "vimeo": "499125955", "vimeoH": "", "img": "/images/auto.jpg", "wide": "/images/auto-still.jpg", "group": "film", "tall": false}, "cuatro": {"title": "Los Cuatro Vientos", "ep": "", "type": "Documentary", "year": "2021", "director": "Anna-Sophia Richard", "production": "Giganten Film", "dist": "SWR", "awards": ["Young C. Award 2022", "DOK Leipzig 2021"], "role": "Additional Editor", "video": "", "vimeo": "675886454", "vimeoH": "c8cb7eaed0", "img": "/images/cuatro.jpg", "wide": "/images/cuatro-wide.jpg", "group": "film", "tall": false}, "homemade": {"title": "Homemade – Casino", "ep": "", "type": "Short Film", "year": "2020", "director": "Sebastian Schipper", "production": "Fabula / The Apartment Pictures", "dist": "Netflix", "awards": [], "role": "Editor", "video": "9JaGmaiKRLA", "vimeo": "", "vimeoH": "", "img": "/images/homemade.jpg", "wide": "/images/homemade-poster.jpg", "group": "film", "tall": true}, "schuss": {"title": "Schuss in der Nacht", "ep": "", "type": "TV Movie", "year": "2020", "director": "Raymond Ley", "production": "AVE Publishing", "dist": "ARD / hr", "awards": [], "role": "Additional Editor", "video": "", "vimeo": "", "vimeoH": "", "img": "/images/schuss.jpg", "wide": "/images/schuss.jpg", "group": "film", "tall": false}, "seeed": {"title": "SEEED – G€LD", "ep": "", "type": "Music Video", "year": "2019", "director": "Jakob Grunert", "production": "Kanu Film", "dist": "Warner Music", "awards": [], "role": "Editor", "video": "OxAP6ieuDgI", "vimeo": "", "vimeoH": "", "img": "/images/seeed.jpg", "wide": "/images/seeed.jpg", "group": "music-video", "tall": false}, "lehman": {"title": "Lehman. Gier frisst Herz", "ep": "", "type": "TV Movie", "year": "2018", "director": "Raymond Ley", "production": "AVE Publishing", "dist": "ARD / hr", "awards": ["New York Festivals TV &amp; Film Awards – Silver World Medal"], "role": "Editor", "video": "", "vimeo": "297563280", "vimeoH": "", "img": "/images/lehman.jpg", "wide": "/images/lehman-wide.jpg", "group": "film", "tall": false}, "herzilein": {"title": "Herzilein", "ep": "", "type": "Short Film", "year": "2018", "director": "Sinje Köhler", "production": "Filmakademie Baden-Württemberg", "dist": "", "awards": ["Max Ophüls Preis 2018", "Exground Filmfest 2018 – Nominee"], "role": "Editor", "video": "", "vimeo": "", "vimeoH": "", "img": "/images/herzilein.jpg", "wide": "/images/herzilein.jpg", "group": "film", "tall": true}, "vsk2": {"title": "VSK – Schönen Guten Tag", "ep": "", "type": "Music Video", "year": "2018", "director": "Boris Saposchnikow", "production": "ifeelfine Film &amp; Design", "dist": "", "awards": [], "role": "Editor", "video": "4hQaPFZzqXI", "vimeo": "", "vimeoH": "", "img": "/images/vsk2.jpg", "wide": "/images/vsk2.jpg", "group": "music-video", "tall": false}, "vsk": {"title": "VSK – An alle MCees da draußen", "ep": "", "type": "Music Video", "year": "2018", "director": "Boris Saposchnikow", "production": "ifeelfine Film &amp; Design", "dist": "", "awards": [], "role": "Editor", "video": "DXepFXg1Iww", "vimeo": "", "vimeoH": "", "img": "/images/vsk.jpg", "wide": "/images/vsk.jpg", "group": "music-video", "tall": false}, "freibad": {"title": "Freibadsinfonie", "ep": "", "type": "Short Film", "year": "2017", "director": "Sinje Köhler", "production": "Filmakademie Baden-Württemberg", "dist": "", "awards": ["Filmschool Fest Munich 2017 – Young Talent Award", "Filmschau Baden-Württemberg 2017 – Best Short Film", "German Camera Award 2018 – Short Film", "Student Academy Awards 2017 – Nominee"], "role": "Editor", "video": "nLXD07lQAyw", "vimeo": "", "vimeoH": "", "img": "/images/freibad.jpg", "wide": "/images/freibad-still.jpg", "group": "film", "tall": false}, "milliardenmarsch": {"title": "Milliardenmarsch", "ep": "", "type": "Short Film", "year": "2016", "director": "Adrian Goiginger", "production": "Filmakademie Baden-Württemberg", "dist": "", "awards": [], "role": "Editor", "video": "", "vimeo": "", "vimeoH": "", "img": "/images/milliardenmarsch.jpg", "wide": "/images/milliardenmarsch.jpg", "group": "film", "tall": true}, "mayday": {"title": "Mayday Relay", "ep": "", "type": "Short Film", "year": "2016", "director": "Florian Tscharf", "production": "Filmakademie Baden-Württemberg", "dist": "", "awards": ["Deutscher Kurzfilmpreis 2016 – Nominee", "Roger Deakins Award – Plymouth Film Festival (Winner)", "Arte Short Film Award – Filmschool Fest Munich 2016", "Max Ophüls Preis 2016 – Honorable Mention, Best Short Film"], "role": "Editor", "video": "", "vimeo": "287019927", "vimeoH": "f043899ed1", "img": "/images/mayday.jpg", "wide": "/images/mayday.jpg", "group": "film", "tall": false}, "clueso": {"title": "Clueso – Stadtrandlichter Live", "ep": "", "type": "Concert Film", "year": "2015", "director": "Baris Aladag", "production": "Park17", "dist": "Zughafen", "awards": [], "role": "Editor", "video": "yegDrLD8Uwo", "vimeo": "", "vimeoH": "", "img": "/images/clueso.jpg", "wide": "/images/clueso-wide.jpg", "group": "music-video", "tall": false}, "entwurzelt": {"title": "Entwurzelt", "ep": "", "type": "Short Film", "year": "2014", "director": "Duc Ngo Ngoc", "production": "Bauhaus-Universität Weimar", "dist": "", "awards": ["Max Ophüls Preis 2014 – Competition"], "role": "Editor", "video": "", "vimeo": "", "vimeoH": "", "img": "/images/entwurzelt.jpg", "wide": "/images/entwurzelt.jpg", "group": "film", "tall": true}};
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s == null ? "" : s).replace(/&(?!amp;)/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  const mail = "info" + "@" + "davidkuruc.com";
+  document.querySelectorAll("a[data-u]").forEach(a => { a.href = "mailto:" + mail; a.textContent = mail; });
+  const dlg = $("dlg");
+  function open(k) {
+    const p = DATA[k]; if (!p) return;
+    $("dtitle").textContent = p.title + (p.ep && /Season \d/.test(p.ep) ? " – " + p.ep : "");
+    $("dsub").textContent = [p.type, p.dist && p.dist !== "–" ? p.dist : "", p.year].filter(Boolean).join(", ");
+    const hasVid = p.video || p.vimeo;
+    $("player").className = "player" + (p.tall ? " tall" : "");
+    $("player").innerHTML = '<img src="' + p.wide + '" alt="' + esc(p.title) + '">' + (hasVid ? '<button type="button" class="play" id="play">▶ PLAY</button>' : "");
+    $("dnote").textContent = hasVid ? "Plays from " + (p.vimeo ? "Vimeo" : "YouTube") + "." : "No video online.";
+    const rows = [["Role", p.role], ["Director", p.director], ["Production", p.production]].filter(r => r[1]);
+    if (p.awards && p.awards.length) rows.push(["Awards", p.awards.join("<br>")]);
+    $("dkv").innerHTML = rows.map(r => "<dt>" + r[0] + "</dt><dd>" + (r[0] === "Awards" ? r[1] : esc(r[1])) + "</dd>").join("");
+    if (hasVid) $("play").addEventListener("click", () => play(p));
+    dlg.showModal();
+    $("dclose").focus();
+  }
+  function play(p) {
+    let inFrame = false; try { inFrame = window.self !== window.top; } catch (e) { inFrame = true; }
+    const url = p.vimeo ? "https://vimeo.com/" + p.vimeo + (p.vimeoH ? "/" + p.vimeoH : "") : "https://www.youtube.com/watch?v=" + p.video;
+    if (inFrame || /claude|anthropic/i.test(location.hostname) || location.protocol === "blob:") { window.open(url, "_blank", "noopener"); return; }
+    const f = document.createElement("iframe");
+    f.title = p.title; f.allow = "autoplay; fullscreen; picture-in-picture; encrypted-media"; f.allowFullscreen = true; f.referrerPolicy = "strict-origin-when-cross-origin";
+    f.src = p.vimeo ? "https://player.vimeo.com/video/" + p.vimeo + "?" + (p.vimeoH ? "h=" + p.vimeoH + "&" : "") + "autoplay=1&dnt=1" : "https://www.youtube-nocookie.com/embed/" + p.video + "?autoplay=1&playsinline=1&rel=0";
+    $("player").appendChild(f);
+  }
+  document.querySelectorAll("a[data-doc]").forEach(a => a.addEventListener("click", e => { e.preventDefault(); const d = $(a.dataset.doc); d.showModal(); d.querySelector("[data-close]").focus(); }));
+  document.querySelectorAll("dialog.doc").forEach(d => { d.querySelector("[data-close]").addEventListener("click", () => d.close()); d.addEventListener("click", e => { if (e.target === d) d.close(); }); });
+  if (location.hash === "#legal" || location.hash === "#privacy") $(location.hash === "#legal" ? "doc-legal" : "doc-privacy").showModal();
+  document.querySelectorAll(".ins").forEach(b => b.addEventListener("click", () => open(b.dataset.k)));
+  $("dclose").addEventListener("click", () => dlg.close());
+  dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+  dlg.addEventListener("close", () => { $("player").innerHTML = ""; });
+})();
+</script>
+</body>
+</html>

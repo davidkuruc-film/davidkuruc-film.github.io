@@ -3,16 +3,26 @@
 <head>
 <meta name="google-site-verification" content="cR9xCy1U8c4rGgFWLrqJ_RgONx_JXzIsaQJ2jXSAVJY" />
 <meta charset="utf-8">
-<script>/* Design-Weiche: Bei jedem Aufruf und jedem Neuladen wählt der Zufall ein Design. Die Adresse bleibt immer davidkuruc.com. Weitere Designs einfach in DESIGNS eintragen. Suchmaschinen sehen immer diese Seite. */
+<script>/* Design-Weiche: Bei jedem Aufruf und jedem Neuladen kommt eines der drei Designs (Hauptseite, Videotext, Drehbuch), nie zweimal hintereinander dasselbe. Beim ersten Besuch nie das Drehbuch. Neuladen landet immer auf der Startseite eines neuen Designs. Das zuletzt gezeigte Design merkt sich nur der Browser-Tab (window.name), keine Cookies. Suchmaschinen sehen immer diese Seite. */
 (function(){try{
-var DESIGNS=[{url:"/tv.html",hash:/^#\d{3}$/}];
+var URLS={tv:"/tv.html",script:"/script.html"};
 if(/bot|crawl|spider|slurp|google|bing|duckduck|yandex|baidu|facebookexternalhit|lighthouse/i.test(navigator.userAgent))return;
-var h=location.hash,pick=null;
-if(h){for(var i=0;i<DESIGNS.length;i++)if(DESIGNS[i].hash&&DESIGNS[i].hash.test(h))pick=DESIGNS[i];}
-else{var n=Math.floor(Math.random()*(DESIGNS.length+1));if(n>0)pick=DESIGNS[n-1];}
-if(!pick)return;
+var last=(/^dk:(main|tv|script)$/.exec(window.name)||[])[1]||"";
+var nav=(window.performance&&performance.getEntriesByType&&performance.getEntriesByType("navigation")[0])||{};
+var reload=nav.type==="reload";
+var internal=!!last||reload||document.referrer.indexOf(location.origin+"/")===0;
+var h=location.hash,pick;
+if(h&&!reload){pick=/^#\d{3}$/.test(h)?"tv":"main";}
+else{
+if(h)history.replaceState(null,"",location.pathname+location.search);
+var pool=internal?["main","tv","script"]:["main","tv"];
+if(last&&pool.length>2)pool=pool.filter(function(d){return d!==last;});
+pick=pool[Math.floor(Math.random()*pool.length)];
+}
+window.name="dk:"+pick;
+if(pick==="main")return;
 document.documentElement.style.display="none";
-fetch(pick.url,{cache:"no-cache"}).then(function(r){if(!r.ok)throw 0;return r.text();}).then(function(t){if(window.stop)window.stop();document.open();document.write(t);document.close();}).catch(function(){location.reload();});
+fetch(URLS[pick],{cache:"no-cache"}).then(function(r){if(!r.ok)throw 0;return r.text();}).then(function(t){if(window.stop)window.stop();document.open();document.write(t);document.close();}).catch(function(){window.name="dk:main";document.documentElement.style.display="";});
 }catch(e){}})();
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -333,6 +343,7 @@ h1.intro { display: block; font-size: clamp(40px, 5.6vw, 84px); font-weight: 600
 @media (prefers-reduced-motion: reduce) { .card.in { animation: none; } .card:active { transform: none; } .filters .fopts button::after { transition: none; } }
 /* Rams: Name in der Leiste erst, wenn der grosse Name aus dem Bild ist */
 header.top .brand { transition: opacity .3s ease; }
+h1.intro a.home { color: inherit; text-decoration: none; display: inline; }
 header.top.calm .brand { opacity: 0; pointer-events: none; }
 @media (max-width: 680px) { .fopts { gap: 4px 20px; } }
 
@@ -406,7 +417,7 @@ tbody tr:hover td { background: none !important; }
 
 <header class="top calm">
   <div class="wrap">
-    <a class="brand" href="#top">David Kuruc <span class="role">Filmeditor</span></a>
+    <a class="brand" href="/" title="Another cut">David Kuruc <span class="role">Filmeditor</span></a>
     <nav aria-label="Main navigation">
       <a href="#work">Work</a>
       <a href="#about">About</a>
@@ -418,7 +429,7 @@ tbody tr:hover td { background: none !important; }
 <main id="top">
   <section id="work">
     <div class="wrap">
-      <h1 class="intro">David Kuruc<span>Filmeditor</span></h1>
+      <h1 class="intro"><a class="home" href="/" title="Another cut">David Kuruc<span>Filmeditor</span></a></h1>
       <div class="work-head">
         <button type="button" id="ftoggle" aria-expanded="false" aria-controls="fopts">Work <span class="pm">+</span></button>
         <div class="filters" role="group" aria-label="Filter projects" id="filters">
@@ -517,7 +528,7 @@ tbody tr:hover td { background: none !important; }
   <h3>Hosting and server logs</h3>
   <p>This website is hosted on GitHub Pages (GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA). When you visit the site, the hosting provider processes technical data such as your IP address, date and time of the request, the requested file and your browser type in server log files. This is necessary to deliver the website securely and stably (Art. 6 para. 1 lit. f GDPR). Data may be transferred to the USA; this happens on the basis of the EU-U.S. Data Privacy Framework or standard contractual clauses.</p>
   <h3>No cookies, no tracking</h3>
-  <p>This website does not use cookies, analytics or advertising tools. The fonts are part of the website and are not loaded from external servers.</p>
+  <p>This website does not use cookies, analytics or advertising tools. The fonts are part of the website and are not loaded from external servers. To alternate between its designs, the site keeps a short note of the last design shown in the name of the browser tab (window.name). This note never leaves your browser and disappears when you close the tab.</p>
   <h3>Embedded videos</h3>
   <p>Some projects include videos from YouTube (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland; embedded in privacy-enhanced mode via youtube-nocookie.com) or Vimeo (Vimeo, Inc., 330 West 34th Street, New York, NY 10001, USA). Nothing is loaded from these providers when you merely visit this website. When you open a project that has a video, the video player is loaded from the provider; only then is a connection established and your IP address transmitted to the video provider, which may also store cookies or similar technologies on your device. By opening the project video, you consent to this (Art. 6(1)(a) GDPR, § 25(1) TDDDG). You can withdraw your consent at any time by closing the video window or not opening videos. Please see their privacy policies for details.</p>
   <h3>Contact by email</h3>
