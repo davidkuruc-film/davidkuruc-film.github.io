@@ -7,7 +7,7 @@
 (function(){try{
 var URLS={tv:"/tv.html",script:"/script.html"};
 if(/bot|crawl|spider|slurp|google|bing|duckduck|yandex|baidu|facebookexternalhit|lighthouse/i.test(navigator.userAgent))return;
-var last=(/^dk:(main|tv|script)$/.exec(window.name)||[])[1]||"";
+var force=window.name==="dk:main!";var last=(/^dk:(main|tv|script)!?$/.exec(window.name)||[])[1]||"";
 var nav=(window.performance&&performance.getEntriesByType&&performance.getEntriesByType("navigation")[0])||{};
 var reload=nav.type==="reload";
 var internal=!!last||reload||document.referrer.indexOf(location.origin+"/")===0;
@@ -15,13 +15,15 @@ var h=location.hash,pick;
 if(h&&!reload){pick=/^#\d{3}$/.test(h)?"tv":"main";}
 else{
 if(h)history.replaceState(null,"",location.pathname+location.search);
-if(!internal){pick="main";}
+if(!internal||force){pick="main";}
 else{var pool=["main","tv","script"].filter(function(d){return d!==last;});pick=pool[Math.floor(Math.random()*pool.length)];}
 }
 window.name="dk:"+pick;
 if(pick==="main")return;
 document.documentElement.style.display="none";
-fetch(URLS[pick],{cache:"no-cache"}).then(function(r){if(!r.ok)throw 0;return r.text();}).then(function(t){if(window.stop)window.stop();document.open();document.write(t);document.close();}).catch(function(){window.name="dk:main";document.documentElement.style.display="";});
+/* Rest dieser Seite nicht mehr verarbeiten: keine Bilder, Schriften oder Skripte der Hauptseite laden, solange das andere Design geholt wird. */
+document.write('<plaintext style="display:none">');
+fetch(URLS[pick]).then(function(r){if(!r.ok)throw 0;return r.text();}).then(function(t){if(window.stop)window.stop();document.open();document.write(t);document.close();}).catch(function(){window.name="dk:main!";location.reload();});
 }catch(e){}})();
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">

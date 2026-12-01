@@ -107,7 +107,7 @@ body { background: radial-gradient(60% 50% at 22% 18%, rgba(90, 60, 255, .22), t
 .knob { width: clamp(26px, 3.6vw, 44px); height: clamp(12px, 1.8vw, 20px); border-radius: 5px; background: linear-gradient(180deg, #2c2c32, #18181c); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .1), 0 1px 2px rgba(0, 0, 0, .6); }
 .power { width: clamp(26px, 3.6vw, 44px); height: clamp(26px, 3.6vw, 44px); border-radius: 7px; display: grid; place-items: center; background: linear-gradient(180deg, #2c2c32, #18181c); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .1), 0 1px 2px rgba(0, 0, 0, .6); color: #8d8d96; }
 .power svg { width: 55%; height: 55%; }
-.screen .tv { animation: on .5s cubic-bezier(.2, .8, .2, 1) both; }
+.screen .tv { animation: on .32s cubic-bezier(.2, .8, .2, 1) both; }
 @keyframes on { 0% { transform: scale(1, .004); filter: brightness(4); } 55% { transform: scale(1, .004); filter: brightness(4); } 75% { transform: scale(1, 1); filter: brightness(1.8); } 100% { transform: none; filter: none; } }
 @media (prefers-reduced-motion: reduce) { .screen .tv { animation: none; } }
 @media (max-width: 560px) { .set { padding: 6px; } .cabinet { padding: 8px 8px 0; border-radius: 18px; } .controls { height: 40px; } .knob:nth-of-type(3) { display: none; } }
