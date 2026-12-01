@@ -59,7 +59,7 @@ a.home[href]:hover .head, a.home[href]:focus-visible .head { background: var(--y
 .play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 84px; height: 84px; background: var(--r); clip-path: polygon(22% 10%, 92% 50%, 22% 90%); z-index: 2; }
 .play:hover, .play:focus-visible { background: var(--y); outline: none; }
 dialog#dlg { width: min(1040px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); overflow: auto; background: #000; color: var(--w); border: 6px solid var(--b); padding: 12px 16px 16px; font: inherit; }
-dialog#dlg::backdrop { background: rgba(0, 0, 0, .82); }
+dialog#dlg::backdrop { background: rgba(0, 0, 0, .55); }
 .dbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .dx { color: #000; background: var(--y); padding: 2px 12px; min-height: 40px; }
 .dx:hover, .dx:focus-visible { background: var(--w); outline: none; }
@@ -90,9 +90,30 @@ dialog#dlg::backdrop { background: rgba(0, 0, 0, .82); }
 @keyframes bl { 50% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .blink { animation: none; } }
 @media (max-width: 560px) { .kv { grid-template-columns: 9ch minmax(0, 1fr); } .steck { grid-template-columns: 1fr; gap: 0; } .fast a { padding: 4px 6px; font-size: .82em; } .tv { padding-top: 12px; } }
+
+/* TV set */
+html, body { background: #07060c; }
+body { background: radial-gradient(60% 50% at 22% 18%, rgba(90, 60, 255, .22), transparent 70%), radial-gradient(55% 45% at 80% 85%, rgba(255, 40, 170, .16), transparent 70%), #07060c; }
+.set { height: 100vh; height: 100dvh; display: grid; place-items: center; padding: clamp(8px, 2.2vw, 28px); }
+.cabinet { width: min(1180px, 100%); height: 100%; display: flex; flex-direction: column; padding: clamp(10px, 2.6vw, 36px) clamp(10px, 2.6vw, 36px) 0; border-radius: clamp(18px, 3.4vw, 48px); background: linear-gradient(180deg, #34343b 0%, #1d1d22 55%, #141418 100%); box-shadow: inset 0 2px 0 rgba(255, 255, 255, .09), inset 0 -8px 16px rgba(0, 0, 0, .55), 0 30px 80px rgba(0, 0, 0, .75), 0 0 140px rgba(110, 70, 255, .16); }
+.screen { position: relative; flex: 1 1 auto; min-height: 0; background: #000; border-radius: clamp(14px, 3vw, 44px) / clamp(12px, 2.6vw, 38px); overflow: hidden; box-shadow: 0 0 0 clamp(5px, .9vw, 12px) #0b0b0e, 0 0 0 calc(clamp(5px, .9vw, 12px) + 2px) rgba(255, 255, 255, .05); }
+.screen .tv { height: 100%; max-width: none; padding: clamp(10px, 2vw, 22px) clamp(12px, 2.4vw, 28px) clamp(8px, 1.4vw, 14px); }
+.glass { position: absolute; inset: 0; pointer-events: none; z-index: 5; border-radius: inherit; background: linear-gradient(160deg, rgba(255, 255, 255, .07) 0%, rgba(255, 255, 255, .02) 22%, transparent 40%), radial-gradient(ellipse at 50% 50%, transparent 62%, rgba(0, 0, 0, .5) 100%), repeating-linear-gradient(0deg, rgba(0, 0, 0, .16) 0 1px, transparent 1px 3px); box-shadow: inset 0 0 40px rgba(0, 0, 0, .8); }
+.controls { flex: none; height: clamp(42px, 7.5vh, 76px); display: flex; align-items: center; gap: clamp(8px, 1.4vw, 16px); padding: 0 clamp(2px, .6vw, 8px); }
+.grille { width: clamp(70px, 16vw, 200px); height: 46%; background: repeating-linear-gradient(180deg, #0c0c0f 0 3px, transparent 3px 7px); border-radius: 2px; opacity: .9; }
+.controls .gap { flex: 1; }
+.led { width: 9px; height: 9px; border-radius: 50%; background: #ff2a2a; box-shadow: 0 0 6px 2px rgba(255, 40, 40, .7); }
+.knob { width: clamp(26px, 3.6vw, 44px); height: clamp(12px, 1.8vw, 20px); border-radius: 5px; background: linear-gradient(180deg, #2c2c32, #18181c); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .1), 0 1px 2px rgba(0, 0, 0, .6); }
+.power { width: clamp(26px, 3.6vw, 44px); height: clamp(26px, 3.6vw, 44px); border-radius: 7px; display: grid; place-items: center; background: linear-gradient(180deg, #2c2c32, #18181c); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .1), 0 1px 2px rgba(0, 0, 0, .6); color: #8d8d96; }
+.power svg { width: 55%; height: 55%; }
+.screen .tv { animation: on .5s cubic-bezier(.2, .8, .2, 1) both; }
+@keyframes on { 0% { transform: scale(1, .004); filter: brightness(4); } 55% { transform: scale(1, .004); filter: brightness(4); } 75% { transform: scale(1, 1); filter: brightness(1.8); } 100% { transform: none; filter: none; } }
+@media (prefers-reduced-motion: reduce) { .screen .tv { animation: none; } }
+@media (max-width: 560px) { .set { padding: 6px; } .cabinet { padding: 8px 8px 0; border-radius: 18px; } .controls { height: 40px; } .knob:nth-of-type(3) { display: none; } }
 </style>
 </head>
 <body>
+<div class="set"><div class="cabinet"><div class="screen">
 <div class="tv">
   <div class="bar">
     <span>P<span id="pnum">100</span></span>
@@ -115,6 +136,10 @@ dialog#dlg::backdrop { background: rgba(0, 0, 0, .82); }
     <a href="#700" style="background: var(--c)">Kontakt</a>
   </nav>
 </div>
+<div class="glass" aria-hidden="true"></div>
+</div>
+<div class="controls" aria-hidden="true"><span class="grille"></span><span class="gap"></span><span class="led"></span><span class="knob"></span><span class="knob"></span><span class="knob"></span><span class="power"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 3v8"/><path d="M6.3 6.8a8 8 0 1 0 11.4 0"/></svg></span></div>
+</div></div>
 <dialog id="dlg" aria-label="Projekt"></dialog>
 <script>
 (function () {
@@ -387,9 +412,13 @@ const PRIVACY = "<h3>Controller</h3>\n  <p>David Kuruc, Gottschedstraße 8, 1335
     $("prev").disabled = cur.sub === 0; $("next").disabled = cur.sub >= total - 1;
   }
   const dlg = $("dlg");
+  const scr = document.querySelector(".screen");
+  function fitDlg() { if (!dlg.open) return; const r = scr.getBoundingClientRect(), m = Math.max(6, Math.min(16, r.width * .015)); Object.assign(dlg.style, { inset: "auto", margin: "0", left: (r.left + m) + "px", top: (r.top + m) + "px", width: (r.width - 2 * m) + "px", maxWidth: "none", maxHeight: (r.height - 2 * m) + "px" }); }
+  window.addEventListener("resize", fitDlg);
   function openDlg(p, n) {
     dlg.innerHTML = dlgHtml(p, n);
     if (!dlg.open) dlg.showModal();
+    fitDlg();
     $("pnum").textContent = n;
     document.title = "P" + n + " – " + p.title;
     $("dclose").addEventListener("click", () => dlg.close());
