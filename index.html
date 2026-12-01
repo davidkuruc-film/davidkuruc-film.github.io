@@ -365,7 +365,7 @@ html.fv #ftoggle[aria-expanded="false"] .pm { animation: nudge 2.4s ease-in-out 
 .cinfo .clinks { display: none; }
 .cinfo .icons { display: flex; gap: 8px; margin-top: 24px; margin-left: -10px; }
 .cinfo .icons a { width: 44px; height: 44px; color: var(--text); transition: color .2s ease, transform .2s ease; }
-.cinfo .icons a:hover { opacity: 1; color: var(--muted); }
+.cinfo .icons a:hover, .cinfo .icons a:focus-visible { opacity: 1; color: var(--accent); }
 .cinfo .icons a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .cinfo .icons svg { width: 26px; height: 26px; }
 .cinfo .icons a[aria-label="Crew United"] { width: 48px; }
@@ -381,6 +381,9 @@ tbody tr:hover td { background: none !important; }
 .card.txt .tcap { display: none !important; }
 @media (hover: hover) { .card.txt:hover .tt { opacity: 0; transition: opacity .25s ease; } }
 @media (hover: none) and (pointer: coarse) { .card.txt .hov { display: none !important; } }
+/* Mailadresse: kein Strich, rot beim Drueberfahren */
+.contact .mail, .contact .cinfo .mail { border-bottom: 0; padding-bottom: 0; transition: color .2s ease; }
+.contact .mail:hover, .contact .mail:focus-visible { color: var(--accent); }
 </style>
 </head>
 <body>
@@ -432,7 +435,7 @@ tbody tr:hover td { background: none !important; }
       <div class="about">
       <div class="pt"><img src="images/portrait.jpg" alt="David Kuruc"></div>
       <div>
-        <p>Grew up in Stuttgart, studied media art at the Bauhaus-Universität Weimar, then switched to film editing at the Filmakademie Baden-Württemberg and walked out with a diploma. These days I'm in Berlin, cutting series, films, commercials and music videos. <span class="gol">Up for working together? Let's talk.</span></p>
+        <p>Grew up in Stuttgart, studied media art at the Bauhaus-Universität Weimar, then switched to film editing at the Filmakademie Baden-Württemberg and walked out with a diploma. These days I'm in Berlin, cutting series, films, music videos and commercials. <span class="gol">Up for working together? Let's talk.</span></p>
         <dl class="facts">
           <div><dt>Based in</dt><dd>Berlin, Germany</dd></div>
           <div><dt>Languages</dt><dd>German, English</dd></div>
