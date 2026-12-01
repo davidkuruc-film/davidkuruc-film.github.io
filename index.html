@@ -3,7 +3,7 @@
 <head>
 <meta name="google-site-verification" content="cR9xCy1U8c4rGgFWLrqJ_RgONx_JXzIsaQJ2jXSAVJY" />
 <meta charset="utf-8">
-<script>/* Design-Weiche: Bei jedem Aufruf und jedem Neuladen kommt eines der drei Designs (Hauptseite, Videotext, Drehbuch), nie zweimal hintereinander dasselbe. Beim ersten Besuch nie das Drehbuch. Neuladen landet immer auf der Startseite eines neuen Designs. Das zuletzt gezeigte Design merkt sich nur der Browser-Tab (window.name), keine Cookies. Suchmaschinen sehen immer diese Seite. */
+<script>/* Design-Weiche: Bei jedem Aufruf und jedem Neuladen kommt eines der drei Designs (Hauptseite, Videotext, Drehbuch), beim ersten Besuch immer die Hauptseite, danach bei jedem Neuladen und jedem Klick auf den Namen zufällig ein anderes Design als das zuletzt gezeigte. Neuladen landet immer auf der Startseite eines neuen Designs. Das zuletzt gezeigte Design merkt sich nur der Browser-Tab (window.name), keine Cookies. Suchmaschinen sehen immer diese Seite. */
 (function(){try{
 var URLS={tv:"/tv.html",script:"/script.html"};
 if(/bot|crawl|spider|slurp|google|bing|duckduck|yandex|baidu|facebookexternalhit|lighthouse/i.test(navigator.userAgent))return;
@@ -15,9 +15,8 @@ var h=location.hash,pick;
 if(h&&!reload){pick=/^#\d{3}$/.test(h)?"tv":"main";}
 else{
 if(h)history.replaceState(null,"",location.pathname+location.search);
-var pool=internal?["main","tv","script"]:["main","tv"];
-if(last&&pool.length>2)pool=pool.filter(function(d){return d!==last;});
-pick=pool[Math.floor(Math.random()*pool.length)];
+if(!internal){pick="main";}
+else{var pool=["main","tv","script"].filter(function(d){return d!==last;});pick=pool[Math.floor(Math.random()*pool.length)];}
 }
 window.name="dk:"+pick;
 if(pick==="main")return;

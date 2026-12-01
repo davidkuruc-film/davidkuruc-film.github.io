@@ -36,7 +36,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .tv { height: 100vh; height: 100dvh; max-width: 1040px; margin: 0 auto; padding: 18px 16px 12px; display: flex; flex-direction: column; gap: 6px; }
 .bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 2px 20px; flex: none; }
 a.home { display: block; flex: none; color: inherit; text-decoration: none; }
-a.home:hover .head, a.home:focus-visible .head { background: var(--y); color: var(--b); }
+a.home[href]:hover .head, a.home[href]:focus-visible .head { background: var(--y); color: var(--b); }
 .head { margin: 6px 0 0; background: var(--b); color: var(--y); font-weight: 400; font-size: clamp(36px, 8.5vw, 64px); line-height: 1; padding: 8px 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex: none; }
 .sub { color: #000; padding: 2px 14px; display: flex; justify-content: space-between; gap: 12px; flex: none; }
 .sub span:first-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -413,6 +413,7 @@ const PRIVACY = "<h3>Controller</h3>\n  <p>David Kuruc, Gottschedstraße 8, 1335
       const d = def(pn);
       $("head").innerHTML = d.t; $("subt").innerHTML = d.s; $("sub").style.background = d.c;
       $("pnum").textContent = pn;
+      const hl = document.querySelector("a.home"); if (pn === 100) { hl.setAttribute("href", "/"); hl.title = "Anderer Kanal"; } else { hl.removeAttribute("href"); hl.removeAttribute("title"); }
       document.title = pn === 100 ? "David Kuruc – Filmeditor, Berlin" : "P" + pn + " – David Kuruc";
       const sub = keepSub && cur.n === pn ? cur.sub : 0;
       cur = { n: pn, sub: 0, pages: paginate(d), d: d };
