@@ -3,11 +3,11 @@
 <head>
 <meta name="google-site-verification" content="cR9xCy1U8c4rGgFWLrqJ_RgONx_JXzIsaQJ2jXSAVJY" />
 <meta charset="utf-8">
-<script>/* Design-Weiche: Bei jedem Aufruf und jedem Neuladen kommt eines der drei Designs (Hauptseite, Videotext, Drehbuch), beim ersten Besuch immer die Hauptseite, danach bei jedem Neuladen und jedem Klick auf den Namen zufällig ein anderes Design als das zuletzt gezeigte. Neuladen landet immer auf der Startseite eines neuen Designs. Das zuletzt gezeigte Design merkt sich nur der Browser-Tab (window.name), keine Cookies. Suchmaschinen sehen immer diese Seite. */
+<script>/* Design-Weiche: Bei jedem Aufruf und jedem Neuladen kommt eines der drei Designs (Hauptseite, Videotext, Drehbuch), beim ersten Besuch immer die Hauptseite, das erste Neuladen oder der erste Klick auf den Namen bleibt auf der Hauptseite, danach bei jedem weiteren Neuladen und jedem Klick auf den Namen zufällig ein anderes Design als das zuletzt gezeigte. Neuladen landet immer auf der Startseite eines neuen Designs. Das zuletzt gezeigte Design merkt sich nur der Browser-Tab (window.name), keine Cookies. Suchmaschinen sehen immer diese Seite. */
 (function(){try{
 var URLS={tv:"/tv.html",script:"/script.html"};
 if(/bot|crawl|spider|slurp|google|bing|duckduck|yandex|baidu|facebookexternalhit|lighthouse/i.test(navigator.userAgent))return;
-var force=window.name==="dk:main!";var last=(/^dk:(main|tv|script)!?$/.exec(window.name)||[])[1]||"";
+var force=window.name==="dk:main!";var mm=/^dk:(main|tv|script)(:0)?!?$/.exec(window.name)||[];var last=mm[1]||"",fresh=!!mm[2];
 var nav=(window.performance&&performance.getEntriesByType&&performance.getEntriesByType("navigation")[0])||{};
 var reload=nav.type==="reload";
 var internal=!!last||reload||document.referrer.indexOf(location.origin+"/")===0;
@@ -16,9 +16,10 @@ if(h&&!reload){pick=/^#\d{3}$/.test(h)?"tv":"main";}
 else{
 if(h)history.replaceState(null,"",location.pathname+location.search);
 if(!internal||force){pick="main";}
+else if(fresh){pick="main";}
 else{var pool=["main","tv","script"].filter(function(d){return d!==last;});pick=pool[Math.floor(Math.random()*pool.length)];}
 }
-window.name="dk:"+pick;
+window.name="dk:"+pick+((!internal&&pick==="main")?":0":"");
 if(pick==="main")return;
 document.documentElement.style.display="none";
 /* Rest dieser Seite nicht mehr verarbeiten: keine Bilder, Schriften oder Skripte der Hauptseite laden, solange das andere Design geholt wird. */
