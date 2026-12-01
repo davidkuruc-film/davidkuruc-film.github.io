@@ -266,7 +266,7 @@ dialog::backdrop { background: rgba(20, 22, 26, .78); }
   <h3>No cookies, no tracking</h3>
   <p>This website does not use cookies, analytics or advertising tools. The fonts are part of the website and are not loaded from external servers. To alternate between its designs, the site keeps a short note of the last design shown in the name of the browser tab (window.name). This note never leaves your browser and disappears when you close the tab.</p>
   <h3>Embedded videos</h3>
-  <p>Some projects include videos from YouTube (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland; embedded in privacy-enhanced mode via youtube-nocookie.com) or Vimeo (Vimeo, Inc., 330 West 34th Street, New York, NY 10001, USA). Nothing is loaded from these providers when you merely visit this website. Only when you click PLAY in a project window is the video player loaded from the provider; only then is a connection established and your IP address transmitted to the video provider, which may also store cookies or similar technologies on your device. By clicking PLAY, you consent to this (Art. 6(1)(a) GDPR, § 25(1) TDDDG). You can withdraw your consent at any time by closing the project window or not playing videos. Please see their privacy policies for details.</p>
+  <p>Some projects include videos from YouTube (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland; embedded in privacy-enhanced mode via youtube-nocookie.com) or Vimeo (Vimeo, Inc., 330 West 34th Street, New York, NY 10001, USA). Nothing is loaded from these providers when you merely visit this website. Only when you open a project that has a video is the video player loaded from the provider; only then is a connection established and your IP address transmitted to the video provider, which may also store cookies or similar technologies on your device. By opening the project, you consent to this (Art. 6(1)(a) GDPR, § 25(1) TDDDG). You can withdraw your consent at any time by closing the project window or not opening projects with videos. Please see their privacy policies for details.</p>
   <h3>Contact by email</h3>
   <p>If you write to me, I process your email address and the content of your message solely to answer your request (Art. 6 para. 1 lit. b and f GDPR). I delete the data once the request is dealt with, unless legal retention periods apply.</p>
   <h3>External links</h3>
@@ -290,13 +290,14 @@ dialog::backdrop { background: rgba(20, 22, 26, .78); }
     const hasVid = p.video || p.vimeo;
     $("player").className = "player" + (p.tall ? " tall" : "");
     $("player").innerHTML = '<img src="' + p.wide + '" alt="' + esc(p.title) + '">' + (hasVid ? '<button type="button" class="play" id="play">▶ PLAY</button>' : "");
-    $("dnote").textContent = hasVid ? "Plays from " + (p.vimeo ? "Vimeo" : "YouTube") + "." : "No video online.";
+    $("dnote").textContent = hasVid ? "Loads from " + (p.vimeo ? "Vimeo" : "YouTube") + "." : "No video online.";
     const rows = [["Role", p.role], ["Director", p.director], ["Production", p.production]].filter(r => r[1]);
     if (p.awards && p.awards.length) rows.push(["Awards", p.awards.join("<br>")]);
     $("dkv").innerHTML = rows.map(r => "<dt>" + r[0] + "</dt><dd>" + (r[0] === "Awards" ? r[1] : esc(r[1])) + "</dd>").join("");
     if (hasVid) $("play").addEventListener("click", () => play(p));
     dlg.showModal();
     $("dclose").focus();
+    if (hasVid) play(p);
   }
   function play(p) {
     let inFrame = false; try { inFrame = window.self !== window.top; } catch (e) { inFrame = true; }
@@ -304,7 +305,8 @@ dialog::backdrop { background: rgba(20, 22, 26, .78); }
     if (inFrame || /claude|anthropic/i.test(location.hostname) || location.protocol === "blob:") { window.open(url, "_blank", "noopener"); return; }
     const f = document.createElement("iframe");
     f.title = p.title; f.allow = "autoplay; fullscreen; picture-in-picture; encrypted-media"; f.allowFullscreen = true; f.referrerPolicy = "strict-origin-when-cross-origin";
-    f.src = p.vimeo ? "https://player.vimeo.com/video/" + p.vimeo + "?" + (p.vimeoH ? "h=" + p.vimeoH + "&" : "") + "autoplay=1&dnt=1" : "https://www.youtube-nocookie.com/embed/" + p.video + "?autoplay=1&playsinline=1&rel=0";
+    const mute = (/iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1));
+    f.src = p.vimeo ? "https://player.vimeo.com/video/" + p.vimeo + "?" + (p.vimeoH ? "h=" + p.vimeoH + "&" : "") + "autoplay=1&playsinline=1&dnt=1" + (mute ? "&muted=1" : "") : "https://www.youtube-nocookie.com/embed/" + p.video + "?autoplay=1&playsinline=1&rel=0" + (mute ? "&mute=1" : "");
     $("player").appendChild(f);
   }
   document.querySelectorAll("a[data-doc]").forEach(a => a.addEventListener("click", e => { e.preventDefault(); const d = $(a.dataset.doc); d.showModal(); d.querySelector("[data-close]").focus(); }));

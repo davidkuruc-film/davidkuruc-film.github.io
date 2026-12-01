@@ -873,8 +873,10 @@ function openDialog(p, i) {
   f.allow = "autoplay; fullscreen; picture-in-picture; encrypted-media";
   f.allowFullscreen = true;
   f.referrerPolicy = "strict-origin-when-cross-origin";
-  f.src = p.vimeo ? "https://player.vimeo.com/video/" + p.vimeo + "?" + (p.vimeoH ? "h=" + p.vimeoH + "&" : "") + "autoplay=1&dnt=1"
-                  : "https://www.youtube-nocookie.com/embed/" + p.video + "?autoplay=1&playsinline=1&rel=0";
+  /* iPhone/iPad erlauben Autoplay nur stumm: dort startet das Video ohne Ton, ein Tipp schaltet ihn ein. */
+  const mute = (/iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1));
+  f.src = p.vimeo ? "https://player.vimeo.com/video/" + p.vimeo + "?" + (p.vimeoH ? "h=" + p.vimeoH + "&" : "") + "autoplay=1&playsinline=1&dnt=1" + (mute ? "&muted=1" : "")
+                  : "https://www.youtube-nocookie.com/embed/" + p.video + "?autoplay=1&playsinline=1&rel=0" + (mute ? "&mute=1" : "");
   box.appendChild(f);
 }
 document.getElementById("dlg-close").addEventListener("click", () => dlg.close());

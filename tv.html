@@ -42,6 +42,7 @@ a.home[href]:hover .head, a.home[href]:focus-visible .head { background: var(--y
 .sub span:first-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 #area { flex: 1 1 auto; min-height: 0; overflow: hidden; position: relative; margin-top: 8px; }
 .flow { display: flex; flex-direction: column; gap: 6px; height: 100%; overflow: hidden; }
+.flow.doc { overflow-y: auto; }
 .mi { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px; }
 .dots { color: var(--g); white-space: nowrap; overflow: hidden; }
 .pic { position: relative; border: 5px solid var(--m); background: #000; overflow: hidden; }
@@ -89,13 +90,13 @@ dialog#dlg::backdrop { background: rgba(0, 0, 0, .55); }
 .blink { animation: bl 1s steps(1) infinite; }
 @keyframes bl { 50% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .blink { animation: none; } }
-@media (max-width: 560px) { .kv { grid-template-columns: 9ch minmax(0, 1fr); } .steck { grid-template-columns: 1fr; gap: 0; } .fast a { padding: 4px 6px; font-size: .82em; } .tv { padding-top: 12px; } }
+@media (max-width: 560px) { .kv { grid-template-columns: 9ch minmax(0, 1fr); } .steck { grid-template-columns: auto minmax(0, 1fr); gap: 4px 10px; } .steck .tag { padding: 0 6px; } .fast a { padding: 4px 6px; font-size: .82em; } .tv { padding-top: 12px; } }
 
 /* TV set */
 html, body { background: #07060c; }
 body { background: radial-gradient(60% 50% at 22% 18%, rgba(90, 60, 255, .22), transparent 70%), radial-gradient(55% 45% at 80% 85%, rgba(255, 40, 170, .16), transparent 70%), #07060c; }
-.set { height: 100vh; height: 100dvh; display: grid; place-items: center; padding: clamp(8px, 2.2vw, 28px); }
-.cabinet { width: min(1180px, 100%); height: 100%; display: flex; flex-direction: column; padding: clamp(10px, 2.6vw, 36px) clamp(10px, 2.6vw, 36px) 0; border-radius: clamp(18px, 3.4vw, 48px); background: linear-gradient(180deg, #34343b 0%, #1d1d22 55%, #141418 100%); box-shadow: inset 0 2px 0 rgba(255, 255, 255, .09), inset 0 -8px 16px rgba(0, 0, 0, .55), 0 30px 80px rgba(0, 0, 0, .75), 0 0 140px rgba(110, 70, 255, .16); }
+.set { height: 100vh; height: 100dvh; display: flex; justify-content: center; padding: clamp(8px, 2.2vw, 28px); overflow: hidden; }
+.cabinet { width: min(1180px, 100%); height: 100%; min-height: 0; display: flex; flex-direction: column; padding: clamp(10px, 2.6vw, 36px) clamp(10px, 2.6vw, 36px) 0; border-radius: clamp(18px, 3.4vw, 48px); background: linear-gradient(180deg, #34343b 0%, #1d1d22 55%, #141418 100%); box-shadow: inset 0 2px 0 rgba(255, 255, 255, .09), inset 0 -8px 16px rgba(0, 0, 0, .55), 0 30px 80px rgba(0, 0, 0, .75), 0 0 140px rgba(110, 70, 255, .16); }
 .screen { position: relative; flex: 1 1 auto; min-height: 0; background: #000; border-radius: clamp(14px, 3vw, 44px) / clamp(12px, 2.6vw, 38px); overflow: hidden; box-shadow: 0 0 0 clamp(5px, .9vw, 12px) #0b0b0e, 0 0 0 calc(clamp(5px, .9vw, 12px) + 2px) rgba(255, 255, 255, .05); }
 .screen .tv { height: 100%; max-width: none; padding: clamp(10px, 2vw, 22px) clamp(12px, 2.4vw, 28px) clamp(8px, 1.4vw, 14px); }
 .glass { position: absolute; inset: 0; pointer-events: none; z-index: 5; border-radius: inherit; background: linear-gradient(160deg, rgba(255, 255, 255, .07) 0%, rgba(255, 255, 255, .02) 22%, transparent 40%), radial-gradient(ellipse at 50% 50%, transparent 62%, rgba(0, 0, 0, .5) 100%), repeating-linear-gradient(0deg, rgba(0, 0, 0, .16) 0 1px, transparent 1px 3px); box-shadow: inset 0 0 40px rgba(0, 0, 0, .8); }
@@ -423,6 +424,7 @@ const PRIVACY = "<h3>Controller</h3>\n  <p>David Kuruc, Gottschedstraße 8, 1335
     document.title = "P" + n + " – " + p.title;
     $("dclose").addEventListener("click", () => dlg.close());
     const pb = $("play"); if (pb) pb.addEventListener("click", () => play(p));
+    if (pb) play(p);
     dlg.querySelectorAll(".season").forEach(b => b.addEventListener("click", () => play({ video: b.dataset.v, title: "Doppelhaushälfte" })));
     $("dclose").focus();
   }
@@ -463,7 +465,8 @@ const PRIVACY = "<h3>Controller</h3>\n  <p>David Kuruc, Gottschedstraße 8, 1335
     if (inFrame || /claude|anthropic/i.test(location.hostname) || location.protocol === "blob:") { window.open(url, "_blank", "noopener"); return; }
     const f = document.createElement("iframe");
     f.title = p.title; f.allow = "autoplay; fullscreen; picture-in-picture; encrypted-media"; f.allowFullscreen = true; f.referrerPolicy = "strict-origin-when-cross-origin";
-    f.src = p.vimeo ? "https://player.vimeo.com/video/" + p.vimeo + "?" + (p.vimeoH ? "h=" + p.vimeoH + "&" : "") + "autoplay=1&dnt=1" : "https://www.youtube-nocookie.com/embed/" + p.video + "?autoplay=1&playsinline=1&rel=0";
+    const mute = (/iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1));
+    f.src = p.vimeo ? "https://player.vimeo.com/video/" + p.vimeo + "?" + (p.vimeoH ? "h=" + p.vimeoH + "&" : "") + "autoplay=1&playsinline=1&dnt=1" + (mute ? "&muted=1" : "") : "https://www.youtube-nocookie.com/embed/" + p.video + "?autoplay=1&playsinline=1&rel=0" + (mute ? "&mute=1" : "");
     box.appendChild(f);
   }
   window.addEventListener("hashchange", () => render(false));
