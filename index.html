@@ -3,7 +3,7 @@
 <head>
 <meta name="google-site-verification" content="cR9xCy1U8c4rGgFWLrqJ_RgONx_JXzIsaQJ2jXSAVJY" />
 <meta charset="utf-8">
-<script>/* Design-Weiche: Bei jedem Aufruf und jedem Neuladen kommt eines der drei Designs (Hauptseite, Videotext, Drehbuch), beim ersten Besuch immer die Hauptseite, das erste Neuladen oder der erste Klick auf den Namen bleibt auf der Hauptseite, danach bei jedem weiteren Neuladen und jedem Klick auf den Namen zufällig ein anderes Design als das zuletzt gezeigte. Neuladen landet immer auf der Startseite eines neuen Designs. Das zuletzt gezeigte Design merkt sich nur der Browser-Tab (window.name), keine Cookies. Suchmaschinen sehen immer diese Seite. */
+<script>/* Design-Weiche: Bei jedem Aufruf und jedem Neuladen kommt eines der drei Designs (Hauptseite, Videotext; Drehbuch ist ausgeschaltet), beim ersten Besuch immer die Hauptseite, das erste Neuladen oder der erste Klick auf den Namen bleibt auf der Hauptseite, danach bei jedem weiteren Neuladen und jedem Klick auf den Namen zufällig ein anderes Design als das zuletzt gezeigte. Neuladen landet immer auf der Startseite eines neuen Designs. Das zuletzt gezeigte Design merkt sich nur der Browser-Tab (window.name), keine Cookies. Suchmaschinen sehen immer diese Seite. */
 (function(){try{
 var URLS={tv:"/tv.html",script:"/script.html"};
 if(/bot|crawl|spider|slurp|google|bing|duckduck|yandex|baidu|facebookexternalhit|lighthouse/i.test(navigator.userAgent))return;
@@ -17,7 +17,7 @@ else{
 if(h)history.replaceState(null,"",location.pathname+location.search);
 if(!internal||force){pick="main";}
 else if(fresh){pick="main";}
-else{var pool=["main","tv","script"].filter(function(d){return d!==last;});pick=pool[Math.floor(Math.random()*pool.length)];}
+else{var pool=["main","tv"].filter(function(d){return d!==last;});pick=pool[Math.floor(Math.random()*pool.length)];}
 }
 window.name="dk:"+pick+((!internal&&pick==="main")?":0":"");
 if(pick==="main")return;
@@ -509,7 +509,7 @@ tbody tr:hover td { background: none !important; }
   <button type="button" class="x" data-close>Close</button>
   <h2 id="doc-legal-t">Legal Notice</h2>
   <h3>Information pursuant to § 5 DDG</h3>
-  <p>David Kuruc<br>Gottschedstraße 8<br>13357 Berlin<br>Germany</p>
+  <p>David Kuruc<br>Berlin<br>Germany</p>
   <h3>Contact</h3>
   <p>Email: <a href="#" data-u="info" data-d="davidkuruc.com">info [at] davidkuruc.com</a></p>
   <h3>Occupation</h3>
@@ -526,7 +526,7 @@ tbody tr:hover td { background: none !important; }
   <button type="button" class="x" data-close>Close</button>
   <h2 id="doc-privacy-t">Privacy Policy</h2>
   <h3>Controller</h3>
-  <p>David Kuruc, Gottschedstraße 8, 13357 Berlin, Germany. Email: <a href="#" data-u="info" data-d="davidkuruc.com">info [at] davidkuruc.com</a></p>
+  <p>David Kuruc, Berlin, Germany. Email: <a href="#" data-u="info" data-d="davidkuruc.com">info [at] davidkuruc.com</a></p>
   <h3>Hosting and server logs</h3>
   <p>This website is hosted on GitHub Pages (GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA). When you visit the site, the hosting provider processes technical data such as your IP address, date and time of the request, the requested file and your browser type in server log files. This is necessary to deliver the website securely and stably (Art. 6 para. 1 lit. f GDPR). Data may be transferred to the USA; this happens on the basis of the EU-U.S. Data Privacy Framework or standard contractual clauses.</p>
   <h3>No cookies, no tracking</h3>
