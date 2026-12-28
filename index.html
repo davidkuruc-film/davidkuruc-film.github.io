@@ -174,9 +174,6 @@ tbody tr:hover td { background: #fafafa; }
 .about .pt { aspect-ratio: 4 / 5; background: #f6f6f6; overflow: hidden; display: grid; place-items: center; text-align: center; padding: 0; color: var(--muted); }
 .about p { max-width: 58ch; margin-bottom: 24px; color: #3a3a3a; font-size: 17px; line-height: 1.7; }
 #about p.big { font-size: clamp(28px, 4vw, 48px); line-height: 1.15; font-weight: 700; letter-spacing: -.02em; color: var(--text); max-width: none; margin-bottom: 36px; color: var(--text); }
-.facts { margin-top: 36px; border-top: 1px solid var(--text); }
-.facts div { display: flex; justify-content: space-between; gap: 24px; padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
-.facts dt { color: var(--muted); } .facts dd { text-align: right; }
 
 /* Contact */
 .contact h2 { font-weight: 600; text-transform: uppercase; font-size: clamp(40px, 9vw, 64px); line-height: .95; letter-spacing: -.04em; margin-bottom: 36px; }
@@ -397,8 +394,8 @@ html.fv #ftoggle[aria-expanded="false"] .pm { animation: nudge 2.4s ease-in-out 
 .cinfo .icons a:hover, .cinfo .icons a:focus-visible { opacity: 1; color: var(--accent); }
 .cinfo .icons a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .cinfo .icons svg { width: 26px; height: 26px; }
-.cinfo .icons a[aria-label="Crew United"] { width: 48px; }
-.cinfo .icons .cu { display: block; width: 39px; height: 26px; background: currentColor; -webkit-mask: url(images/crewunited.png) center / contain no-repeat; mask: url(images/crewunited.png) center / contain no-repeat; }
+.cinfo .icons a[aria-label="Crew United"] { width: auto; text-decoration: none; }
+.cinfo .icons .cuw { display: block; font-family: "Gabarito", system-ui, sans-serif; font-size: 13px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; line-height: 26px; white-space: nowrap; }
 /* Full List ist nicht klickbar, also auch kein Hover-Effekt */
 tbody tr:hover td { background: none !important; }
 /* Textkacheln fuer Spots ohne Standbild */
@@ -462,15 +459,9 @@ tbody tr:hover td { background: none !important; }
     <div class="wrap">
       <p class="big">Hi, I'm David.</p>
       <div class="about">
-      <div class="pt"><img src="images/portrait.jpg" alt="David Kuruc"></div>
+      <div class="pt"><img loading="lazy" src="images/portrait.jpg" alt="David Kuruc"></div>
       <div>
         <p>Grew up in Stuttgart, studied media art at the Bauhaus-Universität Weimar, then switched to film editing at the Filmakademie Baden-Württemberg and walked out with a diploma. These days I'm in Berlin, cutting series, films, music videos and commercials. <span class="gol">Up for working together? Let's talk.</span></p>
-        <dl class="facts">
-          <div><dt>Based in</dt><dd>Berlin, Germany</dd></div>
-          <div><dt>Languages</dt><dd>German, English</dd></div>
-          <div><dt>Fuel</dt><dd>Coffee</dd></div>
-          <div><dt>Secret weapon</dt><dd>Ctrl+Z</dd></div>
-        </dl>
       </div>
       </div>
     </div>
@@ -486,7 +477,7 @@ tbody tr:hover td { background: none !important; }
       <a class="mail" href="#" data-u="info" data-d="davidkuruc.com">info [at] davidkuruc.com</a>
       <div class="icons">
         <a href="https://www.instagram.com/dawiedort/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="12" cy="12" r="3.6"/><circle cx="16.8" cy="7.2" r=".6"/></svg></a>
-        <a href="https://www.crew-united.com/en/David-Kuruc_143065.html" target="_blank" rel="noopener noreferrer" aria-label="Crew United"><span class="cu" aria-hidden="true"></span></a>
+        <a href="https://www.crew-united.com/en/David-Kuruc_143065.html" target="_blank" rel="noopener noreferrer" aria-label="Crew United"><span class="cuw">Crew United</span></a>
       </div>
       <div class="clinks"><a href="https://www.instagram.com/dawiedort/" target="_blank" rel="noopener noreferrer">Instagram ↗</a><a href="https://www.crew-united.com/en/David-Kuruc_143065.html" target="_blank" rel="noopener noreferrer">Crew United ↗</a></div>
       </div>
@@ -688,11 +679,16 @@ const WIDE = {
   cuatro: "images/cuatro-wide.jpg",
   freibad: "images/freibad-wide.jpg"
 };
+/* Bilder erst laden, wenn sie in die Nähe des Bildschirms kommen */
+const lazyIO = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { lazyIO.unobserve(e.target); e.target._load(); }
+}), { rootMargin: "300px 0px" }) : null;
 function drawStill(canvas, hues, seed, key, wide) {
   const ctx = canvas.getContext("2d");
   let w = canvas.width, h = canvas.height;
   const src = key && ((wide && WIDE[key]) || IMAGES[key]);
   if (src) {
+    const load = () => {
     const im = new Image();
     im.onload = () => {
       /* render at the real on-screen size (sharp on retina, no double scaling) */
@@ -710,6 +706,8 @@ function drawStill(canvas, hues, seed, key, wide) {
       ctx.drawImage(im, (w - dw) / 2, (h - dh) / 2, dw, dh);
     };
     im.src = src;
+    };
+    if (lazyIO) { canvas._load = load; lazyIO.observe(canvas); } else load();
     return;
   }
   const g = ctx.createLinearGradient(0, 0, w, h);
